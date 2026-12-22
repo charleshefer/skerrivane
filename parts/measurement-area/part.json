@@ -1,0 +1,12 @@
+{
+  "id": "measurement-area",
+  "kind": "lesson",
+  "title": "Carpet for a Dragon",
+  "blurb": "The Captain wants new carpet in the engine room. Don’t ask why. Just work out how much.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.area"
+  ],
+  "minutes": 10
+}

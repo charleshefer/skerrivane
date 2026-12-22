@@ -1,0 +1,12 @@
+{
+  "id": "measurement-angles",
+  "kind": "lesson",
+  "title": "The Crooked Rudder",
+  "blurb": "The Captain steers by angle. The angle is usually wrong. Fix it.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.angles"
+  ],
+  "minutes": 11
+}

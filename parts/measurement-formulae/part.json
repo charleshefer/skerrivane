@@ -1,0 +1,12 @@
+{
+  "id": "measurement-formulae",
+  "kind": "lesson",
+  "title": "The Captain’s Rulebook",
+  "blurb": "A formula is a recipe for a number. The Captain has written several on the wall.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.formulae"
+  ],
+  "minutes": 12
+}

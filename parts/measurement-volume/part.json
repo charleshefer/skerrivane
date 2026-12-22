@@ -1,0 +1,12 @@
+{
+  "id": "measurement-volume",
+  "kind": "lesson",
+  "title": "How Many Boxes Fit?",
+  "blurb": "The hold is full of crates and the Captain keeps ordering more.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.volume"
+  ],
+  "minutes": 10
+}

@@ -1,0 +1,12 @@
+{
+  "id": "measurement-units",
+  "kind": "lesson",
+  "title": "Captain Sprocket Measures Everything",
+  "blurb": "The ship is 1200 long. Nobody wrote down 1200 what.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.units"
+  ],
+  "minutes": 11
+}

@@ -1,0 +1,12 @@
+{
+  "id": "measurement-time",
+  "kind": "lesson",
+  "title": "The Boat Leaves at 14:20",
+  "blurb": "The Captain has never missed a boat. It helps that it’s the Captain’s boat.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.time"
+  ],
+  "minutes": 12
+}
