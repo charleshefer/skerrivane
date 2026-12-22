@@ -1,0 +1,12 @@
+{
+  "id": "probability-chance",
+  "kind": "lesson",
+  "title": "Dot Would Like a Word",
+  "blurb": "Dot bets on everything. You are going to work out which bets are silly.",
+  "strand": "probability",
+  "host": "dot",
+  "concepts": [
+    "probability.chance"
+  ],
+  "minutes": 10
+}

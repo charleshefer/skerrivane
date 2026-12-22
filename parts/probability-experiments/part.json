@@ -1,0 +1,12 @@
+{
+  "id": "probability-experiments",
+  "kind": "lesson",
+  "title": "Roll It a Hundred Times",
+  "blurb": "Dot says the dice is lucky. There is only one way to find out, and it takes all afternoon.",
+  "strand": "probability",
+  "host": "dot",
+  "concepts": [
+    "probability.experiments"
+  ],
+  "minutes": 11
+}

@@ -1,0 +1,12 @@
+{
+  "id": "statistics-mean-range",
+  "kind": "lesson",
+  "title": "Everybody Gets the Same",
+  "blurb": "The mean isn’t unkind. It just shares everything out until nobody can argue.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.mean-range"
+  ],
+  "minutes": 10
+}

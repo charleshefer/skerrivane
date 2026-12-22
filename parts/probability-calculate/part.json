@@ -1,0 +1,12 @@
+{
+  "id": "probability-calculate",
+  "kind": "lesson",
+  "title": "Every Way It Could Go",
+  "blurb": "Two hats, three scarves and one very indecisive dragon. List them all.",
+  "strand": "probability",
+  "host": "dot",
+  "concepts": [
+    "probability.calculate"
+  ],
+  "minutes": 11
+}

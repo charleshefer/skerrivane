@@ -188,7 +188,7 @@ function showMap() {
 }
 function showIsle(k) {
   // Most useful first: games, then lessons for lanterns that need work and are ready for it, then new ones, then finished ones.
-  const rank = (p) => p.kind === 'game' ? -1 : Math.min(...(p.concepts || []).map((id) => { const c = byId(id), s = stateOf(id); return s === 'lit' ? 3 : (c?.needs || []).some(weak) ? 2 : s === 'flicker' ? rec(id).m : 1; }), 4);
+  const rank = (p) => p.kind === 'game' ? -1 : Math.min(...(p.concepts || []).map((id) => { const c = byId(id), s = stateOf(id); return s === 'lit' ? 3 : (c?.needs || []).some(weak) ? 2 : s === 'flicker' ? rec(id).m : 1 + ((c?.year || 6) - 5) / 10 + ((c?.needs || []).some((n) => !known(n)) ? .5 : 0); }), 4);
   const cs = inStrand(k), ps = partsFor(k).map((p) => [rank(p), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), words = { lit: 'Lit', flicker: 'Flickering, ready to work on', unseen: 'Not inspected yet' };
   render(topbar() + `<div class="scroll"><div class="wrap"><div class="isle-head">${isleSVG(k)}<div><h1>${ISLE_NAMES[k]}</h1><p>${ABOUT[k]}</p></div>${dragonSVG(HOST[k], { flip: true })}</div>
     <div class="cols"><div><h2>Lanterns</h2><ul class="lanterns">${cs.map((c) => { const s = stateOf(c.id); return `<li>${lanternSVG(s)}<div><b>${esc(c.label)}</b><small>${words[s]}</small></div></li>`; }).join('') || '<li>The fog is too thick to see any.</li>'}</ul></div>

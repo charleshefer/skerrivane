@@ -1,0 +1,12 @@
+{
+  "id": "statistics-investigate",
+  "kind": "lesson",
+  "title": "The Graph That Told a Fib",
+  "blurb": "Fennimore’s poster says his buns are twice as popular. Ottoline has her glasses on.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.investigate"
+  ],
+  "minutes": 12
+}

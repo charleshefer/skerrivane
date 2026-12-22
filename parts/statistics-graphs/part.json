@@ -1,0 +1,12 @@
+{
+  "id": "statistics-graphs",
+  "kind": "lesson",
+  "title": "Ottoline Draws the Harvest",
+  "blurb": "A garden full of numbers, and not one of them labelled. Bring a pencil.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.graphs"
+  ],
+  "minutes": 11
+}

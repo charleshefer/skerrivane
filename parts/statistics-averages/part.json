@@ -1,0 +1,12 @@
+{
+  "id": "statistics-averages",
+  "kind": "lesson",
+  "title": "The Very Long Beard",
+  "blurb": "One dragon’s beard is ruining the average for everyone. Find another average.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.averages"
+  ],
+  "minutes": 11
+}
