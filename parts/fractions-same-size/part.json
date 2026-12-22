@@ -1,0 +1,12 @@
+{
+  "id": "fractions-same-size",
+  "kind": "lesson",
+  "title": "Toggle and the Split Loaf",
+  "blurb": "Half a loaf before breakfast, a third after. How much did Toggle really eat?",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions.add-subtract"
+  ],
+  "minutes": 12
+}

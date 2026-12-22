@@ -1,0 +1,12 @@
+{
+  "id": "fractions-slices",
+  "kind": "lesson",
+  "title": "Slicing for Beginners",
+  "blurb": "Share a loaf between dragons without starting an argument.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.fractions"
+  ],
+  "minutes": 8
+}

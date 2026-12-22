@@ -1,0 +1,12 @@
+{
+  "id": "number-times-tables",
+  "kind": "lesson",
+  "title": "The Bun Tray Trick",
+  "blurb": "Nobody remembers seven eights. Clever bakers don’t have to.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.times-tables"
+  ],
+  "minutes": 10
+}

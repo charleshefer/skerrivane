@@ -1,0 +1,200 @@
+// Question bank. In each `o` list the FIRST option is correct; the page shuffles them.
+// Other options are [text, tag]; the tag names the misconception in that concept's `m`.
+// `pre` (which concept to fix first) is our own inference, not curriculum text.
+const CONCEPTS = [
+{id:"Y6-N1",y:6,s:"Number",t:"Decimal place value and rounding",pre:[],
+ tip:"Write decimals under each other on a place value chart, then compare from the left, one column at a time.",
+ m:{long:"thinking a decimal with more digits is bigger",place:"mixing up tenths, hundredths and thousandths",cut:"cutting digits off instead of rounding"},
+ q:[
+ {t:"Which number is the largest?",o:["0.5",["0.405","long"],["0.45","long"],["0.054",""]],w:"Compare tenths first. 0.5 has 5 tenths, and the others have 4 tenths or fewer."},
+ {t:"Round 3.46 to the nearest tenth.",o:["3.5",["3.4","cut"],["3","place"],["4","place"]],w:"The tenths digit is 4. The next digit is 6, so it rounds up to 5 tenths."},
+ {t:"What is the value of the 7 in 4.027?",o:["7 thousandths",["7 hundredths","place"],["7 tenths","place"],["7 thousands","place"]],w:"After the decimal point the places are tenths, hundredths, thousandths. The 7 is third."}]},
+{id:"Y6-N2",y:6,s:"Number",t:"Multiplying and dividing larger numbers",pre:[],
+ tip:"Estimate first, then set out the working in columns and check it against the estimate.",
+ m:{zero:"treating the tens digit as if it were ones",part:"multiplying only part of the number",carry:"losing a carried or exchanged amount",ctx:"not deciding what the remainder means in the story"},
+ q:[
+ {t:"Work out 346 × 23.",o:["7,958",["1,730","zero"],["6,938","part"],["7,858","carry"]],w:"346 × 20 = 6,920 and 346 × 3 = 1,038. Together that is 7,958."},
+ {t:"Ovenmoor sends 1,475 buns to 4 islands in equal shares. How many does each island get, and how many are left over?",o:["368 each, 3 left over",["311 each, 1 left over","carry"],["369 each, 0 left over","ctx"],["36 each, 3 left over","zero"]],w:"4 × 368 = 1,472, and 1,475 − 1,472 = 3."},
+ {t:"150 dragons are crossing to the Driftmarket. Each boat holds 8 dragons. How many boats are needed?",o:["19",["18","ctx"],["18 3/4","ctx"],["142",""]],w:"150 ÷ 8 is 18 with 6 left over. Those 6 dragons still need a boat, so 19."}]},
+{id:"Y6-N3",y:6,s:"Number",t:"Order of operations",pre:[],
+ tip:"Underline the brackets first, then the multiplying and dividing, before doing any adding or subtracting.",
+ m:{ltr:"working strictly from left to right",pair:"joining the wrong numbers together first",brac:"skipping the brackets"},
+ q:[
+ {t:"Work out 5 + 3 × 4.",o:["17",["32","ltr"],["23","pair"],["12",""]],w:"Multiply first: 3 × 4 = 12. Then 5 + 12 = 17."},
+ {t:"Work out 30 − 12 ÷ 3 + 2.",o:["28",["8","ltr"],["24","pair"],["6",""]],w:"Divide first: 12 ÷ 3 = 4. Then 30 − 4 + 2 = 28."},
+ {t:"Work out (8 + 4) × 2 − 6 ÷ 2.",o:["21",["9","ltr"],["13","brac"],["18",""]],w:"Brackets give 12, then 12 × 2 = 24 and 6 ÷ 2 = 3. 24 − 3 = 21."}]},
+{id:"Y6-N4",y:6,s:"Number",t:"Adding and subtracting related fractions",pre:[],
+ tip:"Draw both fractions as bars cut into the same-sized pieces before adding or subtracting.",
+ m:{both:"adding or subtracting the tops and the bottoms separately",num:"adding or subtracting the tops without making the pieces the same size",ren:"changing a fraction into an equivalent one incorrectly",mix:"changing a mixed number into a single fraction incorrectly"},
+ q:[
+ {t:"Work out 1/3 + 1/6.",o:["1/2",["2/9","both"],["2/6","num"],["1/9","both"]],w:"1/3 is the same as 2/6. 2/6 + 1/6 = 3/6, which is 1/2."},
+ {t:"Work out 7/8 − 1/4.",o:["5/8",["6/4","both"],["6/8","num"],["3/8","ren"]],w:"1/4 is the same as 2/8. 7/8 − 2/8 = 5/8."},
+ {t:"Which fraction is the same as 2 3/5?",o:["13/5",["23/5","mix"],["5/5","mix"],["6/5","mix"]],w:"2 wholes are 10/5. 10/5 + 3/5 = 13/5."}]},
+{id:"Y6-N5",y:6,s:"Number",t:"Fractions and percentages of amounts",pre:["Y6-N1"],
+ tip:"Find one part first (such as 1/5 or 25%), then multiply to get the number of parts you need.",
+ m:{one:"finding one part and stopping there",half:"dividing by the top number of the fraction",sub:"treating a percentage as a plain number or an amount of money",pv:"placing the decimal point wrongly when changing to a percentage",digit:"turning the digits of a decimal into a fraction"},
+ q:[
+ {t:"What is 2/5 of 150?",o:["60",["30","one"],["75","half"],["375","half"]],w:"1/5 of 150 is 30, so 2/5 is 60."},
+ {t:"What is 75% of 160 glims?",o:["120 glims",["85 glims","sub"],["40 glims","one"],["75 glims","sub"]],w:"25% of 160 is 40, so 75% is 3 × 40 = 120."},
+ {t:"Which is equal to 0.4?",o:["40%",["4%","pv"],["1/4","digit"],["0.4%","pv"]],w:"0.4 is 4 tenths, or 40 hundredths, which is 40%."}]},
+{id:"Y6-A1",y:6,s:"Algebra",t:"Balancing number sentences",pre:[],
+ tip:"Read = as “is the same amount as”. Work out one side, then make the other side match it.",
+ m:{ans:"reading = as “the answer comes next”",comp:"adjusting the missing number the wrong way",sign:"mixing up < and >, or missing that the two sides are equal",inv:"choosing the wrong opposite operation"},
+ q:[
+ {t:"What number goes in the box?",e:"36 + 28 = ☐ + 40",o:["24",["64","ans"],["104","ans"],["32","comp"]],w:"36 + 28 = 64, and 24 + 40 = 64."},
+ {t:"Which number sentence is true?",o:["6 × 7 > 5 × 8",["9 × 4 < 6 × 5","sign"],["48 ÷ 6 > 3 × 3","sign"],["12 + 9 < 7 × 3","sign"]],w:"6 × 7 = 42 and 5 × 8 = 40, and 42 is greater than 40."},
+ {t:"What number goes in the box?",e:"☐ ÷ 6 = 9",o:["54",["1.5","inv"],["3","inv"],["15","inv"]],w:"Multiplying undoes dividing. 9 × 6 = 54, so 54 ÷ 6 = 9."}]},
+{id:"Y6-A2",y:6,s:"Algebra",t:"Rules for growing patterns",pre:[],
+ tip:"Make a table of position and value. Find how much it changes each time, then test the rule on position 1.",
+ m:{first:"making a rule that only works for the first value",start:"mishandling the starting amount",next:"finding only the next value",step:"describing the step from one value to the next, not the rule from the position"},
+ q:[
+ {t:"Marguerite Twine makes squares from sticks. 1 square uses 4 sticks, 2 use 7 and 3 use 10. How many sticks do 10 squares use?",f:["sticks"],o:["31",["40","first"],["30","start"],["13","next"]],w:"Each square adds 3 sticks, plus 1 to start. 3 × 10 + 1 = 31."},
+ {t:"Which rule gives the value from the position?",f:["table","Position",[1,2,3,4],"Value",[5,8,11,14]],o:["Multiply the position by 3, then add 2",["Add 3 to the position","step"],["Multiply the position by 5","first"],["Multiply the position by 3, then add 5","start"]],w:"The values go up by 3, and 1 × 3 + 2 = 5, 2 × 3 + 2 = 8, and so on."},
+ {t:"A pattern starts 8, 14, 20, 26 and keeps going up by 6. What is the 10th number?",o:["62",["68","start"],["32","next"],["80","first"]],w:"From the 1st to the 10th number there are 9 steps. 8 + 9 × 6 = 62."}]},
+{id:"Y6-M1",y:6,s:"Measurement",t:"Converting units and working with time",pre:["Y6-N1"],
+ tip:"For time, count on to the next whole hour, then add the rest. For metric units, say how many small units make one big one.",
+ m:{fac:"using the wrong conversion number",dec:"misreading the decimal part when converting",time:"treating an hour as 100 minutes",hour:"counting an extra hour",clock:"mixing up 24-hour and 12-hour times"},
+ q:[
+ {t:"How many grams are in 3.05 kg?",o:["3,050 g",["305 g","fac"],["3,005 g","dec"],["3,500 g","dec"]],w:"1 kg is 1,000 g, and 3.05 × 1,000 = 3,050."},
+ {t:"A ferry leaves at 10:45 am and arrives at 1:20 pm. How long is the trip?",o:["2 h 35 min",["3 h 35 min","hour"],["3 h 25 min","time"],["2 h 75 min","time"]],w:"10:45 to 11:00 is 15 min, to 1:00 pm is 2 h more, then 20 min. That is 2 h 35 min."},
+ {t:"A lantern show starts at 19:50 and runs for 95 minutes. When does it finish?",o:["21:25",["20:45","time"],["09:25","clock"],["21:15",""]],w:"95 min is 1 h 35 min. 19:50 plus 1 h is 20:50, plus 35 min is 21:25."}]},
+{id:"Y6-M2",y:6,s:"Measurement",t:"Area, perimeter and volume",pre:[],
+ tip:"Sketch the shape. Area counts squares covering it, perimeter goes around the edge, and volume counts cubes filling it.",
+ m:{half:"forgetting to halve for a triangle",per:"mixing up area and perimeter",add:"adding the lengths instead of multiplying",layer:"counting only one layer of cubes",surf:"finding the area of the outside instead of the volume",two:"adding only two of the four sides"},
+ q:[
+ {t:"What is the area of this right-angled triangle?",f:["rtri","8 cm","5 cm"],n:[8,5],o:["20 cm²",["40 cm²","half"],["13 cm²","add"],["26 cm²","per"]],w:"The triangle is half of an 8 by 5 rectangle. Half of 40 is 20."},
+ {t:"A lamp oil tin is 6 cm long, 4 cm wide and 3 cm high. What is its volume?",f:["prism","6 cm","4 cm","3 cm"],o:["72 cm³",["13 cm³","add"],["24 cm³","layer"],["108 cm³","surf"]],w:"One layer is 6 × 4 = 24 cubes, and there are 3 layers. 24 × 3 = 72."},
+ {t:"A rectangle has an area of 48 cm² and a length of 8 cm. What is its perimeter?",o:["28 cm",["14 cm","two"],["48 cm","per"],["56 cm",""]],w:"The width is 48 ÷ 8 = 6 cm. The perimeter is 8 + 6 + 8 + 6 = 28 cm."}]},
+{id:"Y6-G1",y:6,s:"Measurement",t:"Finding unknown angles",pre:[],
+ tip:"Decide the total first: 180° on a straight line and 360° around a point. Opposite angles are equal.",
+ m:{tot:"using the wrong total for the angles",eq:"assuming two angles are equal when they are not",stop:"stopping before every known angle has been taken away",adj:"finding the angle beside x instead of using the opposite one"},
+ q:[
+ {t:"The angles sit on a straight line. What is x?",f:["rays",[0,128,180],["128°","x"]],n:[128],o:["52°",["232°","tot"],["128°","eq"],["62°",""]],w:"Angles on a straight line add to 180°. 180 − 128 = 52."},
+ {t:"The angles go all the way around a point. What is x?",f:["rays",[0,140,235],["140°","95°","x"]],n:[140,95],o:["125°",["235°","stop"],["85°","tot"],["40°","tot"]],w:"Angles around a point add to 360°. 360 − 140 − 95 = 125."},
+ {t:"Two straight lines cross. What is x?",f:["rays",[20,85,200,265],["65°","","x",""]],n:[65],o:["65°",["115°","adj"],["25°","tot"],["295°","tot"]],w:"Angles opposite each other where two lines cross are equal."}]},
+{id:"Y6-G2",y:6,s:"Geometry",t:"Shape properties and movement",pre:[],
+ tip:"Cut the shape out of paper. Turn it, flip it and slide it, and watch what changes and what stays the same.",
+ m:{side:"counting sides instead of matching positions in a turn",norot:"missing that a half turn makes the shape match itself",spec:"describing a special case, such as a square, instead of the whole family",one:"mixing up a parallelogram and a trapezium",move:"mixing up flips, slides and turns"},
+ q:[
+ {t:"In one full turn, how many times does this rectangle fit exactly onto itself?",f:["rect"],o:["2",["4","side"],["1","norot"],["3",""]],w:"It fits after a half turn and again after the full turn. A quarter turn leaves it standing the other way."},
+ {t:"Which statement is true for every parallelogram?",o:["Both pairs of opposite sides are parallel",["All four sides are equal","spec"],["All four angles are right angles","spec"],["Exactly one pair of sides is parallel","one"]],w:"Only some parallelograms have equal sides or right angles, but opposite sides are always parallel."},
+ {t:"Which single move takes shape A onto shape B?",f:["flip"],o:["Reflection (flip)",["Translation (slide)","move"],["Rotation (turn)","move"],["Enlargement (made bigger)",""]],w:"B faces the opposite way, like a mirror image. Slides and turns never do that."}]},
+{id:"Y6-S1",y:6,s:"Statistics",t:"Mean, range and time graphs",pre:[],
+ tip:"Mean: share the total out equally. Range: biggest take away smallest. On a graph, the steepest part is the fastest change.",
+ m:{sum:"finding the total but not sharing it out",mix:"mixing up mean, range and the middle value",ends:"using the first and last values for the range",max:"giving the highest value instead of the range",high:"choosing the highest point instead of the biggest change"},
+ q:[
+ {t:"What is the mean of 3, 5, 6 and 14?",o:["7",["28","sum"],["5.5","mix"],["11","mix"]],w:"The total is 28. Shared between 4 numbers, that is 7."},
+ {t:"At noon on five days, Maybe Rock measured 12, 18, 9, 15 and 21 °C. What is the range?",o:["12 °C",["9 °C","ends"],["21 °C","max"],["15 °C","mix"]],w:"The highest is 21 and the lowest is 9. 21 − 9 = 12."},
+ {t:"When did the bean plant on Tallygarden grow the most?",f:["graph",[0,2,4,6,8],[2,3,5,9,10]],o:["Day 4 to day 6",["Day 6 to day 8","high"],["Day 2 to day 4",""],["Day 0 to day 2",""]],w:"It grew from 5 cm to 9 cm, which is 4 cm. That is the steepest part of the graph."}]},
+{id:"Y6-P1",y:6,s:"Probability",t:"Listing outcomes and finding chances",pre:[],
+ tip:"List every equally likely outcome first. The probability is the ones you want out of all of them.",
+ m:{part:"comparing one part with the other parts, not the whole",eq:"counting the colours as if each were equally likely",add:"adding the choices instead of pairing each one up",read:"answering for the event itself when asked for “not”"},
+ q:[
+ {t:"The spinner has 8 equal sections: 3 red, 4 blue and 1 yellow. What is the probability of red?",f:["spin","rbrbrbby"],o:["3/8",["3/5","part"],["1/3","eq"],["1/8",""]],w:"3 of the 8 equal sections are red."},
+ {t:"You flip a coin and roll a six-sided dice. How many different outcomes are possible?",o:["12",["8","add"],["6",""],["36",""]],w:"Heads can go with any of 6 numbers, and so can tails. 2 × 6 = 12."},
+ {t:"Dot has a bag of 2 red, 3 green and 5 blue marbles. You take one without looking. What is the probability that it is not green?",o:["7/10",["3/10","read"],["3/7","part"],["2/3","eq"]],w:"7 of the 10 marbles are red or blue."}]},
+
+{id:"Y7-N1",y:7,s:"Number",t:"Positive and negative numbers",pre:[],
+ tip:"Draw a number line through zero. Adding a positive moves right, and adding a negative moves left.",
+ m:{dir:"moving the wrong way on the number line",ign:"ignoring the negative sign",size:"thinking −7 is bigger than −2",two:"using “two negatives make a positive” when adding",mix:"subtracting when both numbers are negative"},
+ q:[
+ {t:"The night air is −6 °C, then warms up by 10 degrees. What is it now?",o:["4 °C",["−16 °C","dir"],["16 °C","ign"],["−4 °C","dir"]],w:"Going up 6 reaches 0, then 4 more reaches 4 °C."},
+ {t:"Which list goes from smallest to largest?",o:["−7, −2, 0, 3",["0, −2, 3, −7","size"],["−2, −7, 0, 3","size"],["3, 0, −2, −7",""]],w:"Further left on the number line is smaller, so −7 comes before −2."},
+ {t:"Work out −3 + (−5).",o:["−8",["2","mix"],["−2","mix"],["8","two"]],w:"Start at −3 and move 5 to the left to reach −8."}]},
+{id:"Y7-N2",y:7,s:"Number",t:"Primes, factors and multiples",pre:["Y6-N2"],
+ tip:"List all the factor pairs of each number. For multiples, count up by each number until they meet.",
+ m:{look:"assuming an odd number is prime without testing 3 and 7",one:"counting 1 as a prime",swap:"mixing up the highest common factor and the least common multiple",low:"finding a common factor that is not the highest",prod:"multiplying the two numbers instead of finding the least common multiple"},
+ q:[
+ {t:"Which number is prime?",o:["53",["51","look"],["57","look"],["1","one"]],w:"51 = 3 × 17 and 57 = 3 × 19. 1 has only one factor. 53 has exactly two."},
+ {t:"What is the highest common factor of 36 and 60?",o:["12",["180","swap"],["6","low"],["2","low"]],w:"12 divides into both 36 and 60, and nothing larger does."},
+ {t:"What is the least common multiple of 6 and 8?",o:["24",["48","prod"],["2","swap"],["14",""]],w:"Multiples of 8 are 8, 16, 24. The first one that is also a multiple of 6 is 24."}]},
+{id:"Y7-N3",y:7,s:"Number",t:"Calculating with fractions",pre:["Y6-N4"],
+ tip:"For adding, rename both fractions with the same bottom number. For dividing by 1/3, ask “how many thirds fit in?”",
+ m:{both:"adding the tops and the bottoms separately",num:"adding the tops without renaming the fractions",div:"dividing by the bottom number instead of counting how many pieces fit",flip:"turning the answer upside down",all:"multiplying the bottom number as well as the top",pls:"adding instead of multiplying"},
+ q:[
+ {t:"Work out 2/3 + 1/4.",o:["11/12",["3/7","both"],["3/12","num"],["2/12",""]],w:"2/3 is 8/12 and 1/4 is 3/12. Together they make 11/12."},
+ {t:"Work out 6 ÷ 1/3.",o:["18",["2","div"],["1/18","flip"],["1/2",""]],w:"There are 3 thirds in each whole, so 6 wholes contain 18 thirds."},
+ {t:"Work out 4 × 3/5.",o:["2 2/5",["12/20","all"],["3/20","all"],["1 2/5","pls"]],w:"4 lots of 3 fifths is 12 fifths, which is 2 wholes and 2 fifths."}]},
+{id:"Y7-N4",y:7,s:"Number",t:"Calculating with decimals",pre:["Y6-N1","Y6-N2"],
+ tip:"Use a whole-number fact you know, then use an estimate to decide where the decimal point goes.",
+ m:{pv:"putting the decimal point in the wrong place",dir:"making the number bigger when dividing by 100",zero:"adding zeros instead of moving the digits",rem:"writing the remainder straight after the decimal point"},
+ q:[
+ {t:"Work out 0.7 × 50.",o:["35",["3.5","pv"],["350","pv"],["0.35","pv"]],w:"7 × 50 = 350, and 0.7 is ten times smaller than 7, so the answer is 35."},
+ {t:"Work out 4.5 ÷ 100.",o:["0.045",["0.45","pv"],["450","dir"],["4.500","zero"]],w:"Dividing by 100 moves each digit two places to the right."},
+ {t:"Work out 138 ÷ 5. Give the answer as a decimal.",o:["27.6",["27.3","rem"],["2.76","pv"],["27.5",""]],w:"138 ÷ 5 is 27 with 3 left over. 3 ÷ 5 = 0.6, so the answer is 27.6."}]},
+{id:"Y7-N5",y:7,s:"Number",t:"Percentages and discounts",pre:["Y6-N5"],
+ tip:"Draw a bar for 100% and split it into tenths. Mark what you know and work out the rest from it.",
+ m:{part:"finding the discount but not the new price",amt:"treating a percentage as a plain number",up:"adding the discount on",of:"taking a percentage of the part instead of finding the whole",rest:"finding the remaining part instead of the whole",dig:"using the digits of a fraction as the percentage",pv:"placing the decimal point wrongly when changing to a percentage"},
+ q:[
+ {t:"Fennimore Gilt sells a scarf for 85 glims. Today it is 20% off. What is the sale price?",o:["68 glims",["17 glims","part"],["65 glims","amt"],["102 glims","up"]],w:"20% of 85 is 17, and 85 − 17 = 68."},
+ {t:"40% of a number is 28. What is the number?",o:["70",["11.2","of"],["68","amt"],["42","rest"]],w:"If 40% is 28, then 10% is 7, so 100% is 70."},
+ {t:"Write 3/8 as a percentage.",o:["37.5%",["38%","dig"],["3.8%","dig"],["0.375%","pv"]],w:"3 ÷ 8 = 0.375, and 0.375 is 37.5 hundredths."}]},
+{id:"Y7-N6",y:7,s:"Number",t:"Proportions and rates",pre:["Y6-N2","Y6-N4"],
+ tip:"Use a table with two rows and multiply both rows by the same number. Don’t add the same number to both.",
+ m:{add:"adding the same amount to both parts instead of multiplying",un:"multiplying without first working out how many groups there are",whole:"using one part as if it were the whole",oth:"giving the other part"},
+ q:[
+ {t:"Toggle’s fizz uses 2 cups of juice for every 5 cups of water. How much water goes with 6 cups of juice?",o:["15 cups",["9 cups","add"],["30 cups","un"],["12 cups","un"]],w:"6 is 3 lots of 2, so you need 3 lots of 5, which is 15."},
+ {t:"A crate has 4 apples for every 3 pears. There are 28 pieces of fruit. How many are pears?",o:["12",["21","whole"],["16","oth"],["27",""]],w:"Each group has 7 pieces. 28 ÷ 7 = 4 groups, and 4 × 3 = 12 pears."},
+ {t:"5 candles cost 8 glims. At the same price each, what do 8 candles cost?",o:["12.80 glims",["11 glims","add"],["5 glims","oth"],["40 glims","un"]],w:"One candle costs 8 ÷ 5 = 1.60 glims. 8 × 1.60 = 12.80 glims."}]},
+{id:"Y7-A1",y:7,s:"Algebra",t:"Forming and solving equations",pre:["Y6-A1"],
+ tip:"Undo the operations in reverse order, doing the same to both sides. Then put the answer back in to check.",
+ m:{inv:"using the wrong opposite operation",stop:"stopping after the first step",coef:"subtracting the number in front of the letter instead of dividing",ord:"writing the steps in the wrong order",sq:"mixing up doubling and squaring"},
+ q:[
+ {t:"Solve the equation.",e:"4x + 7 = 31",o:["x = 6",["x = 9.5","inv"],["x = 24","stop"],["x = 20","coef"]],w:"Subtract 7 to get 4x = 24, then divide by 4."},
+ {t:"Solve the equation.",e:"n − 9 = 15",o:["n = 24",["n = 6","inv"],["n = −6","inv"],["n = 135",""]],w:"Add 9 to both sides: n = 15 + 9 = 24."},
+ {t:"I think of a number n, double it, then subtract 5. The result is 13. Which equation matches?",o:["2n − 5 = 13",["2(n − 5) = 13","ord"],["n² − 5 = 13","sq"],["5 − 2n = 13","ord"]],w:"Doubling comes first (2n), then 5 is taken away."}]},
+{id:"Y7-A2",y:7,s:"Algebra",t:"Simplifying and substituting",pre:["Y6-N3"],
+ tip:"Read 3w as “3 lots of w”. Only collect terms that have exactly the same letter part.",
+ m:{one:"forgetting that b on its own means 1b",drop:"dropping the letter",pow:"adding powers when collecting terms",join:"reading 3w as two digits side by side",ord:"adding before multiplying",plus:"adding instead of multiplying",un:"joining letter terms with plain numbers"},
+ q:[
+ {t:"Simplify 5b + 2b − b.",o:["6b",["7b","one"],["6","drop"],["6b³","pow"]],w:"5 lots of b, plus 2 lots, take away 1 lot leaves 6 lots of b."},
+ {t:"What is the value of 3w + 4 when w = 5?",o:["19",["39","join"],["27","ord"],["12","plus"]],w:"3w means 3 × 5 = 15. Then 15 + 4 = 19."},
+ {t:"Simplify 4x + 3 + 2x + 5.",o:["6x + 8",["14x","un"],["6x² + 8","pow"],["8x + 8",""]],w:"4x + 2x = 6x, and 3 + 5 = 8. They can’t be joined any further."}]},
+{id:"Y7-A3",y:7,s:"Algebra",t:"Pattern equations and coordinates",pre:["Y6-A2","Y7-N1"],
+ tip:"The amount of change goes in front of n. Then adjust so that n = 1 gives the first value.",
+ m:{step:"describing the step between values, not the rule from n",first:"making a rule that only works for the first value",start:"using the first value as the amount to add",swap:"reading the up-down number before the across number",sign:"losing a negative sign on the grid",ord:"working out the rule in the wrong order",one:"finding the first value instead of the one asked for",dir:"adding when the rule subtracts"},
+ q:[
+ {t:"Which equation fits the table?",f:["table","n",[1,2,3,4],"t",[7,11,15,19]],o:["t = 4n + 3",["t = n + 4","step"],["t = 7n","first"],["t = 4n + 7","start"]],w:"The values go up by 4, and 4 × 1 + 3 = 7."},
+ {t:"What are the coordinates of point P?",f:["grid",[[-3,2,"P"]]],o:["(−3, 2)",["(2, −3)","swap"],["(3, 2)","sign"],["(−3, −2)","sign"]],w:"Go across first: 3 to the left is −3. Then up 2."},
+ {t:"A pattern has the rule t = 20 − 3n. What is t when n = 6?",o:["2",["102","ord"],["17","one"],["38","dir"]],w:"3 × 6 = 18, and 20 − 18 = 2."}]},
+{id:"Y7-M1",y:7,s:"Measurement",t:"Using formulas to find missing lengths",pre:["Y6-M2"],
+ tip:"Write the formula, put in the numbers you know, then work backwards. Check by calculating forwards.",
+ m:{area:"using area when the question gives perimeter",two:"dividing by 2 instead of 4",rev:"multiplying when the question needs working backwards",half:"forgetting the half in the triangle formula",root:"using a square’s rule for a cube",div:"dividing instead of finding the number multiplied by itself"},
+ q:[
+ {t:"A square has a perimeter of 36 cm. How long is each side?",o:["9 cm",["6 cm","area"],["18 cm","two"],["144 cm","rev"]],w:"A square has 4 equal sides. 36 ÷ 4 = 9."},
+ {t:"A triangle has an area of 24 cm² and a base of 8 cm. What is its height?",o:["6 cm",["3 cm","half"],["16 cm",""],["12 cm",""]],w:"Half of 8 × height is 24, so 4 × height = 24 and the height is 6."},
+ {t:"A cube has a volume of 64 cm³. How long is each edge?",o:["4 cm",["8 cm","root"],["16 cm","div"],["32 cm","div"]],w:"4 × 4 × 4 = 64."}]},
+{id:"Y7-G1",y:7,s:"Geometry",t:"Angles with parallel and crossing lines",pre:["Y6-G1"],
+ tip:"Mark every equal angle in one colour. Angles that sit together on a straight line add to 180°.",
+ m:{eq:"assuming the angles are equal when they add to 180°",tot:"using the wrong total for the angles",sup:"using 180° when the angles are equal",stop:"finding the angle but not solving for x",swap:"mixing up complementary (90°) and supplementary (180°)"},
+ q:[
+ {t:"The two horizontal lines are parallel. What is x?",f:["par",68,"112°","x"],n:[112],o:["68°",["112°","eq"],["22°","tot"],["248°","tot"]],w:"These two angles are between the parallel lines on the same side, so they add to 180°."},
+ {t:"Two straight lines cross. What is the value of x?",f:["rays",[20,95,200,275],["3x°","","75°",""]],n:[3,75],o:["25",["35","sup"],["5","tot"],["75","stop"]],w:"Opposite angles are equal, so 3x = 75 and x = 25."},
+ {t:"Two angles are complementary. One is 34°. What is the other?",o:["56°",["146°","swap"],["326°","tot"],["34°","eq"]],w:"Complementary angles add to 90°. 90 − 34 = 56."}]},
+{id:"Y7-G2",y:7,s:"Geometry",t:"Triangles and moves on a grid",pre:["Y6-G2","Y7-N1"],
+ tip:"Plot the point, use tracing paper to flip or turn the grid, then read off the new coordinates.",
+ m:{ang:"naming the triangle from its small angles only",side:"missing that two equal angles mean two equal sides",axis:"flipping over the wrong line",swap:"only swapping the two coordinates",dir:"turning the wrong way",half:"making a half turn instead of a quarter turn"},
+ q:[
+ {t:"A triangle has angles of 40°, 40° and 100°. What type is it?",o:["Obtuse and isosceles",["Acute and isosceles","ang"],["Obtuse and scalene","side"],["Right-angled and isosceles","ang"]],w:"100° is more than 90°, so it is obtuse. Two equal angles mean two equal sides."},
+ {t:"Point A is reflected in the y-axis. Where does it land?",f:["grid",[[2,5,"A"]]],n:[2,5],o:["(−2, 5)",["(2, −5)","axis"],["(5, 2)","swap"],["(−2, −5)","axis"]],w:"The y-axis is the up-down line. A stays at the same height and moves the same distance to the other side."},
+ {t:"Point B is rotated 90° clockwise about (0, 0). Where does it land?",f:["grid",[[1,3,"B"]]],n:[1,3],o:["(3, −1)",["(−3, 1)","dir"],["(−1, −3)","half"],["(3, 1)","swap"]],w:"Up 3 turns into right 3, and right 1 turns into down 1."}]},
+{id:"Y7-S1",y:7,s:"Statistics",t:"Mean, median, mode and outliers",pre:["Y6-S1"],
+ tip:"Always put the data in order first. Then find the middle, the most common, and the equal share.",
+ m:{uns:"finding the middle without putting the numbers in order",mix:"mixing up mean, median, mode and range",out:"missing how much one extreme value pulls the mean"},
+ q:[
+ {t:"What is the median of 9, 3, 12, 5 and 6?",o:["6",["12","uns"],["7","mix"],["9","mix"]],w:"In order they are 3, 5, 6, 9, 12. The middle one is 6."},
+ {t:"Six market stalls earned 10, 11, 12, 12, 13 and 60 glims. Which measure best describes a typical amount?",o:["The median, because the 60 hardly affects it",["The mean, because it uses every amount","out"],["The range, because it shows the spread","mix"],["The highest amount, because it earned the most",""]],w:"The 60 pulls the mean up to more than 19, which is higher than five of the six amounts. The median is 12."},
+ {t:"What is the mode of 2, 2, 5, 7 and 14?",o:["2",["5","mix"],["6","mix"],["12","mix"]],w:"The mode is the value that appears most often. 2 appears twice."}]},
+{id:"Y7-P1",y:7,s:"Probability",t:"Experiments and chance",pre:["Y6-P1"],
+ tip:"Flip a coin 10 times, then 100 times. Compare the fraction of heads each time with one half.",
+ m:{same:"giving the chance of the event instead of its opposite",more:"giving a probability greater than 1",exact:"expecting results to match the theory exactly",small:"trusting a small number of trials too much",luck:"thinking results must even themselves out",theo:"using the expected chance instead of the results",part:"comparing with the other results, not all of them"},
+ q:[
+ {t:"The probability that a ferry is late is 0.15. What is the probability that it is not late?",o:["0.85",["0.15","same"],["1.15","more"],["0.95",""]],w:"The two chances add to 1. 1 − 0.15 = 0.85."},
+ {t:"A fair coin is flipped 10 times and lands on heads 7 times. It is then flipped 1,000 more times. What is most likely?",o:["The fraction of heads gets closer to 1/2",["There are exactly 500 heads in the 1,000 flips","exact"],["There are about 700 heads in the 1,000 flips","small"],["There are extra tails to make up for the early heads","luck"]],w:"With more trials, results usually settle closer to the expected chance. The coin does not remember earlier flips."},
+ {t:"A dice is rolled 50 times and lands on four 12 times. What is the experimental probability of a four?",o:["12/50",["1/6","theo"],["12/38","part"],["4/50",""]],w:"Experimental probability uses the results: 12 fours out of 50 rolls."}]}
+];
+// Curriculum map label and shared concept id (curriculum/concepts.json) for each question, in order.
+const LABELS = {"Y6-N1": ["N6-10", "N6-03", "N6-10"], "Y6-N2": ["N6-08", "N6-09", "N6-09"], "Y6-N3": ["N6-06", "N6-06", "N6-06"], "Y6-N4": ["N6-14", "N6-14", "N6-12"], "Y6-N5": ["N6-16", "N6-17", "N6-13"], "Y6-A1": ["A6-01", "A6-01", "A6-01"], "Y6-A2": ["A6-02", "A6-02", "A6-02"], "Y6-M1": ["M6-02", "M6-07", "M6-07"], "Y6-M2": ["M6-03", "M6-04", "M6-03"], "Y6-G1": ["M6-06", "M6-06", "M6-06"], "Y6-G2": ["G6-02", "G6-01", "G6-04"], "Y6-S1": ["S6-02", "S6-02", "S6-04"], "Y6-P1": ["P6-02", "P6-02", "P6-02"], "Y7-N1": ["N7-06", "N7-05", "N7-06"], "Y7-N2": ["N7-02", "N7-03", "N7-03"], "Y7-N3": ["N7-12", "N7-15", "N7-15"], "Y7-N4": ["N7-14", "N7-14", "N7-08"], "Y7-N5": ["N7-19", "N7-17", "N7-10"], "Y7-N6": ["N7-18", "N7-18", "N7-18"], "Y7-A1": ["A7-02", "A7-02", "A7-02"], "Y7-A2": ["A7-04", "A7-01", "A7-04"], "Y7-A3": ["A7-07", "A7-06", "A7-07"], "Y7-M1": ["M7-02", "M7-03", "M7-04"], "Y7-G1": ["G7-04", "G7-04", "G7-04"], "Y7-G2": ["G7-01", "G7-02", "G7-02"], "Y7-S1": ["S7-02", "S7-04", "S7-02"], "Y7-P1": ["P7-04", "P7-02", "P7-01"]};
+const IDS = {"Y6-N1": ["number.decimals.place-value", "number.rounding", "number.decimals.place-value"], "Y6-N2": ["number.multiply", "number.divide", "number.divide"], "Y6-N3": ["number.order-of-operations", "number.order-of-operations", "number.order-of-operations"], "Y6-N4": ["number.fractions.add-subtract", "number.fractions.add-subtract", "number.fractions.equivalent"], "Y6-N5": ["number.fractions.of-amount", "number.percentages.of-amount", "number.fractions-decimals-percentages"], "Y6-A1": ["algebra.inequalities", "algebra.inequalities", "algebra.inequalities"], "Y6-A2": ["algebra.patterns", "algebra.patterns", "algebra.patterns"], "Y6-M1": ["measurement.units", "measurement.time", "measurement.time"], "Y6-M2": ["measurement.area", "measurement.volume", "measurement.area"], "Y6-G1": ["measurement.angles", "measurement.angles", "measurement.angles"], "Y6-G2": ["geometry.symmetry", "geometry.shapes", "geometry.symmetry"], "Y6-S1": ["statistics.mean-range", "statistics.mean-range", "statistics.graphs"], "Y6-P1": ["probability.chance", "probability.chance", "probability.chance"], "Y7-N1": ["number.integers.add-subtract", "number.integers.add-subtract", "number.integers.add-subtract"], "Y7-N2": ["number.primes", "number.primes", "number.primes"], "Y7-N3": ["number.fractions.add-any", "number.fractions.multiply-divide", "number.fractions.multiply-divide"], "Y7-N4": ["number.decimals.multiply", "number.decimals.multiply", "number.divide"], "Y7-N5": ["number.percentages.discounts", "number.percentages.discounts", "number.fractions-decimals-percentages"], "Y7-N6": ["number.proportion", "number.proportion", "number.proportion"], "Y7-A1": ["algebra.equations", "algebra.equations", "algebra.equations"], "Y7-A2": ["algebra.like-terms", "algebra.substitution", "algebra.like-terms"], "Y7-A3": ["algebra.linear-patterns", "algebra.coordinates", "algebra.linear-patterns"], "Y7-M1": ["measurement.formulae", "measurement.formulae", "measurement.formulae"], "Y7-G1": ["geometry.angle-puzzles", "geometry.angle-puzzles", "geometry.angle-puzzles"], "Y7-G2": ["geometry.triangles", "geometry.transformations", "geometry.transformations"], "Y7-S1": ["statistics.averages", "statistics.averages", "statistics.averages"], "Y7-P1": ["probability.calculate", "probability.experiments", "probability.experiments"]};
+for (const c of CONCEPTS) c.q.forEach((q, i) => { q.label = LABELS[c.id][i]; q.c = IDS[c.id][i]; });
+if (typeof module !== "undefined") module.exports = CONCEPTS;

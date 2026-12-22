@@ -1,0 +1,28 @@
+{
+  "id": "driftmarket",
+  "kind": "game",
+  "title": "The Driftmarket Run",
+  "blurb": "Five days, one leaky boat, and Fennimore Gilt thinks you can't out-trade a professional.",
+  "strand": "number",
+  "host": "fennimore",
+  "concepts": [
+    "number.y5.multiply",
+    "number.y5.add-subtract",
+    "number.y5.times-tables",
+    "number.y5.decimals",
+    "number.y5.parts-of-amounts",
+    "number.multiply",
+    "number.divide",
+    "number.decimals.add-subtract",
+    "number.decimals.multiply",
+    "number.fractions.of-amount",
+    "number.percentages.of-amount",
+    "number.percentages.discounts",
+    "statistics.mean-range",
+    "statistics.averages",
+    "probability.chance",
+    "probability.calculate",
+    "probability.experiments"
+  ],
+  "minutes": 10
+}

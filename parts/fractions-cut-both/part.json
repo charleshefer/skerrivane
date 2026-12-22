@@ -1,0 +1,12 @@
+{
+  "id": "fractions-cut-both",
+  "kind": "lesson",
+  "title": "Neither One Fits",
+  "blurb": "Two fractions, two different sizes. The bread knife will be needed twice.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions.add-any"
+  ],
+  "minutes": 8
+}

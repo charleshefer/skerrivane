@@ -1,0 +1,12 @@
+{
+  "id": "fractions-past-one",
+  "kind": "lesson",
+  "title": "The Honey Problem",
+  "blurb": "More than one whole jar has gone missing. Toggle would like to explain.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions.add-any"
+  ],
+  "minutes": 12
+}

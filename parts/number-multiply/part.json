@@ -1,0 +1,12 @@
+{
+  "id": "number-multiply",
+  "kind": "lesson",
+  "title": "A Very Large Order",
+  "blurb": "Forty-six trays, thirty-five buns each, and somebody has to count them.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.multiply"
+  ],
+  "minutes": 12
+}

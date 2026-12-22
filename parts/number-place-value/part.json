@@ -1,0 +1,12 @@
+{
+  "id": "number-place-value",
+  "kind": "lesson",
+  "title": "The Biggest Bread Order",
+  "blurb": "The Muddle has been moving zeros about. The bakery now owes somebody 60,000 pies.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.place-value"
+  ],
+  "minutes": 10
+}

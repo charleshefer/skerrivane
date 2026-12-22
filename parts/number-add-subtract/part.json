@@ -1,0 +1,12 @@
+{
+  "id": "number-add-subtract",
+  "kind": "lesson",
+  "title": "The Scorched Ledger",
+  "blurb": "Toggle hiccuped on the accounts. Some of the totals are now soot.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.add-subtract"
+  ],
+  "minutes": 12
+}

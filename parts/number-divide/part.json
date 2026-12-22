@@ -1,0 +1,12 @@
+{
+  "id": "number-divide",
+  "kind": "lesson",
+  "title": "Fair Shares, Mostly",
+  "blurb": "Share the buns out evenly. Toggle has offered to look after any left over.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.divide"
+  ],
+  "minutes": 12
+}

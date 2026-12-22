@@ -1,0 +1,12 @@
+{
+  "id": "fractions-same-amount",
+  "kind": "lesson",
+  "title": "Same Bread, New Name",
+  "blurb": "One half, two quarters, four eighths. The bakery’s labels have gone foggy.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions.equivalent"
+  ],
+  "minutes": 10
+}
