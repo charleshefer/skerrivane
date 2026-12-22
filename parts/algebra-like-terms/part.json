@@ -1,0 +1,12 @@
+{
+  "id": "algebra-like-terms",
+  "kind": "lesson",
+  "title": "The Thread Box",
+  "blurb": "Spools with spools, buttons with buttons. The Muddle tipped the whole box out.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.like-terms"
+  ],
+  "minutes": 10
+}

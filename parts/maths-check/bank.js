@@ -145,11 +145,11 @@ const BANK = (() => {
 
   const sig = (x) => x.t + "|" + (x.e || "") + "|" + (x.f ? JSON.stringify(x.f) : "");
   // A new question on this concept whose signature is not in `seen`.
-  function make(id, seen, k = int(0, 99)) {
-    const list = M[id]; if (!list) return null;
+  function make(id, seen, k = int(0, 99), from = M) {
+    const list = from[id]; if (!list) return null;
     for (let i = 0; i < 4000; i++) { const x = list[(k + Math.floor(i / 400)) % list.length](); if (x && !seen.has(sig(x))) return { ...x, c: id }; }
     return null;
   }
-  return { make, sig, ids: Object.keys(M), makers: M };
+  return { make, sig, ids: Object.keys(M), makers: M, pics: {}, kit: { q, int, pick, mixUp, gcd, N, fr, raw, r6, dur, xy } };
 })();
 if (typeof module !== "undefined") module.exports = BANK;

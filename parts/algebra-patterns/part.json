@@ -1,0 +1,12 @@
+{
+  "id": "algebra-patterns",
+  "kind": "lesson",
+  "title": "The Fence That Wouldn’t Stop",
+  "blurb": "Marguerite started a small stick fence. It is now most of the way round the island.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.patterns"
+  ],
+  "minutes": 10
+}

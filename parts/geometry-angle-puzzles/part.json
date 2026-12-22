@@ -1,0 +1,12 @@
+{
+  "id": "geometry-angle-puzzles",
+  "kind": "lesson",
+  "title": "The Locked Observatory",
+  "blurb": "Every lock is a missing angle. No guessing. The door can tell.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.angle-puzzles"
+  ],
+  "minutes": 12
+}

@@ -1,0 +1,12 @@
+{
+  "id": "algebra-equations",
+  "kind": "lesson",
+  "title": "What’s in the Sack?",
+  "blurb": "Fennimore won’t say what’s in his sacks. The scales will.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.equations"
+  ],
+  "minutes": 12
+}

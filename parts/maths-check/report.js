@@ -19,7 +19,7 @@ const REPORT = (() => {
     case "spin": return ` ${[["r", "red"], ["b", "blue"], ["y", "yellow"]].map(([c, w]) => `${a[0].split(c).length - 1} ${w}`).join(", ")}.`;
     case "rect": return " The rectangle is longer than it is wide.";
     case "flip": return " B is a mirror image of A.";
-    default: return ""; } };
+    default: { const d = /aria-label="([^"]*)"/.exec(FIG[k](...a)); return d ? ` Picture: ${d[1].replace(/\.$/, "")}.` : ""; } } };
   const text = (o) => (typeof o === "string" ? o : o[0]);
   function question(q) {
     const picks = /^(Which|A bag|Where)|Which /.test(q.t) && !/coordinates|How many|factor of|multiple of|What is/.test(q.t) ? ` Choices: ${q.o.map(text).sort().join("; ")}.` : "";

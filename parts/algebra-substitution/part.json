@@ -1,0 +1,12 @@
+{
+  "id": "algebra-substitution",
+  "kind": "lesson",
+  "title": "The Secret Recipe",
+  "blurb": "Marguerite writes recipes in letters so Toggle can’t read them. You can.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.substitution"
+  ],
+  "minutes": 10
+}

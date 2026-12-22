@@ -1,0 +1,12 @@
+{
+  "id": "geometry-shapes",
+  "kind": "lesson",
+  "title": "The Shape Inspector",
+  "blurb": "Quillan’s map has forgotten which shapes are which. Awkward, for a map.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.shapes"
+  ],
+  "minutes": 10
+}

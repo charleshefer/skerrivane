@@ -38,7 +38,7 @@ function answered({ concept, correct, hint, question, given, expected, slip }) {
   const r = touch(concept); if (!r) return;
   r.n++; if (correct) { r.ok++; S.glims += hint ? 1 : 2; } r.last = Date.now();
   const t = (v, n) => v == null ? undefined : String(v).slice(0, n);
-  S.log.push({ t: r.last, c: concept, p: open?.id, ok: correct ? 1 : 0, h: hint ? 1 : undefined, q: t(question, 240), g: t(given, 80), e: t(expected, 80), s: correct ? undefined : t(slip, 90) });
+  S.log.push({ t: r.last, c: concept, p: open?.id, ok: correct ? 1 : 0, h: hint ? 1 : undefined, q: t(question, 400), g: t(given, 80), e: t(expected, 80), s: correct ? undefined : t(slip, 90) });
   if (S.log.length > 1500) S.log.splice(0, S.log.length - 1500);
   const d = today(); d.q++; if (correct) d.ok++; d.ms += Math.min(r.last - (d.at || r.last - 3e4), 18e4); d.at = r.last;
   if (open?.kind === 'check') { mark(); return save(); } // a check sets understanding once, when it finishes

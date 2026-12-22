@@ -1,0 +1,12 @@
+{
+  "id": "geometry-symmetry",
+  "kind": "lesson",
+  "title": "Turn It, Flip It, Slide It",
+  "blurb": "Every tile on Highcorner has been put down the wrong way round. Except one.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.symmetry"
+  ],
+  "minutes": 10
+}

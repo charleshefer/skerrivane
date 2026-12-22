@@ -8,7 +8,6 @@ let app, state = { v: 2, year: null, runs: {}, seen: [], task: null };
 // ---- text helpers. All text comes from questions.js, so it is trusted markup-free text.
 const fmt = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/(\d+)\/(\d+)/g, '<span class="fr"><b>$1</b><s>/</s><b>$2</b></span>');
-const dragon = (who, mood) => (window.dragonSVG ? dragonSVG(who, { mood }) : "");
 const lantern = (kind) => { // lit | flicker | out | seen | now | todo
   const glass = { lit: "#f6b93b", flicker: "#8a7440", out: "#1b3550", seen: "#a9c0cb", now: "#dce8ec", todo: "#1b3550" }[kind];
   return `<svg viewBox="0 0 26 38" aria-hidden="true"><path d="M12 0h2v7h-2zM6 7h14l2 5H4zM5 31h16v4H5z" fill="${kind === "now" ? "#f6b93b" : "#5d7f99"}"/><path d="M5 12h16v19H5z" fill="${glass}"/>${
@@ -28,7 +27,8 @@ function order(id) {
 const LOWER = ["Y6-N1","Y6-A2","Y6-N2","Y6-G2","Y6-N4","Y6-S1","Y6-N5","Y6-M2","Y6-A1","Y6-P1","Y6-N3","Y6-M1","Y6-G1"].map((i) => byId[i]);
 const topics = (y) => (y === 6 ? LOWER : listFor(7));
 const key = (c, i) => c.id + "." + (c.y === 5 ? i : (i + run().attempt) % 3); // a repeat starts from a different question
-const qAt = (c, i) => c.q[+key(c, i).split(".").pop()];
+const qAt = (c, i) => run().made?.[key(c, i)] || c.q[+key(c, i).split(".").pop()]; // made: picture questions swapped in for this run
+const noteOf = (c, k) => c.m[k] || k || ""; // hand-written questions store a tag, made ones store the note itself
 function tally(c) {
   const { ans } = run(); let asked = 0, good = 0, first; const tags = {};
   for (let i = 0; i < 3; i++) { const p = ans[key(c, i)]; if (p === undefined) break; if (!i) first = p; asked++; if (p === 0) good++; else if (p > 0) { const t = qAt(c, i).o[p][1]; if (t) tags[t] = (tags[t] || 0) + 1; } }
@@ -55,7 +55,7 @@ function upperOpen() {
 // ---- start
 function start() {
   const label = (y) => { const r = state.runs[y]; return !r ? "Start here" : r.done ? "See what we found" : "Carry on where you stopped"; }, open = upperOpen();
-  root.innerHTML = `<div class="start"><div class="art">${dragon("ottoline", "calm")}</div><div>
+  root.innerHTML = `<div class="start"><div class="art">${OTTO.svg("lantern")}</div><div>
     <h1>The Lantern Inspection</h1>
     <p>“I am Keeper Ottoline. I look after the Long Lamp. The fog has got into some of the lanterns, and I need a Lamplighter to help me find out which.”</p>
     <p>Have paper and a pencil ready, and leave the calculator behind. If something is new to you, say so. That helps me more than a guess.</p>
@@ -64,14 +64,14 @@ function start() {
   root.querySelectorAll(".year").forEach((b) => b.onclick = () => { state.year = +b.dataset.y; const r = run(); if (r.told === Object.keys(r.ans).length && !r.done) nextRound(); save(); go(); });
 }
 // ---- a question
-const LINES = ["“Take your time. The lamp has waited nine hundred years.”", "“Rough working is good working.”", "“Hmm. Yes. Carry on… I was only resting my eyes.”", "“Toggle, please stop hiccuping on the lanterns.”", "“If it is new to you, tell me. New is allowed.”", "“Read it twice. I always do. Mostly because I fall asleep.”"];
-// What the screen needs: the question, its id, a strip of lanterns, the count line, the host's line, and what to do with an answer.
-function show({ q, id, strip, count, line, sleepy, picked }) {
+const picOf = (q) => (q.f ? `<div class="figure">${FIG[q.f[0]](...q.f.slice(1))}</div>` : "");
+// What the screen needs: the question, its id, a strip of lanterns, the count line, Ottoline's pose and line, and what to do with an answer.
+function show({ q, id, strip, count, line, pose, picked }) {
   root.innerHTML = `<div class="rope" role="img" aria-label="${count}">${strip.map((k) => `<i>${lantern(k)}</i>`).join("")}</div>
-  <div class="ask"><div class="host">${dragon("ottoline", sleepy ? "sleepy" : "calm")}<p>${line}</p></div>
+  <div class="ask"><div class="host">${OTTO.svg(pose)}<p>${line || OTTO.says(pose)}</p></div>
   <form class="panel fog q${q.f ? " fig" : ""}">
     <div class="text"><h1 id="qt" tabindex="-1">${fmt(q.t)}</h1>${q.e ? `<p class="e">${fmt(q.e)}</p>` : ""}</div>
-    ${q.f ? `<div class="figure">${FIG[q.f[0]](...q.f.slice(1))}</div>` : ""}
+    ${picOf(q)}
     <fieldset><legend>Choose one answer</legend>${order(id).map((k, j) => `<label class="opt"><input type="radio" name="pick" id="opt-${j + 1}" value="${k}"><span>${fmt(k ? q.o[k][0] : q.o[0])}</span></label>`).join("")}
       <label class="opt idk"><input type="radio" name="pick" id="opt-5" value="${IDK}"><span>Not sure, or it’s new to me</span></label></fieldset>
     <div class="foot"><span>${count}</span><button class="btn" id="next" disabled>Next</button></div>
@@ -86,11 +86,11 @@ function tell(q, p, note) {
   const slip = p > 0 && REPORT.slip(note); if (slip) a.slip = slip; app.answer(a);
 }
 function ask(c, i) {
-  const { ans } = run(), q = qAt(c, i), id = key(c, i), n = Object.keys(ans).length, cs = topics(state.year), w = walk(state.year), back = c.y < 6;
+  const { ans } = run(); swapIn(c, i); const q = qAt(c, i), id = key(c, i), n = Object.keys(ans).length, cs = topics(state.year), w = walk(state.year), back = c.y < 6;
   const settled = (x) => w.some((t) => t.c === x && t.level), at = back ? w.filter((t) => t.c.y > 5).pop().c : c, done = cs.filter((x) => x !== at && settled(x)).length;
-  show({ q, id, strip: cs.map((x) => (x === at ? "now" : settled(x) ? "seen" : "todo")), count: `Lantern ${done + 1} of ${cs.length}`, sleepy: Math.floor(n / 3) % 3 === 2,
-    line: back && !i ? "“Let us look underneath this one for a moment.”" : LINES[Math.floor(n / 3) % LINES.length],
-    picked(p) { ans[id] = p; saw(q); save(); tell(q, p, p > 0 ? c.m[q.o[p][1]] : ""); go(); } });
+  show({ q, id, strip: cs.map((x) => (x === at ? "now" : settled(x) ? "seen" : "todo")), count: `Lantern ${done + 1} of ${cs.length}`, pose: OTTO.at(n + 4 * run().attempt),
+    line: back && !i ? "“Let us look underneath this one for a moment.”" : "",
+    picked(p) { ans[id] = p; saw(q); save(); tell(q, p, p > 0 ? noteOf(c, q.o[p][1]) : ""); go(); } });
 }
 addEventListener("keydown", (e) => { if (e.metaKey || e.ctrlKey || e.altKey || !/^[1-5]$/.test(e.key)) return; const o = document.getElementById("opt-" + e.key); if (o) { o.checked = true; o.focus(); o.dispatchEvent(new Event("change", { bubbles: true })); } });
 
@@ -100,7 +100,20 @@ const saw = (q) => { const h = hash(BANK.sig(q)); if (!state.seen.includes(h)) s
 const YEAR = {}; for (const id of BANK.ids) YEAR[id] = id.includes(".y5.") ? 5 : 7; for (const c of CONCEPTS) c.q.forEach((q) => { YEAR[q.c] = Math.min(YEAR[q.c], c.y); });
 // Hand-written questions for a concept, at the level the concept starts at (a Year 6 concept gets no Year 7 question).
 const written = (id) => [...CONCEPTS, ...FOUNDATIONS].flatMap((c) => c.q.filter((q) => q.c === id && c.y === YEAR[id]).map((q) => ({ ...q, o: [q.o[0], ...q.o.slice(1).map(([t, k]) => [t, c.m[k] || ""])] })));
-function newQuestion(id, mode, k) {
+// A picture question for a concept that she hasn't seen, not the same kind of picture as last time if that can be helped.
+function picture(id, last) {
+  const seen = { has: (s) => state.seen.includes(hash(s)) }; let q = null;
+  for (let i = 0; i < 6; i++) { q = BANK.make(id, seen, undefined, BANK.pics) || q; if (!q || q.f[0] !== last) break; }
+  return q;
+}
+// In the full inspection, about two questions in three have a picture. A question she has already answered never changes.
+function swapIn(c, i) {
+  const r = run(), id = key(c, i), n = Object.keys(r.ans).length, q = c.q[+id.split(".").pop()];
+  if (r.ans[id] !== undefined || r.made?.[id] || q.f || n % 3 === 1) return;
+  const p = picture(q.c, r.pic); if (!p) return; (r.made ||= {})[id] = { t: p.t, f: p.f, o: p.o, w: p.w, c: q.c }; r.pic = p.f[0]; save();
+}
+function newQuestion(id, mode, k, wantPicture, last) {
+  const pic = wantPicture && picture(id, last); if (pic) { saw(pic); return pic; }
   const seen = { has: (s) => state.seen.includes(hash(s)) }, fresh = written(id).filter((q) => !seen.has(BANK.sig(q)));
   const q = (mode === "check" && fresh[0]) || BANK.make(id, seen, k) || fresh[0] || BANK.make(id, new Set(), k); // the last one repeats only when a concept has run dry
   if (q) saw(q); return q;
@@ -108,7 +121,7 @@ function newQuestion(id, mode, k) {
 function taskStart(task) {
   if (state.task?.id !== task.id) {
     const ids = task.concepts.filter((id) => BANK.makers[id]), n = Math.max(ids.length, task.questions || ids.length), qs = [];
-    ids.forEach((id, i) => { const many = Math.floor(n / ids.length) + (i < n % ids.length ? 1 : 0), k = state.seen.length; for (let j = 0; j < many; j++) { const q = newQuestion(id, task.mode, k + j); if (q) qs.push({ q: { t: q.t, e: q.e, f: q.f, o: q.o, w: q.w, c: id }, p: null }); } });
+    ids.forEach((id, i) => { const many = Math.floor(n / ids.length) + (i < n % ids.length ? 1 : 0), k = state.seen.length; for (let j = 0; j < many; j++) { const q = newQuestion(id, task.mode, k + j, qs.length % 3 !== 1, qs.at(-1)?.q.f?.[0]); if (q) qs.push({ q: { t: q.t, e: q.e, f: q.f, o: q.o, w: q.w, c: id }, p: null }); } });
     state.task = { id: task.id, mode: task.mode, qs, told: false }; save();
   }
   taskGo();
@@ -116,18 +129,18 @@ function taskStart(task) {
 function taskGo() {
   const T = state.task, i = T.qs.findIndex((x) => x.p === null); if (i < 0) return taskEnd();
   const { q } = T.qs[i];
-  show({ q, id: BANK.sig(q), strip: T.qs.map((_, j) => (j < i ? "seen" : j === i ? "now" : "todo")), count: `Question ${i + 1} of ${T.qs.length}`, sleepy: i % 4 === 3,
-    line: T.mode === "recheck" && !i ? "“Toggle tells me you have been practising. Show me.”" : LINES[(state.seen.length + i) % LINES.length],
+  show({ q, id: BANK.sig(q), strip: T.qs.map((_, j) => (j < i ? "seen" : j === i ? "now" : "todo")), count: `Question ${i + 1} of ${T.qs.length}`, pose: OTTO.at(parseInt(hash(T.id), 36) % 97 + i),
+    line: T.mode === "recheck" && !i ? "“Toggle tells me you have been practising. Show me.”" : "",
     picked(p) { T.qs[i].p = p; save(); tell(q, p, p > 0 ? q.o[p][1] : ""); taskGo(); } });
 }
 function taskEnd() {
   const T = state.task, by = {}; for (const { q, p } of T.qs) { const s = by[q.c] ||= [0, 0]; s[1]++; if (p === 0) s[0]++; }
   const good = T.qs.filter((x) => x.p === 0).length, n = T.qs.length, miss = T.qs.filter((x) => x.p !== 0), re = T.mode === "recheck", lit = re && good / n >= .66;
   if (!T.told) { T.told = true; save(); app.finish({ summary: `${re ? "Recheck" : "Check"}: ${good} of ${n} right.`, results: Object.fromEntries(Object.entries(by).map(([k, [g, m]]) => [k, g / m])),
-    details: T.qs.map(({ q, p }) => ({ concept: q.c, question: q.t + (q.e ? " " + q.e : ""), correct: p === 0, chose: p === IDK ? "Not sure" : p === 0 ? q.o[0] : q.o[p][0], answer: q.o[0], note: p > 0 ? q.o[p][1] : "" })) }); }
-  root.innerHTML = `<div class="start"><div class="art">${dragon("ottoline", "happy")}</div><div><h1 id="qt" tabindex="-1">${lit ? "That lantern is lit" : re ? "Nearly. The fog is thinner" : "That will do nicely"}</h1>
+    details: T.qs.map(({ q, p }) => ({ concept: q.c, question: REPORT.question(q), correct: p === 0, chose: p === IDK ? "Not sure" : p === 0 ? q.o[0] : q.o[p][0], answer: q.o[0], note: p > 0 ? q.o[p][1] : "" })) }); }
+  root.innerHTML = `<div class="start"><div class="art">${OTTO.svg("party")}</div><div><h1 id="qt" tabindex="-1">${lit ? "That lantern is lit" : re ? "Nearly. The fog is thinner" : "That will do nicely"}</h1>
     <p>${lit ? "“Look at that. I can see right across the harbour.”" : re ? "“We will come at this one from another side. That is how most lanterns get lit.”" : `“${good ? `${good} of those ${good > 1 ? "were" : "was"} already glowing. ` : ""}Now I know where to send you next.”`}</p>
-    ${miss.length ? `<details><summary>See how ${miss.length > 1 ? "these" : "this one"} worked</summary><div class="rev">${miss.map(({ q }) => `<div><p><b>${fmt(q.t)}</b> ${q.e ? fmt(q.e) : ""}</p><p>The answer is <b>${fmt(q.o[0])}</b>.</p><p class="small">${fmt(q.w)}</p></div>`).join("")}</div></details>` : ""}
+    ${miss.length ? `<details><summary>See how ${miss.length > 1 ? "these" : "this one"} worked</summary><div class="rev">${miss.map(({ q }) => `<div><p><b>${fmt(q.t)}</b> ${q.e ? fmt(q.e) : ""}</p>${picOf(q)}<p>The answer is <b>${fmt(q.o[0])}</b>.</p><p class="small">${fmt(q.w)}</p></div>`).join("")}</div></details>` : ""}
     <div class="acts"><button class="btn" id="exit">${app.live ? "Carry on" : "Done"}</button></div></div></div>`;
   document.getElementById("exit").onclick = () => { if (app.live) app.exit(); else start(); };
   document.getElementById("qt").focus({ preventScroll: true }); scrollTo(0, 0);
@@ -148,18 +161,18 @@ function ranked(ts) { // weakest first, but anything it builds on comes before i
 function pattern({ c, tags, isNew }) {
   if (isNew) return "You told me this one is new. Good, now I know where to begin.";
   const [tag, n] = Object.entries(tags).sort((a, b) => b[1] - a[1])[0] || []; if (!tag) return "";
-  return n > 1 ? `Some of your answers fit with ${c.m[tag]}.` : `One answer fits with ${c.m[tag]}. It might just be a slip.`;
+  return n > 1 ? `Some of your answers fit with ${noteOf(c, tag)}.` : `One answer fits with ${noteOf(c, tag)}. It might just be a slip.`;
 }
 // ts: the topics to show. final: the whole inspection is finished, otherwise this is the end of a round.
 function results(ts, final) {
   const { ans } = run(), cs = topics(state.year), first = ranked(ts).slice(0, final ? 3 : 2), g = (l) => ts.filter((t) => t.level === l), lit = g("secure").filter((t) => t.c.y > 5).length;
   const col = (l, kind, title, sub, none) => `<section><h2>${title}</h2><p class="small">${sub}</p>${g(l).length ? `<ul>${g(l).map((t) => `<li>${lantern(kind)}<span>${t.c.t}</span></li>`).join("")}</ul>` : `<p>${none}</p>`}</section>`;
-  root.innerHTML = `<div class="res-top"><div>${dragon("ottoline", "happy")}</div><div><h1 id="qt" tabindex="-1">${!final ? (g("secure").length === ts.length ? "All of those are burning bright" : "That round is done") : lit * 2 >= cs.length ? `${lit} of ${cs.length} lanterns are burning bright` : "Now we know where to begin"}</h1>
+  root.innerHTML = `<div class="res-top"><div>${OTTO.svg("party")}</div><div><h1 id="qt" tabindex="-1">${!final ? (g("secure").length === ts.length ? "All of those are burning bright" : "That round is done") : lit * 2 >= cs.length ? `${lit} of ${cs.length} lanterns are burning bright` : "Now we know where to begin"}</h1>
     <p>${final ? "“Good, careful work, Lamplighter. I only asked a few questions for each lantern, so this is a first look and not the last word.”" : "“Thank you, Lamplighter. That is enough questions for one go. I am off to rest my eyes.”"}</p></div></div>
   ${first.length ? `<h2>Light ${first.length > 1 ? "these" : "this"} first</h2><div class="big">${first.map((t) => `<article class="panel fog"><h3>${t.c.t}</h3>${pattern(t) ? `<p>${pattern(t)}</p>` : ""}<p><b>Try this:</b> ${fmt(t.c.tip)}</p></article>`).join("")}</div>` : ""}
   <div class="groups">${col("secure", "lit", "Burning bright", "These look secure", "Your first one is waiting.")}${col("again", "flicker", "Flickering", "Nearly there", "None just now.")}${col("attention", "out", "Ready to light", "Good ones to practise next", "None just now.")}</div>
   <details><summary>Look back at every question</summary><div class="rev">${ts.flatMap((t) => [...Array(t.asked).keys()].map((i) => [t.c, i])).map(([c, i]) => { const q = qAt(c, i), p = ans[key(c, i)];
-    return `<div><p><b>${fmt(q.t)}</b> ${q.e ? fmt(q.e) : ""}</p><p>${p === 0 ? `You chose ${fmt(q.o[0])}, which is right.` : `${p === IDK ? "You said this was new, or you weren’t sure." : `You chose ${fmt(q.o[p][0])}.`} The answer is <b>${fmt(q.o[0])}</b>.`}</p><p class="small">${fmt(q.w)}</p></div>`; }).join("")}</div></details>
+    return `<div><p><b>${fmt(q.t)}</b> ${q.e ? fmt(q.e) : ""}</p>${picOf(q)}<p>${p === 0 ? `You chose ${fmt(q.o[0])}, which is right.` : `${p === IDK ? "You said this was new, or you weren’t sure." : `You chose ${fmt(q.o[p][0])}.`} The answer is <b>${fmt(q.o[0])}</b>.`}</p><p class="small">${fmt(q.w)}</p></div>`; }).join("")}</div></details>
   <div class="acts">${final ? "" : `<button class="btn" id="stop">${first.length ? "Go and practise" : "Stop for now"}</button><button class="btn quiet" id="on">Another round</button>`}${final && app.live ? '<button class="btn" id="exit">Go to the map</button>' : ""}${final ? '<button class="btn quiet" id="years">Back to the lanterns</button><button class="btn quiet" id="again">Inspect these again</button>' : ""}<span id="sure" hidden>This replaces these results. <button class="btn quiet" id="yes">Start a new inspection</button></span></div>`;
   const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
   on("exit", () => app.exit()); on("stop", () => { if (app.live) app.exit(); else start(); }); on("on", () => { nextRound(); go(); }); on("years", () => { start(); scrollTo(0, 0); });

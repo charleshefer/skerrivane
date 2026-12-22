@@ -1,0 +1,12 @@
+{
+  "id": "algebra-inequalities",
+  "kind": "lesson",
+  "title": "Keeping the Scales Honest",
+  "blurb": "Fennimore’s market scales have been wobbling. Work out which side is really heavier.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.inequalities"
+  ],
+  "minutes": 10
+}

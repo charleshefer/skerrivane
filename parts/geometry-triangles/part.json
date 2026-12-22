@@ -1,0 +1,12 @@
+{
+  "id": "geometry-triangles",
+  "kind": "lesson",
+  "title": "Triangles Have Two Names",
+  "blurb": "One name for its sides, one for its angles. Quillan keeps mixing them up at parties.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.triangles"
+  ],
+  "minutes": 10
+}

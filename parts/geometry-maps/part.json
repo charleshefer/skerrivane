@@ -1,0 +1,12 @@
+{
+  "id": "geometry-maps",
+  "kind": "lesson",
+  "title": "The Map That Got Lost",
+  "blurb": "Quillan has a map, a compass and no idea. Help him home.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.maps"
+  ],
+  "minutes": 10
+}

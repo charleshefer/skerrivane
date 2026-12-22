@@ -1,0 +1,12 @@
+{
+  "id": "algebra-linear-patterns",
+  "kind": "lesson",
+  "title": "The Staircase of Spools",
+  "blurb": "Every step has the same number of spools more. Work out the thousandth without climbing.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.linear-patterns"
+  ],
+  "minutes": 12
+}

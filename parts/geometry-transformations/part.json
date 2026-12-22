@@ -1,0 +1,12 @@
+{
+  "id": "geometry-transformations",
+  "kind": "lesson",
+  "title": "The Moving Lighthouse",
+  "blurb": "Somebody keeps moving the lighthouse on the map. You can work out where it went.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.transformations"
+  ],
+  "minutes": 12
+}

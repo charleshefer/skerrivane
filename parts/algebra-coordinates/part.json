@@ -1,0 +1,12 @@
+{
+  "id": "algebra-coordinates",
+  "kind": "lesson",
+  "title": "Quillan Is Lost Again",
+  "blurb": "The mapmaker has mislaid himself. Two numbers will find him.",
+  "strand": "algebra",
+  "host": "quillan",
+  "concepts": [
+    "algebra.coordinates"
+  ],
+  "minutes": 10
+}

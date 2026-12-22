@@ -42,6 +42,7 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50
 .btn,summary{min-height:44px;touch-action:manipulation}
 .foot span{font-size:16px;color:#3c566b}
 .figure svg{width:100%;max-height:270px;display:block}
+.rev .figure{max-width:300px;margin:8px 0;padding:10px;background:var(--fog,#dce8ec);border-radius:11px;color:var(--paper-ink)}
 .figure table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .figure td,.figure th{border:2px solid #9fb6c1;padding:8px 10px;text-align:center;font-weight:400}.figure th{text-align:left;font-weight:700}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.12;margin:0 .12em}
@@ -59,15 +60,22 @@ details{margin:0 0 22px}summary{cursor:pointer;font-weight:700;padding:8px 0}
 .rev{display:grid;gap:12px}.rev div{border-top:2px solid var(--ink-3);padding-top:11px}.rev p{margin:0 0 .25em;max-width:none}
 .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 @media(min-width:641px) and (max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}.host{display:none}}
+@media(min-width:641px) and (max-width:860px) and (min-height:900px){.host{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}.host p{margin:0;font-size:19px}
+.q.fig{grid-template-columns:minmax(0,1fr)}.q.fig .figure{max-width:560px;width:100%;justify-self:center}.figure svg{max-height:310px}.q.fig fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:600px) and (min-width:641px){main{padding:8px 28px 6px}.rope{margin-bottom:8px}.q{gap:11px}.panel.q{padding-top:14px;padding-bottom:12px}}
+@media(min-width:1000px) and (min-height:680px){.q.fig{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}.figure svg{max-height:340px}}
 @media(max-width:640px){main{padding:16px}.start,.ask,.res-top,.groups,.q.fig,.q:not(.fig) fieldset{grid-template-columns:minmax(0,1fr)}.start{min-height:0}.start .art{max-width:240px}.host{display:none}.res-top svg{max-width:150px}h1{font-size:38px}}
 </style></head><body>
 <main id="app"><p>Lighting the lamps…</p></main>
 <script src="../../shared/bridge.js"></script>
 <script src="../../shared/dragons.js"></script>
+<script src="../../shared/ottoline.js"></script>
 <script src="questions.js"></script>
 <script src="foundations.js"></script>
 <script src="report.js"></script>
 <script src="bank.js"></script>
+<script src="picbank.js"></script>
 <script src="figures.js"></script>
+<script src="pictures.js"></script>
 <script src="check.js"></script>
 </body></html>
