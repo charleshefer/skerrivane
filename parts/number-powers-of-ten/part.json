@@ -1,0 +1,12 @@
+{
+  "id": "number-powers-of-ten",
+  "kind": "lesson",
+  "title": "Ten, Ten, Ten Again",
+  "blurb": "Marguerite got tired of writing zeros. She found a shorter way.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.powers-of-ten"
+  ],
+  "minutes": 10
+}

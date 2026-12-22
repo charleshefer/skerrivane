@@ -1,0 +1,12 @@
+{
+  "id": "number-percentages",
+  "kind": "lesson",
+  "title": "Ten Per Cent Is the Key",
+  "blurb": "If you can find ten per cent, you can find nearly anything.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.percentages.of-amount"
+  ],
+  "minutes": 10
+}

@@ -1,0 +1,12 @@
+{
+  "id": "number-part-of",
+  "kind": "lesson",
+  "title": "Two Thirds of the Buns",
+  "blurb": "Fennimore promised two thirds of the buns to the Captain. He has only just asked how many that is.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions.of-amount"
+  ],
+  "minutes": 10
+}

@@ -187,10 +187,12 @@ function showMap() {
   if (due >= 0 && (due === 0 || CONCEPTS.length)) talk(due, () => { S.chapters = due + 1; save(); if (screen === 'map') showMap(); });
 }
 function showIsle(k) {
-  const cs = inStrand(k), ps = partsFor(k), words = { lit: 'Lit', flicker: 'Flickering, ready to work on', unseen: 'Not inspected yet' };
+  // Most useful first: games, then lessons for lanterns that need work and are ready for it, then new ones, then finished ones.
+  const rank = (p) => p.kind === 'game' ? -1 : Math.min(...(p.concepts || []).map((id) => { const c = byId(id), s = stateOf(id); return s === 'lit' ? 3 : (c?.needs || []).some(weak) ? 2 : s === 'flicker' ? rec(id).m : 1; }), 4);
+  const cs = inStrand(k), ps = partsFor(k).map((p) => [rank(p), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), words = { lit: 'Lit', flicker: 'Flickering, ready to work on', unseen: 'Not inspected yet' };
   render(topbar() + `<div class="scroll"><div class="wrap"><div class="isle-head">${isleSVG(k)}<div><h1>${ISLE_NAMES[k]}</h1><p>${ABOUT[k]}</p></div>${dragonSVG(HOST[k], { flip: true })}</div>
     <div class="cols"><div><h2>Lanterns</h2><ul class="lanterns">${cs.map((c) => { const s = stateOf(c.id); return `<li>${lanternSVG(s)}<div><b>${esc(c.label)}</b><small>${words[s]}</small></div></li>`; }).join('') || '<li>The fog is too thick to see any.</li>'}</ul></div>
-    <div><h2>Things to do here</h2>${ps.map(partCard).join('') || '<p>The boats cannot land here yet. New lessons for this island are on their way.</p>'}</div></div></div></div>`, 'isle');
+    <div><h2>Things to do here</h2>${ps.slice(0, 4).map(partCard).join('')}${ps.length > 4 ? `<details class="more"><summary>Show ${ps.length - 4} more</summary>${ps.slice(4).map(partCard).join('')}</details>` : ''}${ps.length ? '' : '<p>The boats cannot land here yet. New lessons for this island are on their way.</p>'}</div></div></div></div>`, 'isle');
 }
 function showStory() {
   render(topbar('The story so far') + `<div class="scroll"><div class="wrap">${CHAPTERS.map((c, i) => i < S.chapters ? `<button class="part" data-chapter="${i}">${dragonSVG(c.lines[0][0], { mood: c.lines[0][1] })}<div><h3>${i + 1}. ${c.title}</h3><span>Read it again</span></div></button>` : '').join('')}${S.chapters < CHAPTERS.length ? '<p>More of the story appears as the lanterns are lit.</p>' : ''}</div></div>`, 'story');

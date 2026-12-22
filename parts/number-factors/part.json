@@ -1,0 +1,12 @@
+{
+  "id": "number-factors",
+  "kind": "lesson",
+  "title": "Rows of Buns",
+  "blurb": "Fennimore insists that buns stand in perfect rows. Work out which rows are possible.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.factors"
+  ],
+  "minutes": 9
+}

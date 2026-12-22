@@ -1,0 +1,12 @@
+{
+  "id": "number-primes",
+  "kind": "lesson",
+  "title": "The Numbers That Won’t Share",
+  "blurb": "Some numbers refuse to stand in rows. The Muddle likes them best.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.primes"
+  ],
+  "minutes": 12
+}

@@ -1,0 +1,12 @@
+{
+  "id": "number-remainders",
+  "kind": "lesson",
+  "title": "What To Do With the Leftovers",
+  "blurb": "Sometimes you round up. Sometimes you cut it up. Sometimes Fennimore eats it.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.divide"
+  ],
+  "minutes": 12
+}

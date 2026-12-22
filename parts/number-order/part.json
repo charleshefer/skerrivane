@@ -1,0 +1,12 @@
+{
+  "id": "number-order",
+  "kind": "lesson",
+  "title": "Who Goes First?",
+  "blurb": "Four sums are pushing to the front of the queue. Someone has to sort them out.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.order-of-operations"
+  ],
+  "minutes": 10
+}

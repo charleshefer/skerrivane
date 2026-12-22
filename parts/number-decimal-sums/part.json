@@ -1,0 +1,12 @@
+{
+  "id": "number-decimal-sums",
+  "kind": "lesson",
+  "title": "Line Up the Points",
+  "blurb": "Decimals add up perfectly well, as long as they stand in a straight line.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.decimals.add-subtract"
+  ],
+  "minutes": 10
+}

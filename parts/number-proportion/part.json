@@ -1,0 +1,12 @@
+{
+  "id": "number-proportion",
+  "kind": "lesson",
+  "title": "The Recipe That Grew",
+  "blurb": "The bun recipe feeds four. The whole island is coming.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.proportion"
+  ],
+  "minutes": 11
+}

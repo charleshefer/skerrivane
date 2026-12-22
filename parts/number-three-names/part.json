@@ -1,0 +1,12 @@
+{
+  "id": "number-three-names",
+  "kind": "lesson",
+  "title": "One Amount, Three Names",
+  "blurb": "Dot uses fractions, Toggle uses decimals and Fennimore uses percentages. They are all arguing about the same pie.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions-decimals-percentages"
+  ],
+  "minutes": 11
+}

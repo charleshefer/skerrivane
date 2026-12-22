@@ -1,0 +1,12 @@
+{
+  "id": "number-squares",
+  "kind": "lesson",
+  "title": "Square Things and Cube Things",
+  "blurb": "Captain Sprocket only stacks crates one way. Neatly.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.squares"
+  ],
+  "minutes": 10
+}

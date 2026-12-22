@@ -1,0 +1,12 @@
+{
+  "id": "number-long-times",
+  "kind": "lesson",
+  "title": "Twelve Dozen Crates",
+  "blurb": "Big number times small number is easy. Now both of them are big.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.multiply"
+  ],
+  "minutes": 11
+}

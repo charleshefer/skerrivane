@@ -1,0 +1,12 @@
+{
+  "id": "number-big-numbers",
+  "kind": "lesson",
+  "title": "The Ledger of Enormous Things",
+  "blurb": "Fennimore has been counting raisins since spring. The numbers have got out of hand.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.place-value"
+  ],
+  "minutes": 10
+}

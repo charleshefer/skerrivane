@@ -1,0 +1,12 @@
+{
+  "id": "number-decimals",
+  "kind": "lesson",
+  "title": "Smaller Than Small",
+  "blurb": "Captain Sprocket needs a screw that is 0.008 m long. He has dropped it.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.decimals.place-value"
+  ],
+  "minutes": 11
+}

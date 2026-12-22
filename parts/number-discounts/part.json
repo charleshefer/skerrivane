@@ -1,0 +1,12 @@
+{
+  "id": "number-discounts",
+  "kind": "lesson",
+  "title": "Fennimore’s Sale",
+  "blurb": "Everything is 20% off. Fennimore worked out the new prices himself. Oh dear.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.percentages.discounts"
+  ],
+  "minutes": 11
+}

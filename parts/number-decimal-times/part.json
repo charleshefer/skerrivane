@@ -1,0 +1,12 @@
+{
+  "id": "number-decimal-times",
+  "kind": "lesson",
+  "title": "Tiny Numbers, Many Times",
+  "blurb": "Fifty screws at 0.7 grams each. The Captain wants to know if the shelf will hold.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.decimals.multiply"
+  ],
+  "minutes": 10
+}

@@ -1,0 +1,12 @@
+{
+  "id": "number-rounding",
+  "kind": "lesson",
+  "title": "Near Enough",
+  "blurb": "Dot never counts exactly. It turns out there is a right way to do it wrong.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.rounding"
+  ],
+  "minutes": 10
+}

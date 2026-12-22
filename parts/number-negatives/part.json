@@ -1,0 +1,12 @@
+{
+  "id": "number-negatives",
+  "kind": "lesson",
+  "title": "Below the Waterline",
+  "blurb": "The cellar at Lantern Quay has floors below zero. Mind your head.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.negatives"
+  ],
+  "minutes": 9
+}

@@ -1,0 +1,12 @@
+{
+  "id": "number-integers",
+  "kind": "lesson",
+  "title": "Debts and Doubloons",
+  "blurb": "The Captain owes Fennimore. Then Fennimore owes the Captain. Somebody has to keep track.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.integers.add-subtract"
+  ],
+  "minutes": 11
+}

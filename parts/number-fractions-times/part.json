@@ -1,0 +1,12 @@
+{
+  "id": "number-fractions-times",
+  "kind": "lesson",
+  "title": "Three Quarters of a Lot",
+  "blurb": "Fractions of numbers, numbers of fractions, and pies cut into smaller pies.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.fractions.multiply-divide"
+  ],
+  "minutes": 12
+}
