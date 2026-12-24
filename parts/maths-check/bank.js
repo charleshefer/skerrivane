@@ -150,6 +150,6 @@ const BANK = (() => {
     for (let i = 0; i < 4000; i++) { const x = list[(k + Math.floor(i / 400)) % list.length](); if (x && !seen.has(sig(x))) return { ...x, c: id }; }
     return null;
   }
-  return { make, sig, ids: Object.keys(M), makers: M, pics: {}, kit: { q, int, pick, mixUp, gcd, N, fr, raw, r6, dur, xy } };
+  return { make, sig, ids: Object.keys(M), makers: M, pics: {}, easy: {}, kit: { q, int, pick, mixUp, gcd, N, fr, raw, r6, dur, xy } };
 })();
 if (typeof module !== "undefined") module.exports = BANK;

@@ -1,7 +1,7 @@
 # Independent check of the picture questions: every answer is worked out again in Python from the wording and the picture's data only.
-import json,re,statistics as st
+import json,re,sys,statistics as st
 from fractions import Fraction as F
-Q=json.load(open('/tmp/pics.json'))
+Q=json.load(open(sys.argv[1] if len(sys.argv)>1 else '/tmp/pics.json'))
 def C(t): return re.sub(r'(?<=\d),(?=\d{3})','',t).replace('−','-')
 def num(s):
     s=C(s); s=re.sub(r' (glims|cm²|cm|kg|L|°C)$|%$','',s); s=re.sub(r'^x = ','',s)
@@ -15,8 +15,22 @@ opts=lambda x:[x['o'][0]]+[o[0] for o in x['o'][1:]]
 def one(x,ok):
     l=[o for o in opts(x) if ok(o)]; assert len(l)==1,('not exactly one right option',l); return l[0]
 def ev(s): return eval(re.sub(r'\d+(\.\d+)?',lambda m:f'F("{m[0]}")',C(s).replace('×','*').replace('²','**2').replace('³','**3')))
+def text(t):
+    c=C(t)
+    m=re.match(r'What is (\d+) × (\d+)\?',c) or re.match(r'Work out (\d+) × (\d+)\.',c)
+    if m: return F(m[1])*F(m[2])
+    m=re.match(r'Work out (\d+) - (\d+)\.',c)
+    if m: return F(m[1])-F(m[2])
+    m=re.match(r'(\d+) eggs are shared equally between (\d+) nests',c)
+    if m: return F(int(m[1]),int(m[2]))
+    m=re.match(r'What is (\d+)% of (\d+) glims',c)
+    if m: return F(int(m[1])*int(m[2]),100)
+    raise Exception('no solver')
 def solve(x):
-    t=x['t'];k,*a=x['f'];i=x['id']
+    t=x['t']
+    if t=='Which number is the largest?' : return max(num(o) for o in opts(x))
+    if not x.get('f'): return text(t)
+    k,*a=x['f'];i=x['id']
     if k=='picto':
         _,key,rows=a; v={n:D(c)*(num(key) if isinstance(key,str) else key or 1) for n,c in rows}
         if 'no key' in t:
@@ -55,7 +69,7 @@ def solve(x):
         if m: # the same total for several values of b
             f=lambda o,b:eval(re.sub(r'(\d)b',r'\1*b',o),{'b':b}); return one(x,lambda o:all(f(o,b)==(n+m[0])*b+l+m[1] for b in(2,5,11)))
         return D(n*int(re.search(r'b = (\d+)',t)[1])+l)
-    if k=='split': return num(a[1])-num(a[2])
+    if k=='split': return num(a[2])+num(a[3]) if a[1]=='?' else num(a[1])-num(a[2])
     if k=='area':
         c,r,cell=a; j,q=[(j,q) for j in range(len(r)) for q in range(len(c)) if cell[j][q]=='?'][0]
         assert all(cell[y][z] in('?',r[y]*c[z]) for y in range(len(r)) for z in range(len(c))); m=re.search(r'works out ([\d,]+) × (\d+)',t); assert num(m[1])==sum(c) and int(m[2])==sum(r); return D(c[q]*r[j])
@@ -63,7 +77,10 @@ def solve(x):
     if k=='parcels': return sum(map(num,a[0]))
     if k in('fbar','pie'):
         s=F(*a) if k=='pie' else sum(F(*p) for p in a[0]); v=num(opts(x)[0]); assert sum(num(o)==s for o in opts(x))==1; return s
-    if k=='model': n,d,top=a[:3]; assert C(top).split()[0] in C(t) or 'worth' in t; return num(top)*F(n,d)
+    if k=='model':
+        n,d,top=a[:3]
+        if 'one part worth' in t: assert n==1; return num(top)/d
+        assert C(top).split()[0] in C(t) or 'worth' in t; return num(top)*F(n,d)
     if k=='beads':
         s=a[0]; r=re.match(r'r+b+',s)[0]; assert s==r*(len(s)//len(r)); return int(re.search(r'(\d+) red',t)[1])*F(r.count('b'),r.count('r'))
     if k=='jump':
@@ -107,5 +124,5 @@ for x in Q:
         if len(o)!=4 or len(set(v))!=4 or (num(s) if isinstance(s,str) else s)!=v[0]: raise Exception(f'expected {s}')
     except Exception as e:
         bad+=1
-        if bad<9: print('BAD',x['id'],x['t'],x['f'],o if 'o' in dir() else '',repr(e))
-print(len(Q),'picture questions recomputed,',bad,'problems,',len({x['f'][0] for x in Q}),'kinds of picture')
+        if bad<9: print('BAD',x['id'],x['t'],x.get('f'),o if 'o' in dir() else '',repr(e))
+print(len(Q),'picture questions recomputed,',bad,'problems,',len({x['f'][0] for x in Q if x.get('f')}),'kinds of picture')

@@ -25,7 +25,8 @@ function order(id) {
 // Two questions per topic, and a third when those two disagree. "Not sure" on the first one is enough to
 // know it is new. When a Year 6 topic is missed, the Year 5 groundwork under it is asked straight away.
 const LOWER = ["Y6-N1","Y6-A2","Y6-N2","Y6-G2","Y6-N4","Y6-S1","Y6-N5","Y6-M2","Y6-A1","Y6-P1","Y6-N3","Y6-M1","Y6-G1"].map((i) => byId[i]);
-const topics = (y) => (y === 6 ? LOWER : listFor(7));
+const FIRST = ["times-tables","place-value","fractions","add-subtract","decimals","divide","multiply","parts-of-amounts"].map((i) => byId["number.y5." + i]);
+const topics = (y) => (y === 5 ? FIRST : y === 6 ? LOWER : listFor(7));
 const key = (c, i) => c.id + "." + (c.y === 5 ? i : (i + run().attempt) % 3); // a repeat starts from a different question
 const qAt = (c, i) => run().made?.[key(c, i)] || c.q[+key(c, i).split(".").pop()]; // made: picture questions swapped in for this run
 const noteOf = (c, k) => c.m[k] || k || ""; // hand-written questions store a tag, made ones store the note itself
@@ -59,7 +60,7 @@ function start() {
     <h1>The Lantern Inspection</h1>
     <p>“I am Keeper Ottoline. I look after the Long Lamp. The fog has got into some of the lanterns, and I need a Lamplighter to help me find out which.”</p>
     <p>Have paper and a pencil ready, and leave the calculator behind. If something is new to you, say so. That helps me more than a guess.</p>
-    <div class="years"><button class="year" id="year-6" data-y="6"><b>Lower lanterns</b>${label(6)}</button><button class="year" id="year-7" data-y="7" ${open ? "" : "disabled"}><b>Upper lanterns</b>${open ? label(7).replace("Start here", "Ready when you are") : "These open later"}</button></div>
+    <div class="years"><button class="year" id="year-5" data-y="5"><b>First lanterns</b>${label(5)}</button><button class="year" id="year-6" data-y="6"><b>Middle lanterns</b>${label(6).replace("Start here", "When the first ones are done")}</button><button class="year" id="year-7" data-y="7" ${open ? "" : "disabled"}><b>Upper lanterns</b>${open ? label(7).replace("Start here", "Ready when you are") : "These open later"}</button></div>
     <p class="small">One round is about 7 questions. There is no timer, and your place is saved.</p></div></div>`;
   root.querySelectorAll(".year").forEach((b) => b.onclick = () => { state.year = +b.dataset.y; const r = run(); if (r.told === Object.keys(r.ans).length && !r.done) nextRound(); save(); go(); });
 }
@@ -86,8 +87,8 @@ function tell(q, p, note) {
   const slip = p > 0 && REPORT.slip(note); if (slip) a.slip = slip; app.answer(a);
 }
 function ask(c, i) {
-  const { ans } = run(); swapIn(c, i); const q = qAt(c, i), id = key(c, i), n = Object.keys(ans).length, cs = topics(state.year), w = walk(state.year), back = c.y < 6;
-  const settled = (x) => w.some((t) => t.c === x && t.level), at = back ? w.filter((t) => t.c.y > 5).pop().c : c, done = cs.filter((x) => x !== at && settled(x)).length;
+  const { ans } = run(); swapIn(c, i); const q = qAt(c, i), id = key(c, i), n = Object.keys(ans).length, cs = topics(state.year), w = walk(state.year), back = c.y < state.year;
+  const settled = (x) => w.some((t) => t.c === x && t.level), at = back ? w.filter((t) => t.c.y >= state.year).pop().c : c, done = cs.filter((x) => x !== at && settled(x)).length;
   show({ q, id, strip: cs.map((x) => (x === at ? "now" : settled(x) ? "seen" : "todo")), count: `Lantern ${done + 1} of ${cs.length}`, pose: OTTO.at(n + 4 * run().attempt),
     line: back && !i ? "“Let us look underneath this one for a moment.”" : "",
     picked(p) { ans[id] = p; saw(q); save(); tell(q, p, p > 0 ? noteOf(c, q.o[p][1]) : ""); go(); } });
@@ -101,27 +102,45 @@ const YEAR = {}; for (const id of BANK.ids) YEAR[id] = id.includes(".y5.") ? 5 :
 // Hand-written questions for a concept, at the level the concept starts at (a Year 6 concept gets no Year 7 question).
 const written = (id) => [...CONCEPTS, ...FOUNDATIONS].flatMap((c) => c.q.filter((q) => q.c === id && c.y === YEAR[id]).map((q) => ({ ...q, o: [q.o[0], ...q.o.slice(1).map(([t, k]) => [t, c.m[k] || ""])] })));
 // A picture question for a concept that she hasn't seen, not the same kind of picture as last time if that can be helped.
-function picture(id, last) {
+function picture(id, last, from = BANK.pics) {
   const seen = { has: (s) => state.seen.includes(hash(s)) }; let q = null;
-  for (let i = 0; i < 6; i++) { q = BANK.make(id, seen, undefined, BANK.pics) || q; if (!q || q.f[0] !== last) break; }
+  for (let i = 0; i < 6; i++) { q = BANK.make(id, seen, undefined, from) || q; if (!q || q.f?.[0] !== last) break; }
   return q;
 }
 // In the full inspection, about two questions in three have a picture. A question she has already answered never changes.
 function swapIn(c, i) {
   const r = run(), id = key(c, i), n = Object.keys(r.ans).length, q = c.q[+id.split(".").pop()];
   if (r.ans[id] !== undefined || r.made?.[id] || q.f || n % 3 === 1) return;
-  const p = picture(q.c, r.pic); if (!p) return; (r.made ||= {})[id] = { t: p.t, f: p.f, o: p.o, w: p.w, c: q.c }; r.pic = p.f[0]; save();
+  const p = (c.y === 5 && !i && picture(q.c, r.pic, BANK.easy)) || picture(q.c, r.pic); if (!p) return; (r.made ||= {})[id] = { t: p.t, f: p.f, o: p.o, w: p.w, c: q.c }; r.pic = p.f?.[0]; save();
 }
-function newQuestion(id, mode, k, wantPicture, last) {
+// level: "easy" | "core" | "stretch". Without a hand-made easy question, take the mildest (or, for stretch, the longest-working) of a handful.
+const toll = (q) => (q.t + (q.e || "") + q.o[0] + q.w).replace(/[^\d.⁰-⁹²³]/g, "").length;
+function graded(id, level, wantPicture, last) {
+  const seen = { has: (s) => state.seen.includes(hash(s)) };
+  if (level === "easy" && BANK.easy[id]) return picture(id, last, BANK.easy);
+  const from = wantPicture && BANK.pics[id] ? BANK.pics : BANK.makers, some = Array.from({ length: 8 }, () => BANK.make(id, seen, undefined, from)).filter(Boolean).sort((a, b) => toll(a) - toll(b));
+  return level === "easy" ? some[0] : some.at(-1);
+}
+const softer = { stretch: "core", core: "easy" };
+function newQuestion(id, mode, k, wantPicture, last, level = "core") {
+  if (level === "easy" || level === "stretch") { const x = graded(id, level, wantPicture, last); if (x) { saw(x); return x; } }
   const pic = wantPicture && picture(id, last); if (pic) { saw(pic); return pic; }
   const seen = { has: (s) => state.seen.includes(hash(s)) }, fresh = written(id).filter((q) => !seen.has(BANK.sig(q)));
   const q = (mode === "check" && fresh[0]) || BANK.make(id, seen, k) || fresh[0] || BANK.make(id, new Set(), k); // the last one repeats only when a concept has run dry
   if (q) saw(q); return q;
 }
+const keep = (q, id) => ({ t: q.t, e: q.e, f: q.f, o: q.o, w: q.w, c: id });
+// task.levels has one entry per concept, or one per question when a single concept is rechecked. Without it, the first question is an easy one.
+const levelAt = (task, ids, i, n) => (task.levels ? task.levels[ids.length === 1 ? n : task.concepts.indexOf(ids[i])] : n ? "core" : "easy") || "core";
+// After a miss, the next question is swapped for a gentler one on the same concept.
+function soften(T, i) {
+  const x = T.qs[i], l = x && x.l !== "easy" && (T.qs[i - 2] && T.qs[i - 2].p !== 0 ? "easy" : softer[x.l || "core"]); if (!l) return;
+  const q = newQuestion(x.q.c, T.mode, state.seen.length, i % 3 !== 1, T.qs[i - 1].q.f?.[0], l); if (q) T.qs[i] = { q: keep(q, x.q.c), p: null, l };
+}
 function taskStart(task) {
   if (state.task?.id !== task.id) {
     const ids = task.concepts.filter((id) => BANK.makers[id]), n = Math.max(ids.length, task.questions || ids.length), qs = [];
-    ids.forEach((id, i) => { const many = Math.floor(n / ids.length) + (i < n % ids.length ? 1 : 0), k = state.seen.length; for (let j = 0; j < many; j++) { const q = newQuestion(id, task.mode, k + j, qs.length % 3 !== 1, qs.at(-1)?.q.f?.[0]); if (q) qs.push({ q: { t: q.t, e: q.e, f: q.f, o: q.o, w: q.w, c: id }, p: null }); } });
+    ids.forEach((id, i) => { const many = Math.floor(n / ids.length) + (i < n % ids.length ? 1 : 0), k = state.seen.length; for (let j = 0; j < many; j++) { const l = levelAt(task, ids, i, qs.length), q = newQuestion(id, task.mode, k + j, qs.length % 3 !== 1, qs.at(-1)?.q.f?.[0], l); if (q) qs.push({ q: keep(q, id), p: null, l }); } });
     state.task = { id: task.id, mode: task.mode, qs, told: false }; save();
   }
   taskGo();
@@ -131,14 +150,14 @@ function taskGo() {
   const { q } = T.qs[i];
   show({ q, id: BANK.sig(q), strip: T.qs.map((_, j) => (j < i ? "seen" : j === i ? "now" : "todo")), count: `Question ${i + 1} of ${T.qs.length}`, pose: OTTO.at(parseInt(hash(T.id), 36) % 97 + i),
     line: T.mode === "recheck" && !i ? "“Toggle tells me you have been practising. Show me.”" : "",
-    picked(p) { T.qs[i].p = p; save(); tell(q, p, p > 0 ? q.o[p][1] : ""); taskGo(); } });
+    picked(p) { T.qs[i].p = p; if (p !== 0) soften(T, i + 1); save(); tell(q, p, p > 0 ? q.o[p][1] : ""); taskGo(); } });
 }
 function taskEnd() {
   const T = state.task, by = {}; for (const { q, p } of T.qs) { const s = by[q.c] ||= [0, 0]; s[1]++; if (p === 0) s[0]++; }
   const good = T.qs.filter((x) => x.p === 0).length, n = T.qs.length, miss = T.qs.filter((x) => x.p !== 0), re = T.mode === "recheck", lit = re && good / n >= .66;
   if (!T.told) { T.told = true; save(); app.finish({ summary: `${re ? "Recheck" : "Check"}: ${good} of ${n} right.`, results: Object.fromEntries(Object.entries(by).map(([k, [g, m]]) => [k, g / m])),
     details: T.qs.map(({ q, p }) => ({ concept: q.c, question: REPORT.question(q), correct: p === 0, chose: p === IDK ? "Not sure" : p === 0 ? q.o[0] : q.o[p][0], answer: q.o[0], note: p > 0 ? q.o[p][1] : "" })) }); }
-  root.innerHTML = `<div class="start"><div class="art">${OTTO.svg("party")}</div><div><h1 id="qt" tabindex="-1">${lit ? "That lantern is lit" : re ? "Nearly. The fog is thinner" : "That will do nicely"}</h1>
+  root.innerHTML = `<div class="start"><div class="art">${OTTO.svg("party")}</div><div><h1 id="qt" tabindex="-1">${lit ? "That lantern is lit" : re ? "The fog is thinner already" : "That will do nicely"}</h1>
     <p>${lit ? "“Look at that. I can see right across the harbour.”" : re ? "“We will come at this one from another side. That is how most lanterns get lit.”" : `“${good ? `${good} of those ${good > 1 ? "were" : "was"} already glowing. ` : ""}Now I know where to send you next.”`}</p>
     ${miss.length ? `<details><summary>See how ${miss.length > 1 ? "these" : "this one"} worked</summary><div class="rev">${miss.map(({ q }) => `<div><p><b>${fmt(q.t)}</b> ${q.e ? fmt(q.e) : ""}</p>${picOf(q)}<p>The answer is <b>${fmt(q.o[0])}</b>.</p><p class="small">${fmt(q.w)}</p></div>`).join("")}</div></details>` : ""}
     <div class="acts"><button class="btn" id="exit">${app.live ? "Carry on" : "Done"}</button></div></div></div>`;
@@ -165,7 +184,7 @@ function pattern({ c, tags, isNew }) {
 }
 // ts: the topics to show. final: the whole inspection is finished, otherwise this is the end of a round.
 function results(ts, final) {
-  const { ans } = run(), cs = topics(state.year), first = ranked(ts).slice(0, final ? 3 : 2), g = (l) => ts.filter((t) => t.level === l), lit = g("secure").filter((t) => t.c.y > 5).length;
+  const { ans } = run(), cs = topics(state.year), first = ranked(ts).slice(0, final ? 3 : 2), g = (l) => ts.filter((t) => t.level === l), lit = g("secure").filter((t) => t.c.y >= state.year).length;
   const col = (l, kind, title, sub, none) => `<section><h2>${title}</h2><p class="small">${sub}</p>${g(l).length ? `<ul>${g(l).map((t) => `<li>${lantern(kind)}<span>${t.c.t}</span></li>`).join("")}</ul>` : `<p>${none}</p>`}</section>`;
   root.innerHTML = `<div class="res-top"><div>${OTTO.svg("party")}</div><div><h1 id="qt" tabindex="-1">${!final ? (g("secure").length === ts.length ? "All of those are burning bright" : "That round is done") : lit * 2 >= cs.length ? `${lit} of ${cs.length} lanterns are burning bright` : "Now we know where to begin"}</h1>
     <p>${final ? "“Good, careful work, Lamplighter. I only asked a few questions for each lantern, so this is a first look and not the last word.”" : "“Thank you, Lamplighter. That is enough questions for one go. I am off to rest my eyes.”"}</p></div></div>
@@ -184,7 +203,7 @@ function results(ts, final) {
 const ROUND = 6; // a round ends at the first finished topic after this many questions
 const nextRound = () => { const r = run(); r.from = Object.keys(r.ans).length; r.seen = walk(state.year).filter((t) => t.level).length; save(); };
 function report(w) {
-  const k = ranked(w), main = w.filter((t) => t.c.y > 5);
+  const k = ranked(w), main = w.filter((t) => t.c.y >= state.year);
   app.finish({ summary: `Year ${state.year} check: ${main.filter((t) => t.level === "secure").length} of ${main.length} topics checked so far look secure.` + (k.length ? ` Work on first: ${k.slice(0, 3).map((t) => t.c.t).join("; ")}.` : ""), results: scores(),
     details: w.map((t) => ({ topic: t.c.t, strand: t.c.s, year: t.c.y, asked: t.asked, right: t.good, level: t.level, note: pattern(t) })), first: k.slice(0, 3).map((t) => t.c.t), complete: run().done });
 }

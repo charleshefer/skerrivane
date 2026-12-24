@@ -11,9 +11,9 @@ main{max-width:1120px;margin:0 auto;padding:14px 28px 18px}
 .start{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;min-height:calc(100dvh - 62px)}
 .start .art svg,.host svg,.res-top svg{width:100%;height:auto;display:block}
 .start .art svg{max-height:70vh}
-.years{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 16px}
-.year{border:0;border-radius:var(--r);background:var(--lamp);color:var(--lamp-ink);padding:16px 20px;text-align:left}
-.year b{display:block;font:400 32px/1.1 var(--display)}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+.year{border:0;border-radius:var(--r);background:var(--lamp);color:var(--lamp-ink);padding:14px 12px;text-align:left;font-size:16px;line-height:1.35}
+.year b{display:block;font:400 24px/1.1 var(--display)}
 .year:disabled{background:var(--ink-3);color:var(--fog-2);cursor:default;filter:none}
 .year:hover{filter:brightness(1.08)}
 .small{font-size:16px;color:var(--fog-2)}
@@ -75,6 +75,7 @@ details{margin:0 0 22px}summary{cursor:pointer;font-weight:700;padding:8px 0}
 <script src="report.js"></script>
 <script src="bank.js"></script>
 <script src="picbank.js"></script>
+<script src="easybank.js"></script>
 <script src="figures.js"></script>
 <script src="pictures.js"></script>
 <script src="check.js"></script>

@@ -41,8 +41,10 @@
     return line('M208 127q22 13 42 -4', ink, 4.5);
   }
 
+  // opt.look replaces who: { kind, young, over }. opt.wear: { head, face, neck, hand } as SVG drawn in these coordinates.
+  const PROP_SLOT = { scarf: 'neck', beads: 'neck', waistcoat: 'neck', specs: 'face', cap: 'head', die: 'hand' };
   function dragonSVG(who, opt = {}) {
-    const w = WHO[who] || { kind: KIND[who] ? who : 'hearthkin' };
+    const wear = opt.wear || {}, w = opt.look || WHO[who] || { kind: KIND[who] ? who : 'hearthkin' };
     const k = { ...KIND[w.kind], ...(w.over || {}) }, kind = w.kind, mood = opt.mood || 'calm';
     let s = '';
     // tail
@@ -100,7 +102,7 @@
     s += eye(mood, w.old, k) + mouth(mood);
     if (kind === 'knotter') s += line('M262 122C278 138 266 152 274 166C280 178 268 188 274 198M254 134C262 150 250 164 256 176C262 188 250 196 254 208', k.a, 5) + [[270, 152], [274, 180], [255, 164], [256, 190]].map(([x, y]) => dot(x, y, 5.5, k.d)).join('');
     // props
-    switch (w.prop) {
+    switch (wear[PROP_SLOT[w.prop]] ? '' : w.prop) {
       case 'scarf': s += p('M142 152C160 164 190 166 210 156L206 176C186 184 162 182 142 172z', '#f6b93b') + p('M150 172L140 214L156 208L166 218L168 176z', '#dd9a1f'); break;
       case 'specs': s += `<circle cx="198" cy="87" r="24" fill="none" stroke="#f6d58a" stroke-width="5"/>` + line('M174 84L148 78M222 84q6 -5 12 1', '#f6d58a', 5) + p('M206 148C204 168 212 182 224 192C228 176 228 160 222 146z', '#eef3e6'); break;
       case 'cap': s += p('M152 58C158 30 186 22 210 34C222 40 226 50 224 58C200 48 174 50 152 58z', '#17324a') + p('M196 50C216 48 236 54 246 64C228 64 210 62 196 60z', '#0f2436') + dot(196, 42, 6, '#f6b93b'); break;
@@ -109,10 +111,11 @@
       case 'die': s += `<g transform="rotate(14 232 200)"><rect x="217" y="184" width="32" height="32" rx="7" fill="#fff"/>` + [[225, 192], [241, 192], [233, 200], [225, 208], [241, 208]].map(([x, y]) => dot(x, y, 3.2, '#3b3670')).join('') + '</g>'; break;
       case 'waistcoat': s += p('M152 166C124 190 120 230 130 262L168 266C160 226 164 190 180 166z', '#7a2440') + dot(156, 216, 4, '#f6b93b') + dot(156, 236, 4, '#f6b93b') + p('M188 160l-14 -9v20zM188 160l14 -9v20z', '#f6b93b'); break;
     }
+    s += (wear.neck || '') + (wear.face || '') + (wear.head || '') + (wear.hand || '');
     if (mood === 'sleepy') s += `<text x="238" y="52" font-family="Londrina Solid, sans-serif" font-size="28" fill="#dce8ec">z</text><text x="258" y="34" font-family="Londrina Solid, sans-serif" font-size="38" fill="#dce8ec">z</text>`;
     const name = opt.label ? `role="img" aria-label="${opt.label}"` : 'aria-hidden="true"';
     const t = [opt.flip ? 'translate(290 0) scale(-1 1)' : '', w.young ? 'translate(26 50) scale(.82)' : ''].join(' ').trim();
-    return `<svg class="dragon" viewBox="0 0 290 284" ${name} xmlns="http://www.w3.org/2000/svg"><g ${t ? `transform="${t}"` : ''}>${s}</g></svg>`;
+    return `<svg class="dragon" viewBox="${wear.head ? '0 -50 290 334' : '0 0 290 284'}" ${name} xmlns="http://www.w3.org/2000/svg"><g ${t ? `transform="${t}"` : ''}>${s}</g></svg>`;
   }
   window.dragonSVG = dragonSVG;
   window.dragonNames = Object.keys(WHO);
