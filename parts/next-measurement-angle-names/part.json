@@ -1,0 +1,12 @@
+{
+  "id": "next-measurement-angle-names",
+  "kind": "lesson",
+  "title": "Every Angle Has a Name",
+  "blurb": "Acute, obtuse, reflex. They sound like Quillan’s cousins.",
+  "strand": "measurement",
+  "host": "quillan",
+  "concepts": [
+    "measurement.y5.angles"
+  ],
+  "minutes": 8
+}

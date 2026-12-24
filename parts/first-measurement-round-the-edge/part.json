@@ -1,0 +1,12 @@
+{
+  "id": "first-measurement-round-the-edge",
+  "kind": "lesson",
+  "title": "Round the Edge, Then Fill It In",
+  "blurb": "One is a fence. The other is the grass. Don’t mow the fence.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.y4.area-perimeter"
+  ],
+  "minutes": 8
+}

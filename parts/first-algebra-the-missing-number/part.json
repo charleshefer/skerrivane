@@ -1,0 +1,12 @@
+{
+  "id": "first-algebra-the-missing-number",
+  "kind": "lesson",
+  "title": "The Missing Number",
+  "blurb": "Something has been nibbled out of the sum. Marguerite suspects moths.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.y4.number-sentences"
+  ],
+  "minutes": 8
+}

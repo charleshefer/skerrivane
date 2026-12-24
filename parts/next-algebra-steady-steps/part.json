@@ -1,0 +1,12 @@
+{
+  "id": "next-algebra-steady-steps",
+  "kind": "lesson",
+  "title": "Steady Steps",
+  "blurb": "A dragon climbs 1.5 metres at a time. Dragons are like that.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.y5.patterns"
+  ],
+  "minutes": 8
+}

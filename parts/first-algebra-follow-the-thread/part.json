@@ -1,0 +1,12 @@
+{
+  "id": "first-algebra-follow-the-thread",
+  "kind": "lesson",
+  "title": "Follow the Thread",
+  "blurb": "Red bead, blue bead, dragon tooth. There is always a rule.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.y4.patterns"
+  ],
+  "minutes": 8
+}

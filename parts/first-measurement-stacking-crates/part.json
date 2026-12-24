@@ -1,0 +1,12 @@
+{
+  "id": "first-measurement-stacking-crates",
+  "kind": "lesson",
+  "title": "Stacking the Crates",
+  "blurb": "How many crates fit? Sprocket would like to know before it falls over.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.y4.volume"
+  ],
+  "minutes": 8
+}

@@ -1,0 +1,12 @@
+{
+  "id": "next-measurement-fences-and-floors",
+  "kind": "lesson",
+  "title": "Fences and Floors",
+  "blurb": "Same tiles, different fence. Marguerite finds this delightful.",
+  "strand": "measurement",
+  "host": "marguerite",
+  "concepts": [
+    "measurement.y5.area-perimeter"
+  ],
+  "minutes": 8
+}

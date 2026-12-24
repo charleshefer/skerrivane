@@ -1,0 +1,12 @@
+{
+  "id": "next-measurement-big-units-small-units",
+  "kind": "lesson",
+  "title": "Metres, Millimetres and Mayhem",
+  "blurb": "Sprocket ordered a 3 metre screw. It was meant to be 3 millimetres.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.y5.units"
+  ],
+  "minutes": 8
+}

@@ -1,0 +1,12 @@
+{
+  "id": "first-measurement-right-tool",
+  "kind": "lesson",
+  "title": "The Right Tool for the Job",
+  "blurb": "Sprocket once weighed a ladder with a thermometer. It did not go well.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.y4.measuring"
+  ],
+  "minutes": 8
+}

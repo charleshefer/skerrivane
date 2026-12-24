@@ -1,0 +1,12 @@
+{
+  "id": "first-measurement-what-time-is-it",
+  "kind": "lesson",
+  "title": "What Time Do You Call This?",
+  "blurb": "Fennimore is late. He says the clock is early.",
+  "strand": "measurement",
+  "host": "toggle",
+  "concepts": [
+    "measurement.y4.time"
+  ],
+  "minutes": 8
+}

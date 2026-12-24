@@ -1,0 +1,12 @@
+{
+  "id": "first-measurement-quarter-turns",
+  "kind": "lesson",
+  "title": "Quarter Turn, Half Turn, Dizzy",
+  "blurb": "Quillan can do a full turn. Then Quillan needs to lie down.",
+  "strand": "measurement",
+  "host": "quillan",
+  "concepts": [
+    "measurement.y4.angles"
+  ],
+  "minutes": 8
+}

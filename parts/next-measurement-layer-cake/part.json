@@ -1,0 +1,12 @@
+{
+  "id": "next-measurement-layer-cake",
+  "kind": "lesson",
+  "title": "Layer Cake",
+  "blurb": "Work out one layer. Then count how many layers. Then eat it.",
+  "strand": "measurement",
+  "host": "toggle",
+  "concepts": [
+    "measurement.y5.volume"
+  ],
+  "minutes": 8
+}

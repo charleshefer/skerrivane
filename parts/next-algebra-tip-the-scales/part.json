@@ -1,0 +1,12 @@
+{
+  "id": "next-algebra-tip-the-scales",
+  "kind": "lesson",
+  "title": "Which Way Does It Tip?",
+  "blurb": "Marguerite has scales. Fennimore has a thumb. Watch the thumb.",
+  "strand": "algebra",
+  "host": "marguerite",
+  "concepts": [
+    "algebra.y5.number-sentences"
+  ],
+  "minutes": 8
+}

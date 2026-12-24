@@ -1,0 +1,12 @@
+{
+  "id": "next-measurement-morning-and-night",
+  "kind": "lesson",
+  "title": "Eight in the Morning or Eight at Night?",
+  "blurb": "The ferry leaves at eight. Fennimore did not ask which eight.",
+  "strand": "measurement",
+  "host": "sprocket",
+  "concepts": [
+    "measurement.y5.time"
+  ],
+  "minutes": 8
+}
