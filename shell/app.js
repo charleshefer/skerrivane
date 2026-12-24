@@ -15,7 +15,7 @@ const ABOUT = {
 const LIT = .8, SECURE = .6, KIND = { check: 'Inspection', lesson: 'Lesson', game: 'Game' };
 
 /* ---------- saved game ---------- */
-const fresh = () => ({ v: 1, name: '', glims: 0, owned: [], chapters: 0, concepts: {}, parts: {}, days: [], daily: {}, log: [], queue: [], loop: { stage: 'check', n: 0 } });
+const fresh = () => ({ v: 2, name: '', glims: 0, owned: [], chapters: 0, concepts: {}, parts: {}, days: [], daily: {}, log: [], queue: [], loop: { stage: 'check', n: 0 } });
 let S = fresh(), CONCEPTS = [], PARTS = [], open = null;
 const save = () => STORE.save(S);
 // The Mac and the iPad share one saved game. If the other one has moved on, take its copy.
@@ -89,32 +89,53 @@ const teaches = (id) => PARTS.filter((p) => p.kind !== 'check' && (p.concepts ||
 const askable = (id) => { const q = PARTS.find((p) => p.kind === 'check')?.concepts; return !q?.length || q.includes(id); };
 const PASS = 2 / 3 - .01, CYCLES = 2;
 
-function checkList(size = 8) {
-  const open = CONCEPTS.filter((c) => !rec(c.id)?.seen && askable(c.id) && !(c.needs || []).some(weak));
-  // Groundwork she has already shown by succeeding at what it leads to is not worth asking about.
-  const base = open.filter((c) => c.foundation && !((c.leads_to || []).length && c.leads_to.every(known)));
-  const year = (y) => { // one strand after another, so that a check has variety
-    const rows = STRANDS.map((k) => open.filter((c) => !c.foundation && c.year === y && c.strand === k)), out = [];
-    for (let i = 0; rows.some((r) => r.length > i); i++) for (const r of rows) if (r[i]) out.push(r[i]);
+/* The working level is a school year, never shown to her. It starts at 5, moves up once most of a year is
+   known, and drops back if the current one is mostly missed. S.shift is a grown-up's nudge. */
+const askYear = (y) => CONCEPTS.filter((c) => c.year === y && askable(c.id));
+// Groundwork she has already shown by succeeding at everything it leads to counts as known.
+const shown = (c) => known(c.id) || ((c.leads_to || []).length > 0 && c.leads_to.every(known));
+function share(y) { const cs = askYear(y); return cs.length ? cs.filter(shown).length / cs.length : 1; }
+function workYear() {
+  let y = 5; while (y < 7 && share(y) >= .7) y++;
+  const seen5 = askYear(5).filter((c) => rec(c.id)?.seen);
+  if (y === 5 && askYear(4).length && share(4) < .7 && seen5.length >= 4 && seen5.filter((c) => known(c.id)).length < seen5.length * .4) y = 4;
+  return Math.min(7, Math.max(askYear(4).length ? 4 : 5, y + (S.shift || 0)));
+}
+// Six questions: two gentle ones first, new ground in the middle, one small reach, and a gentle one to end on.
+function checkList(size = 6) {
+  const W = workYear(), pick = [], has = (c) => pick.some((p) => p.c === c), add = (c, level) => { if (c && !has(c)) pick.push({ c, level }); };
+  const fresh = (y) => { // one strand after another, for variety
+    const rows = STRANDS.map((k) => CONCEPTS.filter((c) => c.year === y && c.strand === k && !rec(c.id)?.seen && askable(c.id) && !shown(c) && !(c.needs || []).some(weak))), out = [];
+    for (let i = 0; rows.some((x) => x.length > i); i++) for (const x of rows) if (x[i]) out.push(x[i]);
     return out;
   };
-  const main = [...year(6), ...year(7)], pick = [], old = CONCEPTS.filter((c) => stateOf(c.id) === 'lit' && askable(c.id) && Date.now() - rec(c.id).last > 3 * 864e5).sort((a, b) => rec(a.id).last - rec(b.id).last)[0];
-  if (old) pick.push(old);
-  while (pick.length < size && (base.length || main.length)) { if (main.length) pick.push(main.shift()); if (base.length && pick.length < size) pick.push(base.shift()); }
-  return pick.map((c) => c.id);
+  let years = [W]; if (!fresh(W).length && !fresh(W - 1).length) years = [W + 1, W + 2, 7].filter((y) => y <= 7 && fresh(y).length).slice(0, 1);
+  const main = years.flatMap(fresh), below = [...fresh(W - 1), ...fresh(W - 2)];
+  if (!main.length && !below.length) return [];
+  const sure = CONCEPTS.filter((c) => known(c.id) && askable(c.id) && c.year <= W).sort((a, b) => rec(a.id).last - rec(b.id).last);
+  const easy = () => below.shift() || sure.shift() || main.shift();
+  add(easy(), 'easy'); add(easy(), 'easy');
+  while (pick.length < size - 2 && (main.length || below.length)) add(main.shift() || below.shift(), 'core');
+  if (years[0] === W && W < 7) add(fresh(W + 1).filter((c) => !(c.needs || []).length)[0], 'easy');
+  add(easy(), 'easy');
+  return pick;
 }
-function setTask(mode, concepts, questions) { S.loop.n++; return S.loop.task = { id: 't' + S.loop.n, mode, concepts, questions }; }
+function setCheck(list) { setTask('check', list.map((x) => x.c.id), list.length, list.map((x) => x.level)); }
+function setTask(mode, concepts, questions, levels = ['easy', 'core', 'core']) { S.loop.n++; return S.loop.task = { id: 't' + S.loop.n, mode, concepts, questions, levels }; }
 
 function focus(id) { Object.assign(S.loop, { stage: 'learn', concept: id, answers: 0, task: null }); }
 function chooseFocus() {
   const L = S.loop, resting = (c) => Date.now() - (rec(c.id).stuck || 0) < 3 * 864e5, // tried several ways: leave it alone for three days
-    score = (c) => rec(c.id).m + (c.year || 6) * .2;
-  const dim = CONCEPTS.filter((c) => rec(c.id)?.seen && askable(c.id) && stateOf(c.id) !== 'lit' && !resting(c) && teaches(c.id).length && !(c.needs || []).some(weak)).sort((a, b) => score(a) - score(b));
-  const any = dim[0] || CONCEPTS.filter((c) => rec(c.id)?.seen && askable(c.id) && stateOf(c.id) !== 'lit' && !resting(c) && teaches(c.id).length)[0];
+    W = workYear(), score = (c) => rec(c.id).m + c.year;
+  const dim = CONCEPTS.filter((c) => c.year <= W && rec(c.id)?.seen && askable(c.id) && stateOf(c.id) !== 'lit' && !resting(c) && teaches(c.id).length && !(c.needs || []).some(weak)).sort((a, b) => score(a) - score(b));
+  const any = dim[0];
   L.tries = 0; L.kind = L.kind || 'game'; L.picked = null;
   if (S.queue.length) return startPicked();
-  if (any && (L.cycles || 0) < CYCLES) focus(any.id);
-  else { L.cycles = 0; const list = checkList(); if (list.length) { L.stage = 'check'; setTask('check', list, list.length); } else if (any) focus(any.id); else { L.stage = 'free'; L.task = null; } }
+  if (any && (L.cycles || 0) < CYCLES) {
+    focus(any.id);
+    if (known(any.id)) { L.stage = 'recheck'; setTask('recheck', [any.id], 3); } // she got it right already, so no lesson first: an easy lantern to light
+  }
+  else { L.cycles = 0; const list = checkList(); if (list.length) { L.stage = 'check'; setCheck(list); } else if (any) focus(any.id); else { L.stage = 'free'; L.task = null; } }
 }
 // Concepts picked by a grown-up come first, whatever the loop was about to do.
 function startPicked() {
@@ -150,9 +171,9 @@ function nextStep() {
   S.queue = S.queue.filter((id) => byId(id) && canRepeat(id));
   if (S.queue.length && L.picked !== S.queue[0] && !busy) { startPicked(); save(); }
   const name = S.name ? `, ${S.name}` : '';
-  if (check && L.stage === 'check' && !L.task) { const list = checkList(); setTask('check', list, list.length); save(); }
+  if (check && L.stage === 'check' && !L.task) { const list = checkList(); if (list.length) setCheck(list); else chooseFocus(); save(); }
   if (!check && L.stage !== 'free' && !teaches(L.concept || '').length) return freePick(name);
-  if (L.stage === 'check' && check) {
+  if (L.stage === 'check' && check && L.task) {
     const going = S.parts[check.id]?.task === L.task.id;
     return { part: check, task: L.task, mood: 'happy', button: going ? 'Carry on' : 'Start', text: going ? `We are part way round the lanterns${name}. Carry on where we stopped?` : S.parts[check.id]?.done ? `Time for a new round${name}. ${L.task.questions} quick lanterns to look at.` : `First job${name}: a quick lantern inspection. Just ${L.task.questions} questions, and guessing is allowed.` };
   }
@@ -277,6 +298,12 @@ window.desktop?.onMenu((where) => { if (screen !== 'start') { $('#layer').innerH
   await INSTALL.boot();
   const get = async (u, d) => { try { return await (await fetch(u)).json(); } catch { return d; } };
   [PARTS, CONCEPTS] = await Promise.all([get('../parts.json', []), get('../concepts.json', [])]);
-  S = Object.assign(fresh(), await STORE.load());
+  S = Object.assign(fresh(), { v: 1 }, await STORE.load());
+  CONCEPTS = CONCEPTS.filter((c) => askable(c.id) || teaches(c.id).length || rec(c.id)); // lanterns appear once there is something behind them
+  if (S.v < 2) { // 24 Dec 2026: the level starts lower, so drop a next step that would be above it. Nothing she has earned changes.
+    const L = S.loop, c = byId(L.concept);
+    if (S.name && !L.picked && (L.stage === 'check' || (c && c.year > workYear()))) Object.assign(L, { stage: 'check', task: null, tries: 0, cycles: 0 });
+    S.v = 2; if (S.name) save();
+  }
   S.name || S.chapters ? showMap() : showStart();
 })();
