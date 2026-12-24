@@ -1,4 +1,4 @@
-// Story words and questions. Fractions are written [n/d] or [w n/d]. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "Neither One Fits",
  "story": {
@@ -129,6 +129,35 @@ window.LESSON = {
   ]
  },
  "practice": [
+  {
+   "k": "cmp",
+   "text": "[1/5] + [2/5] = ?",
+   "opts": [
+    "[3/5]",
+    "[3/10]",
+    "[2/5]"
+   ],
+   "ans": 0,
+   "hint": "Count the fifths.",
+   "sol": [
+    "1 fifth and 2 fifths make 3 fifths."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 5 parts with 3 coloured\"><rect x=\"4\" y=\"6\" width=\"95.4\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"52.2\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"102.4\" y=\"6\" width=\"95.4\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"150.6\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"200.8\" y=\"6\" width=\"95.4\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"249\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"299.20000000000005\" y=\"6\" width=\"95.4\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"347.4\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"397.6\" y=\"6\" width=\"95.4\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"445.8\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "What is the first number in both the 2 times table and the 3 times table?",
+   "ans": 6,
+   "hint": "2, 4, 6… and 3, 6, 9…",
+   "sol": [
+    "2, 4, 6 and 3, 6. The first one in both is 6."
+   ],
+   "id": "u2",
+   "concept": null
+  },
   {
    "id": "p7",
    "k": "op",
@@ -312,6 +341,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Cut both",
    "steps": [

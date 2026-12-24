@@ -43,6 +43,30 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "num",
+   "text": "How many spools are there altogether?",
+   "ans": 5,
+   "hint": "Count them all.",
+   "sol": [
+    "2 + 3 = 5 spools."
+   ],
+   "fig": "<svg viewBox=\"0 0 270 58\" style=\"max-width:270px\" role=\"img\" aria-label=\"2 spools and 3 spools\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g><text x=\"108\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" >+</text><g transform=\"translate(126 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g><g transform=\"translate(172 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g><g transform=\"translate(218 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "How many buttons are in the box?",
+   "ans": 4,
+   "hint": "Count only the buttons.",
+   "sol": [
+    "There are 4 buttons and 2 spools."
+   ],
+   "fig": "<svg viewBox=\"0 0 316 58\" style=\"max-width:316px\" role=\"img\" aria-label=\"4 buttons and 2 spools\"><g transform=\"translate(6 10) scale(1)\"><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#1f8a8a\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#fff\"/><circle cx=\"25\" cy=\"20\" r=\"3\" fill=\"#fff\"/></g><g transform=\"translate(52 10) scale(1)\"><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#1f8a8a\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#fff\"/><circle cx=\"25\" cy=\"20\" r=\"3\" fill=\"#fff\"/></g><g transform=\"translate(98 10) scale(1)\"><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#1f8a8a\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#fff\"/><circle cx=\"25\" cy=\"20\" r=\"3\" fill=\"#fff\"/></g><g transform=\"translate(144 10) scale(1)\"><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#1f8a8a\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#fff\"/><circle cx=\"25\" cy=\"20\" r=\"3\" fill=\"#fff\"/></g><text x=\"200\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" >+</text><g transform=\"translate(218 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g><g transform=\"translate(264 10) scale(1)\"><path d=\"M6 4h28v6H6zM6 30h28v6H6z\" fill=\"#8a5a3a\"/><path d=\"M10 10h20v20H10z\" fill=\"#7d5ba6\"/><path d=\"M10 16h20M10 22h20\" stroke=\"#5a3f7d\" stroke-width=\"2\"/></g></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "cmp",
    "text": "Tidy up this box: spools are s and buttons are b.",
    "opts": [
@@ -279,6 +303,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Sort the box",
    "steps": [

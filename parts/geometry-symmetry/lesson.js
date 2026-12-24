@@ -46,6 +46,40 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "This shape is folded down the middle. Do the two halves match?",
+   "opts": [
+    "yes",
+    "no"
+   ],
+   "ans": 0,
+   "hint": "Imagine folding it like a book.",
+   "sol": [
+    "Both halves match, so the fold is a line of symmetry."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 130 120\" style=\"max-width:130px\" role=\"img\" aria-label=\"A triangle with a fold line down the middle\"><path d=\"M65.0 14.0L112.0 100.0L18.0 100.0Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\"/><path d=\"M65 4V112\" stroke=\"#d9633b\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "You spin all the way round once. Which way are you facing?",
+   "opts": [
+    "the other way",
+    "the same way as before",
+    "to the side"
+   ],
+   "ans": 1,
+   "hint": "Try it, if there is room.",
+   "sol": [
+    "A full turn brings you back to where you started."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "What is the order of rotational symmetry of a square?",
    "ans": 4,
@@ -290,6 +324,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Turning",
    "steps": [

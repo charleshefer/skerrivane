@@ -46,6 +46,47 @@ window.LESSON = {
  "practice": [
   {
    "k": "cmp",
+   "text": "On a map, north is at the top. Which way is south?",
+   "opts": [
+    "down",
+    "up",
+    "left"
+   ],
+   "ans": 0,
+   "hint": "South is the opposite of north.",
+   "sol": [
+    "South is the opposite of north, so it is down."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 220 220\" style=\"max-width:220px\" role=\"img\" aria-label=\"A compass\"><path d=\"M110 110L110.0 48.0\" stroke=\"#14283c\" stroke-width=\"4\"/><text x=\"110\" y=\"33\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">N</text><path d=\"M110 110L172.0 110.0\" stroke=\"#14283c\" stroke-width=\"4\"/><text x=\"194\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">E</text><path d=\"M110 110L110.0 172.0\" stroke=\"#14283c\" stroke-width=\"4\"/><text x=\"110\" y=\"201\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">S</text><path d=\"M110 110L48.0 110.0\" stroke=\"#14283c\" stroke-width=\"4\"/><text x=\"26\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">W</text><circle cx=\"110\" cy=\"110\" r=\"8\" fill=\"#f6b93b\"/></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "hot": 1,
+   "text": "Tap square A1.",
+   "fig": "<svg viewBox=\"0 0 276 166\" style=\"max-width:276px\" role=\"group\" aria-label=\"A map with lettered rows and numbered columns\"><rect x=\"34\" y=\"34\" width=\"186\" height=\"124\" fill=\"#cfe3d2\"/><text x=\"16\" y=\"72\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">A</text><text x=\"16\" y=\"134\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">B</text><text x=\"65\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">1</text><text x=\"127\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">2</text><text x=\"189\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">3</text><path d=\"M34 34H220\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 96H220\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 158H220\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 34V158\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M96 34V158\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M158 34V158\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M220 34V158\" stroke=\"#14283c\" stroke-width=\"1.5\"/><g transform=\"translate(169.0 107.0) scale(1)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><path d=\"M254 96V46M245 58L254 42L263 58\" fill=\"none\" stroke=\"#14283c\" stroke-width=\"4\"/><text x=\"254\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">N</text><g data-c=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"A1\"><rect class=\"hit\" x=\"36\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"A2\"><rect class=\"hit\" x=\"98\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"A3\"><rect class=\"hit\" x=\"160\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"3\" role=\"button\" tabindex=\"0\" aria-label=\"B1\"><rect class=\"hit\" x=\"36\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"4\" role=\"button\" tabindex=\"0\" aria-label=\"B2\"><rect class=\"hit\" x=\"98\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"5\" role=\"button\" tabindex=\"0\" aria-label=\"B3\"><rect class=\"hit\" x=\"160\" y=\"98\" width=\"58\" height=\"58\"/></g></svg>",
+   "names": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "ans": 0,
+   "hint": "A is the top row. 1 is the first column.",
+   "sol": [
+    "Row A, column 1 is the top left square."
+   ],
+   "no": "Not there. Have another look at the picture.",
+   "rep": "Tap square A1 on a map",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "cmp",
    "hot": 1,
    "text": "Tap square D3.",
    "fig": "<svg viewBox=\"0 0 400 290\" style=\"max-width:400px\" role=\"group\" aria-label=\"A map with lettered rows and numbered columns\"><rect x=\"34\" y=\"34\" width=\"310\" height=\"248\" fill=\"#cfe3d2\"/><text x=\"16\" y=\"72\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">A</text><text x=\"16\" y=\"134\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">B</text><text x=\"16\" y=\"196\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">C</text><text x=\"16\" y=\"258\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">D</text><text x=\"65\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">1</text><text x=\"127\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">2</text><text x=\"189\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">3</text><text x=\"251\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">4</text><text x=\"313\" y=\"24\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">5</text><path d=\"M34 34H344\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 96H344\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 158H344\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 220H344\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 282H344\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M34 34V282\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M96 34V282\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M158 34V282\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M220 34V282\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M282 34V282\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M344 34V282\" stroke=\"#14283c\" stroke-width=\"1.5\"/><g transform=\"translate(107.0 107.0) scale(1)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><path d=\"M378 96V46M369 58L378 42L387 58\" fill=\"none\" stroke=\"#14283c\" stroke-width=\"4\"/><text x=\"378\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\">N</text><g data-c=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"A1\"><rect class=\"hit\" x=\"36\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"A2\"><rect class=\"hit\" x=\"98\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"A3\"><rect class=\"hit\" x=\"160\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"3\" role=\"button\" tabindex=\"0\" aria-label=\"A4\"><rect class=\"hit\" x=\"222\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"4\" role=\"button\" tabindex=\"0\" aria-label=\"A5\"><rect class=\"hit\" x=\"284\" y=\"36\" width=\"58\" height=\"58\"/></g><g data-c=\"5\" role=\"button\" tabindex=\"0\" aria-label=\"B1\"><rect class=\"hit\" x=\"36\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"6\" role=\"button\" tabindex=\"0\" aria-label=\"B2\"><rect class=\"hit\" x=\"98\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"7\" role=\"button\" tabindex=\"0\" aria-label=\"B3\"><rect class=\"hit\" x=\"160\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"8\" role=\"button\" tabindex=\"0\" aria-label=\"B4\"><rect class=\"hit\" x=\"222\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"9\" role=\"button\" tabindex=\"0\" aria-label=\"B5\"><rect class=\"hit\" x=\"284\" y=\"98\" width=\"58\" height=\"58\"/></g><g data-c=\"10\" role=\"button\" tabindex=\"0\" aria-label=\"C1\"><rect class=\"hit\" x=\"36\" y=\"160\" width=\"58\" height=\"58\"/></g><g data-c=\"11\" role=\"button\" tabindex=\"0\" aria-label=\"C2\"><rect class=\"hit\" x=\"98\" y=\"160\" width=\"58\" height=\"58\"/></g><g data-c=\"12\" role=\"button\" tabindex=\"0\" aria-label=\"C3\"><rect class=\"hit\" x=\"160\" y=\"160\" width=\"58\" height=\"58\"/></g><g data-c=\"13\" role=\"button\" tabindex=\"0\" aria-label=\"C4\"><rect class=\"hit\" x=\"222\" y=\"160\" width=\"58\" height=\"58\"/></g><g data-c=\"14\" role=\"button\" tabindex=\"0\" aria-label=\"C5\"><rect class=\"hit\" x=\"284\" y=\"160\" width=\"58\" height=\"58\"/></g><g data-c=\"15\" role=\"button\" tabindex=\"0\" aria-label=\"D1\"><rect class=\"hit\" x=\"36\" y=\"222\" width=\"58\" height=\"58\"/></g><g data-c=\"16\" role=\"button\" tabindex=\"0\" aria-label=\"D2\"><rect class=\"hit\" x=\"98\" y=\"222\" width=\"58\" height=\"58\"/></g><g data-c=\"17\" role=\"button\" tabindex=\"0\" aria-label=\"D3\"><rect class=\"hit\" x=\"160\" y=\"222\" width=\"58\" height=\"58\"/></g><g data-c=\"18\" role=\"button\" tabindex=\"0\" aria-label=\"D4\"><rect class=\"hit\" x=\"222\" y=\"222\" width=\"58\" height=\"58\"/></g><g data-c=\"19\" role=\"button\" tabindex=\"0\" aria-label=\"D5\"><rect class=\"hit\" x=\"284\" y=\"222\" width=\"58\" height=\"58\"/></g></svg>",
@@ -335,6 +376,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Finding a square",
    "steps": [

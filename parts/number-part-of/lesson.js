@@ -46,6 +46,30 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "What is half of 8?",
+   "ans": 4,
+   "hint": "Share 8 into 2 equal groups.",
+   "sol": [
+    "8 ÷ 2 = 4."
+   ],
+   "fig": "<svg viewBox=\"0 0 180 96\" style=\"max-width:180px\" role=\"img\" aria-label=\"2 rows of 4\"><g transform=\"translate(6 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(90 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(132 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(6 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(90 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(132 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "What is [1/3] of 6?",
+   "ans": 2,
+   "hint": "Share 6 into 3 equal groups.",
+   "sol": [
+    "6 ÷ 3 = 2."
+   ],
+   "fig": "<svg viewBox=\"0 0 96 138\" style=\"max-width:96px\" role=\"img\" aria-label=\"3 rows of 2\"><g transform=\"translate(6 6) scale(0.9545454545454546)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 6) scale(0.9545454545454546)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(6 48) scale(0.9545454545454546)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 48) scale(0.9545454545454546)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(6 90) scale(0.9545454545454546)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 90) scale(0.9545454545454546)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "What is [3/5] of 35?",
    "ans": 21,
    "hint": "What is one fifth of 35?",
@@ -236,6 +260,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Finding a part",
    "steps": [

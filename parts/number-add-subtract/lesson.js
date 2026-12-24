@@ -1,4 +1,4 @@
-// Story words and questions. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "The Scorched Ledger",
  "story": {},
@@ -55,6 +55,28 @@ window.LESSON = {
   "say": null
  },
  "practice": [
+  {
+   "k": "num",
+   "text": "25 + 10 = ?",
+   "ans": 35,
+   "hint": "Add one ten.",
+   "sol": [
+    "2 tens and 1 ten is 3 tens: 35."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "40 + 30 = ?",
+   "ans": 70,
+   "hint": "4 tens and 3 tens.",
+   "sol": [
+    "4 + 3 = 7, so 40 + 30 = 70."
+   ],
+   "id": "u2",
+   "concept": null
+  },
   {
    "k": "num",
    "text": "3,456 + 1,278 = ?",
@@ -249,6 +271,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Adding",
    "steps": [

@@ -46,6 +46,30 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "How many cubes are there?",
+   "ans": 4,
+   "hint": "Count them along the row.",
+   "sol": [
+    "There are 4 cubes in the row."
+   ],
+   "fig": "<svg viewBox=\"0 0 191.8 96.4\" style=\"max-width:191.8px\" role=\"img\" aria-label=\"A row of 4 cubes\"><path d=\"M14.0 64.4L158.0 64.4L158.0 28.4L14.0 28.4Z\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M14.0 28.4L158.0 28.4L177.8 14.0L33.8 14.0Z\" fill=\"#f6b93b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M158.0 64.4L177.8 50.0L177.8 14.0L158.0 28.4Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M50.0 64.4L50.0 28.4M50.0 28.4L69.8 14.0M86.0 64.4L86.0 28.4M86.0 28.4L105.8 14.0M122.0 64.4L122.0 28.4M122.0 28.4L141.8 14.0\" stroke=\"#14283c\" stroke-width=\"1.5\" fill=\"none\"/></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "One layer has 4 cubes. How many are in 2 layers?",
+   "ans": 8,
+   "hint": "Two lots of 4.",
+   "sol": [
+    "4 + 4 = 8 cubes."
+   ],
+   "fig": "<svg viewBox=\"0 0 139.6 146.8\" style=\"max-width:139.6px\" role=\"img\" aria-label=\"A block 2 cubes along each side\"><path d=\"M14.0 114.8L86.0 114.8L86.0 42.8L14.0 42.8Z\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M14.0 42.8L86.0 42.8L125.6 14.0L53.6 14.0Z\" fill=\"#f6b93b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M86.0 114.8L125.6 86.0L125.6 14.0L86.0 42.8Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M50.0 114.8L50.0 42.8M50.0 42.8L89.6 14.0M14.0 78.8L86.0 78.8M86.0 78.8L125.6 50.0M33.8 28.4L105.8 28.4M105.8 100.4L105.8 28.4\" stroke=\"#14283c\" stroke-width=\"1.5\" fill=\"none\"/></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "How many cubes are in this block?",
    "ans": 30,
    "hint": "How many cubes are in one layer? How many layers?",
@@ -256,6 +280,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Layers",
    "steps": [

@@ -45,6 +45,35 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "What comes next?",
+   "opts": [
+    "fish",
+    "boat",
+    "leaf"
+   ],
+   "ans": 0,
+   "hint": "Say the pattern out loud.",
+   "sol": [
+    "It goes fish, boat, fish, boat. After a boat comes a fish."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 206 56\" style=\"max-width:206px\" role=\"img\" aria-label=\"A repeating row of pictures: fish, boat, fish, boat\"><g transform=\"translate(4 8) scale(1)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(48 8) scale(1)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(92 8) scale(1)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(136 8) scale(1)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><text x=\"192\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" >?</text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "2, 4, 6, 8, ?",
+   "ans": 10,
+   "hint": "It goes up by the same amount each time.",
+   "sol": [
+    "It goes up in 2s. 8 + 2 = 10."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "Look at the squares. How many sticks would 4 squares need?",
    "ans": 13,
@@ -242,6 +271,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Growing",
    "steps": [

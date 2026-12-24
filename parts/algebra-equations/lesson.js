@@ -46,6 +46,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "⬜ + 3 = 8. What number is hiding?",
+   "ans": 5,
+   "hint": "What do you add to 3 to make 8?",
+   "sol": [
+    "5 + 3 = 8."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "There are 10 buns altogether. 6 are on the plate. How many are in the bag?",
+   "ans": 4,
+   "hint": "Take 6 away from 10.",
+   "sol": [
+    "10 − 6 = 4."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "Solve t + 9 = 21.",
    "ans": 12,
    "hint": "Undo the + 9.",
@@ -272,6 +294,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "One step",
    "steps": [

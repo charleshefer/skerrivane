@@ -46,6 +46,43 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "In 5,382, what is the 5 worth?",
+   "ans": 5000,
+   "hint": "Which column is it in?",
+   "sol": [
+    "The 5 is in the thousands, so it is worth 5,000."
+   ],
+   "why": {
+    "5": [
+     "That is the digit. What is it worth?",
+     "gave the digit, not what it is worth"
+    ],
+    "500": [
+     "The 3 is in the hundreds.",
+     "was one place out in place value"
+    ]
+   },
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Which number is bigger?",
+   "opts": [
+    "2,900",
+    "4,200"
+   ],
+   "ans": 1,
+   "hint": "Look at the thousands first.",
+   "sol": [
+    "4 thousands is more than 2 thousands."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "In 2,640,815, what is the 6 worth?",
    "ans": 600000,
    "hint": "Which column is the 6 in?",
@@ -287,6 +324,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Reading big numbers",
    "steps": [

@@ -46,6 +46,36 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "num",
+   "text": "How many halves are in 3 whole pies?",
+   "ans": 6,
+   "hint": "2 halves in each one.",
+   "sol": [
+    "3 × 2 = 6."
+   ],
+   "fig": "<svg viewBox=\"0 0 150 58\" style=\"max-width:150px\" role=\"img\" aria-label=\"3 pies\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(98 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "[1/3] + [1/3] = ?",
+   "opts": [
+    "[2/3]",
+    "[2/6]",
+    "[1/6]"
+   ],
+   "ans": 0,
+   "hint": "One third and another third.",
+   "sol": [
+    "That makes two thirds."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 3 parts with 2 coloured\"><rect x=\"4\" y=\"6\" width=\"161.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"85\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"168.0\" y=\"6\" width=\"161.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"249\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"332.0\" y=\"6\" width=\"161.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"413\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "pair",
    "text": "5 × [2/7] = ?",
    "ans": [
@@ -501,6 +531,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Multiplying",
    "steps": [

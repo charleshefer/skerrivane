@@ -47,6 +47,31 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "How far is it all the way round this square?",
+   "ans": 12,
+   "hint": "Add up all four sides.",
+   "sol": [
+    "3 + 3 + 3 + 3 = 12 m."
+   ],
+   "fig": "<svg viewBox=\"0 0 240 156\" style=\"max-width:240px\" role=\"img\" aria-label=\"A square with sides of 3 m\"><rect x=\"30\" y=\"14\" width=\"110\" height=\"110\" fill=\"#1f8a8a\" fill-opacity=\"0.55\" stroke=\"#14283c\" stroke-width=\"3\" /><text x=\"85\" y=\"148\" font-size=\"18\" text-anchor=\"middle\" >3 m</text><text x=\"150\" y=\"75\" font-size=\"18\" text-anchor=\"start\" >3 m</text></svg>",
+   "unit": "m",
+   "rep": "How far is it round a square with sides of 3 m?",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "2 × (3 + 1) = ? Do the brackets first.",
+   "ans": 8,
+   "hint": "3 + 1 is 4.",
+   "sol": [
+    "3 + 1 = 4, and 2 × 4 = 8."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "Use P = 2(l + w) to find the perimeter.",
    "ans": 34,
    "hint": "Add the length and the width first. Then double it.",
@@ -291,6 +316,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Round and across",
    "steps": [

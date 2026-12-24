@@ -47,6 +47,41 @@ window.LESSON = {
  "practice": [
   {
    "k": "cmp",
+   "text": "How many dragons chose blue?",
+   "opts": [
+    "2",
+    "3",
+    "4"
+   ],
+   "ans": 2,
+   "hint": "Look at the bar above blue.",
+   "sol": [
+    "The blue bar goes up to 4."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 432 185\" style=\"max-width:432px\" role=\"img\" aria-label=\"Bar graph: Favourite colour. red 2, blue 4, gold 3\"><rect x=\"60\" y=\"28\" width=\"360\" height=\"125\" fill=\"#fff\"/><path d=\"M60 153.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"158\" font-size=\"15\" text-anchor=\"end\" >0</text><path d=\"M60 128.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"133\" font-size=\"15\" text-anchor=\"end\" >1</text><path d=\"M60 103.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"108\" font-size=\"15\" text-anchor=\"end\" >2</text><path d=\"M60 78.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"83\" font-size=\"15\" text-anchor=\"end\" >3</text><path d=\"M60 53.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"58\" font-size=\"15\" text-anchor=\"end\" >4</text><path d=\"M60 28.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"33\" font-size=\"15\" text-anchor=\"end\" >5</text><path d=\"M60 28V153H420\" fill=\"none\" stroke=\"#14283c\" stroke-width=\"3\"/><g transform=\"translate(18 90.5) rotate(-90)\"><text x=\"0\" y=\"0\" font-size=\"15\" text-anchor=\"middle\" >dragons</text></g><text x=\"240\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\">Favourite colour</text><rect x=\"81.6\" y=\"103.0\" width=\"76.8\" height=\"50.0\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"2\"/><text x=\"120\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" >red</text><rect x=\"201.6\" y=\"53.0\" width=\"76.8\" height=\"100.0\" fill=\"#3f7fc1\" stroke=\"#14283c\" stroke-width=\"2\"/><text x=\"240\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" >blue</text><rect x=\"321.6\" y=\"78.0\" width=\"76.8\" height=\"75.0\" fill=\"#f6b93b\" stroke=\"#14283c\" stroke-width=\"2\"/><text x=\"360\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" >gold</text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "You want to know everyone’s favourite pie. What do you do?",
+   "opts": [
+    "ask them",
+    "guess",
+    "weigh the pies"
+   ],
+   "ans": 0,
+   "hint": "Who knows the answer?",
+   "sol": [
+    "Asking is a way of collecting data."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "cmp",
    "text": "Which one is a categorical variable?",
    "opts": [
     "height in centimetres",
@@ -294,6 +329,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Asking and choosing",
    "steps": [

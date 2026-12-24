@@ -47,6 +47,34 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "A coin is flipped 10 times. It lands on heads 6 times. How many times was it tails?",
+   "ans": 4,
+   "hint": "The rest were tails.",
+   "sol": [
+    "10 − 6 = 4."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "What is half of 100?",
+   "opts": [
+    "20",
+    "10",
+    "50"
+   ],
+   "ans": 2,
+   "hint": "Two equal shares of 100.",
+   "sol": [
+    "50 + 50 = 100."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "A cup is dropped 50 times. It lands on its side 30 times. What is the estimated chance of that, as a decimal?",
    "ans": 0.6,
    "hint": "How many times it happened ÷ how many trials.",
@@ -279,6 +307,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Try it and count",
    "steps": [

@@ -47,6 +47,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "10 × 12 = ?",
+   "ans": 120,
+   "hint": "12 tens.",
+   "sol": [
+    "12 tens is 120."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "30 × 2 = ?",
+   "ans": 60,
+   "hint": "3 tens, twice.",
+   "sol": [
+    "3 × 2 = 6, so 30 × 2 = 60."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "23 × 14 = ?",
    "ans": 322,
    "hint": "Four boxes: 20 × 10, 20 × 4, 3 × 10 and 3 × 4.",
@@ -247,6 +269,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Split it up",
    "steps": [

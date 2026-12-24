@@ -45,6 +45,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "5, 10, 15, 20, ?",
+   "ans": 25,
+   "hint": "Count in fives.",
+   "sol": [
+    "20 + 5 = 25."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "3, 6, 9, 12. How much does it go up each time?",
+   "ans": 3,
+   "hint": "How far is it from 3 to 6?",
+   "sol": [
+    "6 − 3 = 3, so it goes up by 3."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "What is the step each time in 7, 11, 15, 19?",
    "ans": 4,
    "hint": "Take each number from the next one.",
@@ -296,6 +318,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "The rule",
    "steps": [

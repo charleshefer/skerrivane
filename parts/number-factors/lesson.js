@@ -47,6 +47,35 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "How many buns are in 2 rows of 4?",
+   "ans": 8,
+   "hint": "4 and 4.",
+   "sol": [
+    "2 × 4 = 8."
+   ],
+   "fig": "<svg viewBox=\"0 0 180 96\" style=\"max-width:180px\" role=\"img\" aria-label=\"2 rows of 4\"><g transform=\"translate(6 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(90 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(132 6) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(6 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(48 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(90 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(132 48) scale(0.9545454545454546)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Can you share 10 buns equally between 2 dragons?",
+   "opts": [
+    "yes",
+    "no"
+   ],
+   "ans": 0,
+   "hint": "Try handing them out one at a time.",
+   "sol": [
+    "Each dragon gets 5, with none left over."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 472 58\" style=\"max-width:472px\" role=\"img\" aria-label=\"10 buns\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(98 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(144 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(190 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(236 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(282 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(328 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(374 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(420 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "28 buns stand in 4 equal rows. How many are in each row?",
    "ans": 7,
    "hint": "4 times what makes 28?",
@@ -266,6 +295,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Making rows",
    "steps": [

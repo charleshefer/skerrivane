@@ -47,6 +47,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "10 × 10 = ?",
+   "ans": 100,
+   "hint": "Ten tens.",
+   "sol": [
+    "Ten tens are 100."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "6 × 100 = ?",
+   "ans": 600,
+   "hint": "6 hundreds.",
+   "sol": [
+    "6 hundreds is 600."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "What is 10⁵ as an ordinary number?",
    "ans": 100000,
    "hint": "How many zeros?",
@@ -284,6 +306,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Powers",
    "steps": [

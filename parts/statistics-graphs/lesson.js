@@ -48,6 +48,39 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "How many boats came on Tuesday?",
+   "ans": 4,
+   "hint": "Each boat stands for 1.",
+   "sol": [
+    "There are 4 boats in the Tuesday row."
+   ],
+   "fig": "<svg viewBox=\"0 0 420 176\" style=\"max-width:420px\" role=\"img\" aria-label=\"Pictogram: Boats seen. Each boat stands for 1 boat. Mon 2 pictures, Tue 4 pictures, Wed 3 pictures\"><text x=\"210\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\">Boats seen</text><path d=\"M4 60H284\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"104\" y=\"47\" font-size=\"16\" text-anchor=\"end\" >Mon</text><g transform=\"translate(114 25) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(156 25) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><path d=\"M4 98H284\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"104\" y=\"85\" font-size=\"16\" text-anchor=\"end\" >Tue</text><g transform=\"translate(114 63) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(156 63) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(198 63) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(240 63) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><path d=\"M4 136H284\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"104\" y=\"123\" font-size=\"16\" text-anchor=\"end\" >Wed</text><g transform=\"translate(114 101) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(156 101) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(198 101) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><g transform=\"translate(114 140) scale(0.82)\"><path d=\"M3 26h34l-6 11H9z\" fill=\"#a8622a\"/><path d=\"M19 3v21H6z\" fill=\"#fff\"/><path d=\"M22 8v16h11z\" fill=\"#d9633b\"/></g><text x=\"156\" y=\"161\" font-size=\"16\" text-anchor=\"start\" >stands for 1 boat</text></svg>",
+   "rep": "A pictogram shows 4 boats for Tuesday. Each stands for 1. How many came?",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "hot": 1,
+   "text": "Tap the tallest bar.",
+   "fig": "<svg viewBox=\"0 0 432 185\" style=\"max-width:432px\" role=\"group\" aria-label=\"Bar graph: Pies eaten. Dot 3, Toggle 5, Quillan 2\"><rect x=\"60\" y=\"28\" width=\"360\" height=\"125\" fill=\"#fff\"/><path d=\"M60 153.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"158\" font-size=\"15\" text-anchor=\"end\" >0</text><path d=\"M60 132.2h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"137.167\" font-size=\"15\" text-anchor=\"end\" >1</text><path d=\"M60 111.3h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"116.333\" font-size=\"15\" text-anchor=\"end\" >2</text><path d=\"M60 90.5h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"95.5\" font-size=\"15\" text-anchor=\"end\" >3</text><path d=\"M60 69.7h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"74.6667\" font-size=\"15\" text-anchor=\"end\" >4</text><path d=\"M60 48.8h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"53.8333\" font-size=\"15\" text-anchor=\"end\" >5</text><path d=\"M60 28.0h360\" stroke=\"#b8cad2\" stroke-width=\"1.5\"/><text x=\"52\" y=\"33\" font-size=\"15\" text-anchor=\"end\" >6</text><path d=\"M60 28V153H420\" fill=\"none\" stroke=\"#14283c\" stroke-width=\"3\"/><g transform=\"translate(18 90.5) rotate(-90)\"><text x=\"0\" y=\"0\" font-size=\"15\" text-anchor=\"middle\" >pies</text></g><text x=\"240\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\">Pies eaten</text><g data-c=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"Dot\"><rect x=\"81.6\" y=\"90.5\" width=\"76.8\" height=\"62.5\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"2\"/><rect class=\"hit\" x=\"62.0\" y=\"28\" width=\"116.0\" height=\"147\"/></g><text x=\"120\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" >Dot</text><g data-c=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Toggle\"><rect x=\"201.6\" y=\"48.8\" width=\"76.8\" height=\"104.2\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"2\"/><rect class=\"hit\" x=\"182.0\" y=\"28\" width=\"116.0\" height=\"147\"/></g><text x=\"240\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" >Toggle</text><g data-c=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"Quillan\"><rect x=\"321.6\" y=\"111.3\" width=\"76.8\" height=\"41.7\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"2\"/><rect class=\"hit\" x=\"302.0\" y=\"28\" width=\"116.0\" height=\"147\"/></g><text x=\"360\" y=\"174\" font-size=\"15\" text-anchor=\"middle\" >Quillan</text></svg>",
+   "names": [
+    "Dot",
+    "Toggle",
+    "Quillan"
+   ],
+   "ans": 1,
+   "hint": "Which bar goes up the highest?",
+   "sol": [
+    "Toggle’s bar is the tallest, at 5."
+   ],
+   "no": "Not there. Have another look at the picture.",
+   "rep": "Tap the tallest bar",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "How many sacks did Fennimore sell on Wednesday?",
    "ans": 14,
    "hint": "One sack stands for 4 sacks. What is half a picture worth?",
@@ -299,6 +332,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Reading pictures of numbers",
    "steps": [

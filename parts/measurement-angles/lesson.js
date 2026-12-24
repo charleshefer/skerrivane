@@ -46,6 +46,40 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "Which one has opened the widest?",
+   "opts": [
+    "<svg viewBox=\"0 0 230 130\" style=\"max-width:230px\" role=\"img\" aria-label=\"A narrow angle\"><path d=\"M115 105L155.0 105.0A40 40 0 0 0 149.6 85.0Z\" fill=\"#d9633b\" fill-opacity=\".55\"/><text x=\"178.751\" y=\"94.9179\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\"></text><path d=\"M115 105L205.0 105.0\" stroke=\"#14283c\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M115 105L192.9 60.0\" stroke=\"#14283c\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"105\" r=\"5\" fill=\"#14283c\"/></svg>",
+    "<svg viewBox=\"0 0 230 130\" style=\"max-width:230px\" role=\"img\" aria-label=\"A square corner\"><path d=\"M115 105L155.0 105.0A40 40 0 0 0 115.0 65.0Z\" fill=\"#d9633b\" fill-opacity=\".55\"/><text x=\"161.669\" y=\"65.331\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\"></text><path d=\"M115 105L205.0 105.0\" stroke=\"#14283c\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M115 105L115.0 15.0\" stroke=\"#14283c\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"105\" r=\"5\" fill=\"#14283c\"/></svg>",
+    "<svg viewBox=\"0 0 230 130\" style=\"max-width:230px\" role=\"img\" aria-label=\"A wide angle\"><path d=\"M115 105L155.0 105.0A40 40 0 0 0 84.4 79.3Z\" fill=\"#d9633b\" fill-opacity=\".55\"/><text x=\"137.573\" y=\"49.9803\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\"></text><path d=\"M115 105L205.0 105.0\" stroke=\"#14283c\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M115 105L46.1 47.1\" stroke=\"#14283c\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"105\" r=\"5\" fill=\"#14283c\"/></svg>"
+   ],
+   "ans": 2,
+   "hint": "Think of a crocodile’s mouth.",
+   "sol": [
+    "The widest one opens past a square corner."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "names": [
+    "a narrow angle",
+    "a square corner",
+    "a wide angle"
+   ],
+   "rep": "Which angle is the widest?",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "A square corner is 90°. How many square corners make a full turn?",
+   "ans": 4,
+   "hint": "Quarter turn, half turn, three quarters…",
+   "sol": [
+    "4 quarter turns make a full turn."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "How big is this angle?",
    "ans": 40,
@@ -250,6 +284,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Measuring",
    "steps": [

@@ -1,4 +1,4 @@
-// Story words and questions. Fractions are written [n/d] or [w n/d]. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "Slicing for Beginners",
  "story": {
@@ -138,6 +138,40 @@ window.LESSON = {
   ]
  },
  "practice": [
+  {
+   "k": "cmp",
+   "text": "Which bar shows one half?",
+   "opts": [
+    "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 2 equal parts with 1 coloured\"><rect x=\"4\" y=\"6\" width=\"243.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"126\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"250.0\" y=\"6\" width=\"243.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"372\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>",
+    "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 4 equal parts with 1 coloured\"><rect x=\"4\" y=\"6\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"64.5\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"127.0\" y=\"6\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"187.5\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"250.0\" y=\"6\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"310.5\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"373.0\" y=\"6\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"433.5\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>",
+    "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 3 equal parts with 2 coloured\"><rect x=\"4\" y=\"6\" width=\"161.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"85\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"168.0\" y=\"6\" width=\"161.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"249\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"332.0\" y=\"6\" width=\"161.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"413\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>"
+   ],
+   "ans": 0,
+   "hint": "Half means 1 of 2 equal parts.",
+   "sol": [
+    "One of 2 equal parts is coloured, so it is one half."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "names": [
+    "1 of 2 equal parts",
+    "1 of 4 equal parts",
+    "2 of 3 equal parts"
+   ],
+   "rep": "Which bar shows one half?",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "A pie is cut into 4 equal slices. Toggle eats 1. How many are left?",
+   "ans": 3,
+   "hint": "Take 1 away from 4.",
+   "sol": [
+    "4 − 1 = 3 slices."
+   ],
+   "id": "u2",
+   "concept": null
+  },
   {
    "id": "w1",
    "k": "name",
@@ -323,6 +357,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Slices",
    "steps": [

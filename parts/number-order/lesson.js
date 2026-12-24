@@ -48,6 +48,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "2 × 5 = ?",
+   "ans": 10,
+   "hint": "Two fives.",
+   "sol": [
+    "5 + 5 = 10."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "10 + 4 = ?",
+   "ans": 14,
+   "hint": "One ten and four ones.",
+   "sol": [
+    "10 + 4 = 14."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "6 + 2 × 7 = ?",
    "ans": 20,
    "hint": "Which part goes first?",
@@ -224,6 +246,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Times before plus",
    "steps": [

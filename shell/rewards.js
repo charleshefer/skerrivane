@@ -95,13 +95,47 @@
   const face = (who, mood, bg) => `<circle cx="50" cy="50" r="44" fill="${bg}"/><svg x="8" y="10" width="84" height="80" viewBox="118 8 160 152">${dragonSVG(who, { mood }).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`;
   [['dot-face', 1, 'Dot, winning', 'dot', 'happy', '#2b4c6b'], ['sprocket-face', 1, 'Sprocket, sinking', 'sprocket', 'oops', '#1b3550'], ['ottoline-face', 2, 'Ottoline, thinking', 'ottoline', 'sleepy', '#33566f'], ['toggle-face', 3, 'Toggle, triumphant', 'toggle', 'happy', '#5b3f7c'], ['mizzle-face', 4, 'Who is that?', 'mizzle', 'calm', '#4d6675']].forEach(([id, t, name, who, mood, bg]) => S.push([id, t, name, () => face(who, mood, bg)]));
   window.STICKERS = S.map(([id, t, name, art]) => ({ id, t, name, art }));
+
+  /* ---------- editions, so prizes don't run out: "party-hat~2" is the same hat in another clan's colours ---------- */
+  const CLANS = ['Mossback', 'Tidewright', 'Knotter', 'Lanternling'];
+  function dye(svg, turn) {
+    return svg.replace(/#[0-9a-f]{6}\b/gi, (hex) => {
+      const [R, G, B] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(R, G, B), lo = Math.min(R, G, B), d = hi - lo; let L = (hi + lo) / 2;
+      if (hex === '#22303f') { L = .34; } else if (d < .16) return hex;
+      const s0 = hex === '#22303f' ? .5 : d / (1 - Math.abs(2 * L - 1)), h = (((hi === R ? (G - B) / d : hi === G ? 2 + (B - R) / d : 4 + (R - G) / d) * 60 + turn) % 360 + 360) % 360;
+      const k = (n) => (n + h / 30) % 12, a = s0 * Math.min(L, 1 - L), q = (n) => Math.round(255 * (L - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, '0');
+      return '#' + q(0) + q(8) + q(4);
+    });
+  }
+  const made = {};
+  window.wearable = (id) => {
+    if (made[id]) return made[id]; const [base, n] = String(id).split('~'), x = WEAR.find((y) => y.id === base); if (!x) return null;
+    return made[id] = !n ? x : { ...x, id, name: `${x.name}, ${CLANS[n - 1]} colours`, svg: dye(x.svg, n * 72) };
+  };
+  window.stickerOf = (id) => { const [base, gold] = String(id).split('~'), x = STICKERS.find((y) => y.id === base); return !x ? null : gold ? { ...x, id, gold: true, name: `${x.name}, gold edge` } : x; };
+  // Every prize there is, plain ones first.
+  window.ALL = {
+    wear: [...WEAR.map((x) => x.id), ...[1, 2, 3, 4].flatMap((n) => WEAR.map((x) => `${x.id}~${n}`))],
+    sticker: [...STICKERS.map((x) => x.id), ...STICKERS.map((x) => `${x.id}~1`)]
+  };
+
   window.stickerSVG = (id, inner) => {
-    const s = STICKERS.find((x) => x.id === id); if (!s) return '';
-    const a = typeof s.art === 'function' ? s.art() : s.art, edge = typeof s.art === 'function' ? c(50, 50, 49, '#fff') : `<g fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">${a.replace(/ (fill|stroke|stroke-width|opacity)="[^"]*"/g, (m, k) => k === 'fill' && m.includes('none') ? m : '')}</g>`;
+    const s = stickerOf(id); if (!s) return '';
+    const round = typeof s.art === 'function', a = round ? s.art() : s.art, rim = s.gold ? '#f6b93b' : '#ffffff';
+    const edge = round ? c(50, 50, 49, rim) : `<g fill="${rim}" stroke="${rim}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">${a.replace(/ (fill|stroke|stroke-width|opacity)="[^"]*"/g, (m, k) => k === 'fill' && m.includes('none') ? m : '')}</g>`;
     const g = edge + a; return inner ? g : `<svg class="sticker" viewBox="-8 -8 116 116" role="img" aria-label="${s.name}">${g}</svg>`;
   };
   window.friend = (id) => id === 'mizzle' ? MIZZLE : FRIENDS.find((f) => f.id === id) || FRIENDS[0];
-  window.friendSVG = (id, opt = {}) => { const f = friend(id), w = {}; for (const [slot, item] of Object.entries(opt.wear || {})) { const x = WEAR.find((y) => y.id === item); if (x) w[slot] = x.svg; } return dragonSVG(f.who || 'toggle', { ...opt, look: f.look, wear: w }); };
+  window.friendSVG = (id, opt = {}) => { const f = friend(id), w = {}; for (const [slot, item] of Object.entries(opt.wear || {})) { const x = wearable(item); if (x) w[slot] = x.svg; } return dragonSVG(f.who || 'toggle', { ...opt, look: f.look, wear: w }); };
   const BOX = { head: '118 -50 156 124', face: '140 50 112 76', neck: '130 142 96 92', hand: '196 54 94 178' };
-  window.wearSVG = (id) => { const x = WEAR.find((y) => y.id === id); return x ? `<svg class="wearable" viewBox="${BOX[x.slot]}" role="img" aria-label="${x.name}">${x.svg}</svg>` : ''; };
+  const TIGHT = { 'party-hat': '146 -26 98 92', 'bobble-hat': '140 -4 108 74', 'acorn-cap': '140 0 108 62', 'daisy-crown': '140 26 110 46', 'chef-hat': '142 -8 104 72', 'pirate-hat': '130 0 130 64', 'star-crown': '132 -26 126 90', balloon: '206 88 80 122', 'ice-cream': '202 140 68 92', magnifier: '206 144 72 76', sparkler: '206 134 70 84', spyglass: '196 160 82 72', 'storm-kite': '204 54 92 158', 'golden-whisk': '204 118 86 104' };
+  window.wearSVG = (id) => { const x = wearable(id); return x ? `<svg class="wearable" viewBox="${TIGHT[id.split('~')[0]] || BOX[x.slot]}" role="img" aria-label="${x.name}">${x.svg}</svg>` : ''; };
+
+  /* ---------- sticker book pages, 1000 by 640 ---------- */
+  const cl = (x, y, k, f = '#fff', o = .9) => `<g fill="${f}" opacity="${o}" transform="translate(${x} ${y}) scale(${k})"><circle cx="0" cy="0" r="34"/><circle cx="40" cy="-16" r="44"/><circle cx="86" cy="0" r="32"/><rect x="-10" y="-4" width="104" height="38" rx="19"/></g>`;
+  window.PAGES = [
+    { name: 'The harbour', svg: r(0, 0, 1000, 640, '#8fd0e6') + c(850, 110, 54, '#ffe08a') + cl(150, 120, 1) + cl(520, 80, .8) + p('M0 330C120 250 260 260 380 330H0z', '#6a9a3f') + p('M640 340C760 230 920 240 1000 300V340z', '#7fb04f') + p('M860 262L872 120H908L922 262z', '#f4f8f9') + p('M867 190L871 156H910L914 190z', '#e8794f') + r(868, 96, 44, 28, G, 5) + p('M862 98L890 70L918 98z', I) + r(0, 330, 1000, 310, '#3f94b8') + l('M60 390h90M260 430h120M520 380h80M700 440h130M420 500h90', '#a6dcec', 6) + r(0, 520, 1000, 120, '#9a6438') + l('M0 560h1000M0 602h1000M150 520v40M420 520v40M700 520v40M280 562v40M560 562v40M860 562v40', '#7a4d2c', 5) + [90, 480, 900].map((x) => r(x, 480, 30, 60, '#7a4d2c', 6)).join('') },
+    { name: 'Above the clouds', svg: r(0, 0, 1000, 640, '#33407a') + r(0, 260, 1000, 380, '#6c5aa8') + r(0, 430, 1000, 210, '#e89a9a') + [[80, 60], [230, 130], [390, 50], [560, 110], [700, 40], [930, 90], [470, 200], [140, 220], [840, 190]].map(([x, y], i) => star(x, y, 6 + i % 3 * 3, '#fff0c4')).join('') + p('M800 60C740 70 730 130 760 160C790 190 840 180 855 150C810 160 780 110 800 60z', '#ffe08a') + p('M150 330H390C370 420 300 470 270 480C230 460 170 420 150 330z', '#5a4470') + e(270, 330, 122, 26, '#6a9a3f') + p('M620 270H860C840 350 780 400 740 410C690 390 640 350 620 270z', '#5a4470') + e(740, 270, 122, 24, '#7fb04f') + cl(60, 560, 2, '#fff', .95) + cl(380, 600, 2.2, '#fff', .95) + cl(720, 560, 2, '#fff', .95) + cl(440, 470, 1, '#fff', .7) },
+    { name: 'The Hearthkin kitchen', svg: r(0, 0, 1000, 640, '#f0c890') + [0, 1, 2, 3, 4, 5, 6].map((i) => r(i * 160 - 40, 0, 80, 460, '#ecbd7e')).join('') + r(0, 450, 1000, 190, '#a8653c') + l('M0 510h1000M0 575h1000', '#8a5030', 5) + r(70, 130, 340, 18, '#7a4d2c', 4) + r(70, 250, 340, 18, '#7a4d2c', 4) + r(90, 84, 40, 46, '#4fb7a5', 6) + r(144, 98, 34, 32, '#e8597a', 6) + e(330, 116, 40, 14, '#4f8fd0') + p('M560 460V210C560 90 880 90 880 210V460z', '#b9583a') + p('M620 460V270C620 180 820 180 820 270V460z', '#3a1c14') + p('M720 300C770 360 780 390 760 430C740 450 700 450 680 430C660 390 690 360 720 300z', '#f6b93b') + p('M722 360C748 392 746 420 734 434C722 442 706 436 700 424C696 400 712 384 722 360z', '#fff0c4') + r(540, 450, 360, 22, '#8a3f2a', 4) + r(90, 400, 380, 26, '#7a4d2c', 6) + r(116, 426, 24, 130, '#7a4d2c') + r(420, 426, 24, 130, '#7a4d2c') }
+  ];
 })();

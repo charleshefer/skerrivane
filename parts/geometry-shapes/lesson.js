@@ -49,6 +49,38 @@ window.LESSON = {
   {
    "k": "cmp",
    "hot": 1,
+   "text": "Tap the square.",
+   "fig": "<svg viewBox=\"0 0 390 128\" style=\"max-width:390px\" role=\"group\" aria-label=\"Three shapes, A to C\"><g data-c=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"shape A\"><rect x=\"3\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M65.0 18.0L110.0 98.0L20.0 98.0Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M65.0 18.0L110.0 98.0L20.0 98.0Z\"/></g><g data-c=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"shape B\"><rect x=\"133\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M155.0 20.0L235.0 20.0L235.0 100.0L155.0 100.0Z\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M155.0 20.0L235.0 20.0L235.0 100.0L155.0 100.0Z\"/></g><g data-c=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"shape C\"><rect x=\"263\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M325.0 18.0L331.6 18.5L338.0 20.1L344.1 22.6L349.7 26.0L354.7 30.3L359.0 35.3L362.4 40.9L364.9 47.0L366.5 53.4L367.0 60.0L366.5 66.6L364.9 73.0L362.4 79.1L359.0 84.7L354.7 89.7L349.7 94.0L344.1 97.4L338.0 99.9L331.6 101.5L325.0 102.0L318.4 101.5L312.0 99.9L305.9 97.4L300.3 94.0L295.3 89.7L291.0 84.7L287.6 79.1L285.1 73.0L283.5 66.6L283.0 60.0L283.5 53.4L285.1 47.0L287.6 40.9L291.0 35.3L295.3 30.3L300.3 26.0L305.9 22.6L312.0 20.1L318.4 18.5Z\" fill=\"#f6b93b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M325.0 18.0L331.6 18.5L338.0 20.1L344.1 22.6L349.7 26.0L354.7 30.3L359.0 35.3L362.4 40.9L364.9 47.0L366.5 53.4L367.0 60.0L366.5 66.6L364.9 73.0L362.4 79.1L359.0 84.7L354.7 89.7L349.7 94.0L344.1 97.4L338.0 99.9L331.6 101.5L325.0 102.0L318.4 101.5L312.0 99.9L305.9 97.4L300.3 94.0L295.3 89.7L291.0 84.7L287.6 79.1L285.1 73.0L283.5 66.6L283.0 60.0L283.5 53.4L285.1 47.0L287.6 40.9L291.0 35.3L295.3 30.3L300.3 26.0L305.9 22.6L312.0 20.1L318.4 18.5Z\"/></g></svg>",
+   "names": [
+    "triangle",
+    "square",
+    "circle"
+   ],
+   "ans": 1,
+   "hint": "Four equal sides and four square corners.",
+   "sol": [
+    "The square has 4 equal sides and 4 square corners."
+   ],
+   "no": "Not there. Have another look at the picture.",
+   "rep": "Tap the square (choices: triangle, square, circle)",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "How many sides does a triangle have?",
+   "ans": 3,
+   "hint": "Count along the edges.",
+   "sol": [
+    "A triangle has 3 sides."
+   ],
+   "fig": "<svg viewBox=\"0 0 130 128\" style=\"max-width:130px\" role=\"img\" aria-label=\"A triangle\"><path d=\"M65.0 18.0L110.0 98.0L20.0 98.0Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "hot": 1,
    "text": "Tap the trapezium.",
    "fig": "<svg viewBox=\"0 0 520 128\" style=\"max-width:520px\" role=\"group\" aria-label=\"Four shapes, A to D\"><g data-c=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"shape A\"><rect x=\"3\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M40.0 25.0L90.0 25.0L115.0 95.0L15.0 95.0Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M40.0 25.0L90.0 25.0L115.0 95.0L15.0 95.0Z\"/></g><g data-c=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"shape B\"><rect x=\"133\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M195.0 10.0L230.0 45.0L195.0 110.0L160.0 45.0Z\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M195.0 10.0L230.0 45.0L195.0 110.0L160.0 45.0Z\"/></g><g data-c=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"shape C\"><rect x=\"263\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M275.0 32.0L375.0 32.0L375.0 88.0L275.0 88.0Z\" fill=\"#1f8a8a\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M275.0 32.0L375.0 32.0L375.0 88.0L275.0 88.0Z\"/></g><g data-c=\"3\" role=\"button\" tabindex=\"0\" aria-label=\"shape D\"><rect x=\"393\" y=\"2\" width=\"124\" height=\"116\" fill=\"transparent\"/><path d=\"M433.0 30.0L505.0 30.0L477.0 90.0L405.0 90.0Z\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"hit\" d=\"M433.0 30.0L505.0 30.0L477.0 90.0L405.0 90.0Z\"/></g></svg>",
    "names": [
@@ -302,6 +334,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Flat shapes",
    "steps": [

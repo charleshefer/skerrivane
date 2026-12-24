@@ -46,6 +46,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "What is 50% of 10?",
+   "ans": 5,
+   "hint": "50% means half.",
+   "sol": [
+    "Half of 10 is 5."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "60 ÷ 10 = ?",
+   "ans": 6,
+   "hint": "How many tens are in 60?",
+   "sol": [
+    "6 tens make 60."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "What is 10% of 350?",
    "ans": 35,
    "hint": "Divide by 10.",
@@ -260,6 +282,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Finding a percentage",
    "steps": [

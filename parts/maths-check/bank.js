@@ -143,7 +143,8 @@ const BANK = (() => {
   M["number.y5.times-tables"] = [() => { const a = int(3, 12), b = int(6, 12); return q(`What is ${a} × ${b}?`, a * b, [[a * b + a, "landing on a neighbouring fact"], [a * b - b, "landing on a neighbouring fact"], [a * b - a, "landing on a neighbouring fact"], [a * b + b, "landing on a neighbouring fact"], [a + b, "adding instead of multiplying"]], `${a} × ${b} = ${a * b}.`); },
     () => { const a = int(3, 12), b = int(3, 12); return q(`What is ${a * b} ÷ ${a}?`, b, [[b + 1, "landing on a neighbouring fact"], [b - 1, "landing on a neighbouring fact"], [a * b - a, "subtracting instead of dividing"], [b + 2, ""]], `${a} × ${b} = ${a * b}.`); }];
 
-  const sig = (x) => x.t + "|" + (x.e || "") + "|" + (x.f ? JSON.stringify(x.f) : "");
+  // "Which number is the largest?" is a new question each time only because of its options, so those count too.
+  const sig = (x) => x.t + "|" + (x.e || "") + "|" + (x.f ? JSON.stringify(x.f) : "") + (!x.e && !x.f && !/\d/.test(x.t) ? "|" + x.o.map((o) => (typeof o === "string" ? o : o[0])).sort().join(";") : "");
   // A new question on this concept whose signature is not in `seen`.
   function make(id, seen, k = int(0, 99), from = M) {
     const list = from[id]; if (!list) return null;

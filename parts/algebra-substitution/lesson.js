@@ -43,6 +43,29 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "One bun costs 3 glims. How much do 2 buns cost?",
+   "ans": 6,
+   "hint": "Add the cost of each bun.",
+   "sol": [
+    "3 + 3 = 6 glims."
+   ],
+   "fig": "<svg viewBox=\"0 0 104 58\" style=\"max-width:104px\" role=\"img\" aria-label=\"2 buns\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "A star stands for 5. What is star + 2?",
+   "ans": 7,
+   "hint": "Put 5 where the star is.",
+   "sol": [
+    "5 + 2 = 7."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "A bun costs 3 glims and a pie costs 7 glims. What does this order cost?",
    "ans": 20,
    "hint": "Put 3 in place of each bun and 7 in place of each pie.",
@@ -214,6 +237,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Letters",
    "steps": [

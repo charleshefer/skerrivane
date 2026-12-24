@@ -47,6 +47,41 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "Which list goes from smallest to biggest?",
+   "opts": [
+    "8, 2, 5",
+    "2, 5, 8",
+    "5, 8, 2"
+   ],
+   "ans": 1,
+   "hint": "Which one starts with the smallest?",
+   "sol": [
+    "2, then 5, then 8."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Plum, pear, plum, apple, plum. Which was picked the most?",
+   "opts": [
+    "plum",
+    "pear",
+    "apple"
+   ],
+   "ans": 0,
+   "hint": "Count each one: plum, pear, plum, apple, plum.",
+   "sol": [
+    "Plum comes up 3 times."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "rep": "The list is plum, pear, plum, apple, plum. Which comes up most?",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "What is the median of 8, 2, 6, 9 and 4?",
    "ans": 6,
@@ -267,6 +302,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Median and mode",
    "steps": [

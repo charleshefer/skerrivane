@@ -47,6 +47,37 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "0.2 + 0.3 = ?",
+   "ans": 0.5,
+   "hint": "2 tenths and 3 tenths.",
+   "sol": [
+    "2 tenths and 3 tenths make 5 tenths: 0.5."
+   ],
+   "fig": "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 10 parts with 5 coloured\"><rect x=\"4\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"27.6\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"53.2\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"76.8\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"102.4\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"126\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"151.60000000000002\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"175.2\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"200.8\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"224.4\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"250.0\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"273.6\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"299.2\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"322.8\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"348.4\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"372\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"397.59999999999997\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"421.2\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"446.79999999999995\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"470.4\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>",
+   "why": {
+    "5": [
+     "Tenths and tenths make tenths.",
+     "put the decimal point in the wrong place"
+    ]
+   },
+   "dec": 1,
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "$1.50 + $1.50 = ?",
+   "ans": 3,
+   "hint": "50 cents and 50 cents make a dollar.",
+   "sol": [
+    "$2 and another $1 make $3."
+   ],
+   "pre": "$",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "4.6 + 2.35 = ?",
    "ans": 6.95,
    "hint": "Write 4.6 as 4.60.",
@@ -285,6 +316,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Adding",
    "steps": [

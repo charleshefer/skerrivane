@@ -46,6 +46,34 @@ window.LESSON = {
  "practice": [
   {
    "k": "cmp",
+   "text": "Which is colder?",
+   "opts": [
+    "2 °C",
+    "12 °C"
+   ],
+   "ans": 0,
+   "hint": "Lower numbers are colder.",
+   "sol": [
+    "2 is lower than 12, so 2 °C is colder."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "Start at 5 and count back 5. Where do you land?",
+   "ans": 0,
+   "hint": "5, then 4, 3…",
+   "sol": [
+    "4, 3, 2, 1, 0. You land on 0."
+   ],
+   "fig": "<svg viewBox=\"0 0 560 120\" style=\"max-width:560px\" role=\"img\" aria-label=\"A number line with a hop back from 5\"><path d=\"M12 80H548\" stroke=\"#14283c\" stroke-width=\"3\"/><path d=\"M34.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M95.5 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"95.5\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >1</text><path d=\"M157.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"157\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >2</text><path d=\"M218.5 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"218.5\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >3</text><path d=\"M280.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"280\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >4</text><path d=\"M341.5 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"341.5\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >5</text><path d=\"M403.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"403\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >6</text><path d=\"M464.5 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"464.5\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >7</text><path d=\"M526.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"526\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >8</text><path d=\"M341.5 70Q187.8 18 34.0 70\" fill=\"none\" stroke=\"#d9633b\" stroke-width=\"3\"/><path d=\"M40.0 58L34.0 70l10 0\" fill=\"none\" stroke=\"#d9633b\" stroke-width=\"3\"/><text x=\"187.75\" y=\"34\" font-size=\"17\" text-anchor=\"middle\" >back 5</text></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "cmp",
    "hot": 1,
    "text": "Tap −4 on the number line.",
    "fig": "<svg viewBox=\"0 0 560 120\" style=\"max-width:560px\" role=\"group\" aria-label=\"A number line with only 0 labelled\"><path d=\"M12 80H548\" stroke=\"#14283c\" stroke-width=\"3\"/><path d=\"M34.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M75.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M116.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M157.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M198.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M239.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M280.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"280\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >0</text><path d=\"M321.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M362.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M403.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M444.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M485.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M526.0 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><g data-c=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"−6\"><rect x=\"13.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"34.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"−5\"><rect x=\"54.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"75.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"−4\"><rect x=\"95.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"116.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"3\" role=\"button\" tabindex=\"0\" aria-label=\"−3\"><rect x=\"136.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"157.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"4\" role=\"button\" tabindex=\"0\" aria-label=\"−2\"><rect x=\"177.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"198.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"5\" role=\"button\" tabindex=\"0\" aria-label=\"−1\"><rect x=\"218.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"239.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"6\" role=\"button\" tabindex=\"0\" aria-label=\"0\"><rect x=\"259.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"280.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"7\" role=\"button\" tabindex=\"0\" aria-label=\"1\"><rect x=\"300.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"321.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"8\" role=\"button\" tabindex=\"0\" aria-label=\"2\"><rect x=\"341.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"362.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"9\" role=\"button\" tabindex=\"0\" aria-label=\"3\"><rect x=\"382.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"403.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"10\" role=\"button\" tabindex=\"0\" aria-label=\"4\"><rect x=\"423.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"444.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"11\" role=\"button\" tabindex=\"0\" aria-label=\"5\"><rect x=\"464.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"485.0\" cy=\"80\" r=\"13\"/></g><g data-c=\"12\" role=\"button\" tabindex=\"0\" aria-label=\"6\"><rect x=\"505.0\" y=\"52\" width=\"42\" height=\"56\" fill=\"transparent\"/><circle class=\"hit\" cx=\"526.0\" cy=\"80\" r=\"13\"/></g></svg>",
@@ -314,6 +342,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Below zero",
    "steps": [

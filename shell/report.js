@@ -44,12 +44,13 @@ function showGrown(keep) {
   const row = (c) => { const r = rec(c.id); return `<tr><td>${esc(c.label)}</td><td>Year ${esc(c.year)}</td><td>${statusOf(c)}</td><td class="num">${pct(r)}</td><td class="num">${r?.n ? `${r.ok} of ${r.n}` : ''}</td><td>${canRepeat(c.id) ? repeatButton(c.id) : ''}</td></tr>`; };
   const table = (cs) => `<table><tr><th>Concept</th><th>Level</th><th>Status</th><th>Estimate</th><th>Right first time</th><th></th></tr>${cs.map(row).join('')}</table>`;
   render(topbar('For grown-ups') + `<div class="scroll grown"><div class="wrap"><h1>${esc(S.name ? S.name + '’s report' : 'Report')}</h1><p><button class="btn" data-report>Send or save this report</button></p>
+    <h2>How hard it is</h2><p>The app picks a level from her answers. If it still feels wrong, nudge it. Nothing she has earned changes.</p><p class="level" role="group" aria-label="How hard">${[[-1, 'Easier'], [0, 'Let the app decide'], [1, 'Harder']].map(([v, t]) => `<button class="btn${(S.shift || 0) === v ? '' : ' quiet'}" data-shift="${v}" aria-pressed="${(S.shift || 0) === v}">${t}</button>`).join(' ')}</p>
     <h2>Your list to repeat</h2>${S.queue.length ? `<p>These come next, ahead of the app’s own choices. Each stays here until a recheck goes well. If it still isn’t clear after a few tries, the app gives it a rest and marks it “Stuck” so that you can help.</p><ol>${S.queue.map((id) => `<li>${esc(byId(id)?.label || id)}${teaches(id).length ? '' : ' (no lesson yet, so this will be a recheck only)'}</li>`).join('')}</ol>` : '<p>Nothing picked. Tap “Repeat this” beside any concept and it will come next.</p>'}
     ${reportBody(false)}
     <h2>Every concept</h2><p>A concept is secure when she gets at least two of three new questions right in a recheck. Estimates come from few answers, so treat them as rough.</p>
     ${STRANDS.filter((k) => inStrand(k).length).map((k) => `<h3>${k[0].toUpperCase() + k.slice(1)}</h3>${table(inStrand(k))}`).join('')}
     ${keepSafe()}
-    <h2>Start again</h2><p>This clears the name, lanterns, glims, hoard and report on this iPad.</p><button class="btn quiet" data-reset>Clear all progress</button></div></div>`, 'grown');
+    <h2>Start again</h2><p>This clears the name, lanterns, glims, hoard, dragons, stickers and report on this iPad.</p><button class="btn quiet" data-reset>Clear all progress</button></div></div>`, 'grown');
   if (keep) $('.grown').scrollTop = y;
   window.desktop?.share().then(drawShare);
 }

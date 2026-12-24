@@ -47,6 +47,29 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "1 plate has 2 pies. How many pies are on 3 plates?",
+   "ans": 6,
+   "hint": "Count in twos.",
+   "sol": [
+    "2, 4, 6."
+   ],
+   "fig": "<svg viewBox=\"0 0 344 58\" style=\"max-width:344px\" role=\"img\" aria-label=\"3 plates with 2 pies each\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><text x=\"108\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" >+</text><g transform=\"translate(126 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(172 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><text x=\"228\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" >+</text><g transform=\"translate(246 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(292 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "What is double 7?",
+   "ans": 14,
+   "hint": "7 and 7.",
+   "sol": [
+    "7 + 7 = 14."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "There are 3 spools for every 4 buttons. How many buttons go with 9 spools?",
    "ans": 12,
    "hint": "How many groups of 3 spools make 9?",
@@ -260,6 +283,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Scaling up",
    "steps": [

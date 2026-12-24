@@ -45,6 +45,37 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "Which one would you use to measure a pencil?",
+   "opts": [
+    "a jug",
+    "a ruler",
+    "a clock"
+   ],
+   "ans": 1,
+   "hint": "You want to know how long it is.",
+   "sol": [
+    "A ruler measures length."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "How long is the ribbon?",
+   "ans": 4,
+   "hint": "It starts at 0. Where does it end?",
+   "sol": [
+    "It starts at 0 and ends at 4, so it is 4 cm."
+   ],
+   "fig": "<svg viewBox=\"0 0 480 120\" style=\"max-width:480px\" role=\"img\" aria-label=\"A ribbon above a ruler, from 0 to 4 cm\"><rect x=\"6\" y=\"62\" width=\"468\" height=\"52\" rx=\"4\" fill=\"#f6b93b\" stroke=\"#14283c\" stroke-width=\"2\"/><path d=\"M20.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M25.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M31.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M36.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M42.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M47.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M53.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M58.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M64.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M69.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M75.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M80.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M86.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M91.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M97.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M102.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M108.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M113.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M119.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M124.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M130.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M135.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M141.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M146.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M152.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M157.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M163.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M168.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M174.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M179.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M185.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M190.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M196.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M201.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M207.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M212.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M218.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M223.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M229.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M234.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M240.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M245.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M251.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M256.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M262.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M267.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M273.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M278.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M284.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M289.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M295.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M300.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M306.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M311.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M317.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M322.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M328.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M333.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M339.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M344.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M350.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M355.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M361.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M366.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M372.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M377.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M383.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M388.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M394.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M399.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M405.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><path d=\"M410.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M416.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M421.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M427.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M432.5 62v13\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M438.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M443.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M449.0 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M454.5 62v8\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M460.0 62v18\" stroke=\"#14283c\" stroke-width=\"1.8\"/><text x=\"20\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >0</text><text x=\"75\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >1</text><text x=\"130\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >2</text><text x=\"185\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >3</text><text x=\"240\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >4</text><text x=\"295\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >5</text><text x=\"350\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >6</text><text x=\"405\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >7</text><text x=\"460\" y=\"102\" font-size=\"17\" text-anchor=\"middle\" >8</text><rect x=\"20.0\" y=\"26\" width=\"220.0\" height=\"22\" rx=\"6\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"2\"/><path d=\"M20.0 50v12M240.0 50v12\" stroke=\"#14283c\" stroke-dasharray=\"3 3\"/></svg>",
+   "unit": "cm",
+   "rep": "A ribbon goes from 0 to 4 cm on a ruler. How long is it?",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "How much is in the jug?",
    "ans": 300,
@@ -303,6 +334,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Reading and estimating",
    "steps": [

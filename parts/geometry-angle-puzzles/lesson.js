@@ -45,6 +45,34 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "Which corner is a right angle?",
+   "opts": [
+    "the corner of a page",
+    "the tip of a pencil",
+    "the edge of a coin"
+   ],
+   "ans": 0,
+   "hint": "A right angle is a square corner.",
+   "sol": [
+    "The corner of a page is a square corner, 90°."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "90 + 90 = ?",
+   "ans": 180,
+   "hint": "9 + 9 is 18.",
+   "sol": [
+    "9 tens and 9 tens are 18 tens: 180."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "These two angles make a right angle. What is the missing angle?",
    "ans": 55,
@@ -268,6 +296,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Lines",
    "steps": [

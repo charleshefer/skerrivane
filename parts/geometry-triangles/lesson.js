@@ -45,6 +45,36 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "num",
+   "text": "How many corners does a triangle have?",
+   "ans": 3,
+   "hint": "Count the points.",
+   "sol": [
+    "A triangle has 3 corners."
+   ],
+   "fig": "<svg viewBox=\"0 0 130 128\" style=\"max-width:130px\" role=\"img\" aria-label=\"A triangle\"><path d=\"M65.0 18.0L110.0 98.0L20.0 98.0Z\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Two sticks are the same length and one is shorter. How many are equal?",
+   "opts": [
+    "3",
+    "2",
+    "0"
+   ],
+   "ans": 1,
+   "hint": "Which ones match?",
+   "sol": [
+    "2 of the sticks match."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 200 86\" style=\"max-width:200px\" role=\"img\" aria-label=\"Two long sticks and a short one\"><path d=\"M12 16H180M12 43H180\" stroke=\"#1f8a8a\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M12 70H110\" stroke=\"#d9633b\" stroke-width=\"9\" stroke-linecap=\"round\"/></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "cmp",
    "hot": 1,
    "text": "Tap the isosceles triangle.",
@@ -279,6 +309,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Sides",
    "steps": [

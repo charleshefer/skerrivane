@@ -48,6 +48,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "300 + 200 = ?",
+   "ans": 500,
+   "hint": "3 hundreds and 2 hundreds.",
+   "sol": [
+    "3 + 2 = 5, so it is 500."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "99 + 5 = ?",
+   "ans": 104,
+   "hint": "100 + 5, then take 1 off.",
+   "sol": [
+    "100 + 5 = 105, and 105 − 1 = 104."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "4,998 + 3,460 = ?",
    "ans": 8458,
    "hint": "4,998 is 2 short of a nice number.",
@@ -250,6 +272,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "In your head",
    "steps": [

@@ -1,4 +1,4 @@
-// Story words and questions. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "A Very Large Order",
  "story": {},
@@ -60,6 +60,28 @@ window.LESSON = {
   "say": null
  },
  "practice": [
+  {
+   "k": "num",
+   "text": "10 × 4 = ?",
+   "ans": 40,
+   "hint": "4 tens.",
+   "sol": [
+    "4 tens is 40."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "20 × 3 = ?",
+   "ans": 60,
+   "hint": "2 × 3, but tens.",
+   "sol": [
+    "2 × 3 = 6, so 20 × 3 = 60."
+   ],
+   "id": "u2",
+   "concept": null
+  },
   {
    "k": "num",
    "text": "143 × 3 = ?",
@@ -259,6 +281,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "One digit",
    "steps": [

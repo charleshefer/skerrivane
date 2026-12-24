@@ -47,6 +47,40 @@ window.LESSON = {
  "practice": [
   {
    "k": "cmp",
+   "text": "The sun is shining and you flip a coin. Can it land on heads?",
+   "opts": [
+    "no, never",
+    "yes, maybe",
+    "yes, always"
+   ],
+   "ans": 1,
+   "hint": "What are the two sides?",
+   "sol": [
+    "It could be heads or tails, so maybe."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Which colour are you more likely to pick?",
+   "opts": [
+    "red",
+    "blue"
+   ],
+   "ans": 0,
+   "hint": "Which colour are there more of?",
+   "sol": [
+    "There are 4 red and 1 blue, so red is more likely."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 226 58\" style=\"max-width:226px\" role=\"img\" aria-label=\"A bag with 4 red balls and 1 blue ball\"><rect x=\"2\" y=\"2\" width=\"222\" height=\"54\" rx=\"16\" fill=\"#e9dcc3\" stroke=\"#14283c\" stroke-width=\"2.5\"/><circle cx=\"29\" cy=\"29\" r=\"17\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"29\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">R</text><circle cx=\"71\" cy=\"29\" r=\"17\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"71\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">R</text><circle cx=\"113\" cy=\"29\" r=\"17\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"113\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">R</text><circle cx=\"155\" cy=\"29\" r=\"17\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"155\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">R</text><circle cx=\"197\" cy=\"29\" r=\"17\" fill=\"#3f7fc1\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"197\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">B</text></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "cmp",
    "text": "A probability is 0.9. How would you describe it?",
    "opts": [
     "certain",
@@ -485,6 +519,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "From 0 to 1",
    "steps": [

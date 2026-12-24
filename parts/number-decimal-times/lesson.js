@@ -46,6 +46,28 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "7 × 10 = ?",
+   "ans": 70,
+   "hint": "7 tens.",
+   "sol": [
+    "7 tens is 70."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "0.5 + 0.5 = ?",
+   "ans": 1,
+   "hint": "Two halves.",
+   "sol": [
+    "Two halves make 1 whole."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "0.08 × 100 = ?",
    "ans": 8,
    "hint": "Move each digit two places left.",
@@ -274,6 +296,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Powers of ten",
    "steps": [

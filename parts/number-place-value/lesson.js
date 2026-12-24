@@ -1,4 +1,4 @@
-// Story words and questions. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "The Biggest Bread Order",
  "story": {},
@@ -39,6 +39,28 @@ window.LESSON = {
   "say": null
  },
  "practice": [
+  {
+   "k": "num",
+   "text": "In 64, how many tens are there?",
+   "ans": 6,
+   "hint": "64 is sixty-four.",
+   "sol": [
+    "The 6 is in the tens place, so there are 6 tens."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "300 + 20 + 5 = ?",
+   "ans": 325,
+   "hint": "Put the hundreds, tens and ones together.",
+   "sol": [
+    "3 hundreds, 2 tens and 5 ones is 325."
+   ],
+   "id": "u2",
+   "concept": null
+  },
   {
    "k": "num",
    "text": "In 48,365, what is the 8 worth?",
@@ -182,6 +204,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Places",
    "steps": [

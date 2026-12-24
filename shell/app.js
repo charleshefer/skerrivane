@@ -54,13 +54,14 @@ function today() { return S.daily[new Date().toLocaleDateString('en-CA')] ||= { 
 // One point a day on each concept's line.
 function trace(r) { const k = new Date().toLocaleDateString('en-CA'), h = r.hist ||= [], v = Math.round(r.m * 100) / 100; if (h.length > 1 && h.at(-1)[0] === k) h.at(-1)[1] = v; else h.push([k, v]); if (h.length > 60) h.shift(); }
 function mark() { const d = new Date().toLocaleDateString('en-CA'); if (!S.days.includes(d)) S.days.push(d); }
+let playing = null; // the goal she is playing for
 function finished(part, result) {
   const p = S.parts[part.id] ||= {};
   p.done = (p.done || 0) + 1; p.last = Date.now(); p.summary = String(result.summary || '').slice(0, 300);
   if (part.kind === 'check') checked(result.results || {});
   else if (S.loop.stage === 'learn' && (part.concepts || []).includes(S.loop.concept)) learned(part);
   const d = today(); if (!d.did.includes(part.title)) d.did.push(part.title);
-  S.glims += 10; mark(); save();
+  S.glims += 10; award(playing); playing = null; mark(); save();
 }
 
 /* ---------- small pieces ---------- */
@@ -101,6 +102,11 @@ function workYear() {
   if (y === 5 && askYear(4).length && share(4) < .7 && seen5.length >= 4 && seen5.filter((c) => known(c.id)).length < seen5.length * .4) y = 4;
   return Math.min(7, Math.max(askYear(4).length ? 4 : 5, y + (S.shift || 0)));
 }
+// After the level changes, drop a next step that is now above it. What she has earned stays, and so does anything a grown-up picked.
+function relevel() {
+  const L = S.loop, c = byId(L.concept);
+  if (!L.picked && (L.stage === 'check' || L.stage === 'free' || (c && c.year > workYear()))) Object.assign(L, { stage: 'check', task: null, tries: 0, cycles: 0 });
+}
 // Six questions: two gentle ones first, new ground in the middle, one small reach, and a gentle one to end on.
 function checkList(size = 6) {
   const W = workYear(), pick = [], has = (c) => pick.some((p) => p.c === c), add = (c, level) => { if (c && !has(c)) pick.push({ c, level }); };
@@ -127,15 +133,15 @@ function focus(id) { Object.assign(S.loop, { stage: 'learn', concept: id, answer
 function chooseFocus() {
   const L = S.loop, resting = (c) => Date.now() - (rec(c.id).stuck || 0) < 3 * 864e5, // tried several ways: leave it alone for three days
     W = workYear(), score = (c) => rec(c.id).m + c.year;
-  const dim = CONCEPTS.filter((c) => c.year <= W && rec(c.id)?.seen && askable(c.id) && stateOf(c.id) !== 'lit' && !resting(c) && teaches(c.id).length && !(c.needs || []).some(weak)).sort((a, b) => score(a) - score(b));
-  const any = dim[0];
+  const dim = CONCEPTS.filter((c) => c.year <= W && rec(c.id)?.seen && askable(c.id) && stateOf(c.id) !== 'lit' && !resting(c) && (teaches(c.id).length || known(c.id)) && !(c.needs || []).some(weak)).sort((a, b) => score(a) - score(b));
+  const any = (L.cycles ? dim.find((c) => c.year === W) : null) || dim[0]; // an easy win first, then one at her own level
   L.tries = 0; L.kind = L.kind || 'game'; L.picked = null;
   if (S.queue.length) return startPicked();
   if (any && (L.cycles || 0) < CYCLES) {
     focus(any.id);
     if (known(any.id)) { L.stage = 'recheck'; setTask('recheck', [any.id], 3); } // she got it right already, so no lesson first: an easy lantern to light
   }
-  else { L.cycles = 0; const list = checkList(); if (list.length) { L.stage = 'check'; setCheck(list); } else if (any) focus(any.id); else { L.stage = 'free'; L.task = null; } }
+  else { L.cycles = 0; const list = checkList(); if (list.length) { L.stage = 'check'; setCheck(list); } else if (any && teaches(any.id).length) focus(any.id); else { L.stage = 'free'; L.task = null; } }
 }
 // Concepts picked by a grown-up come first, whatever the loop was about to do.
 function startPicked() {
@@ -198,14 +204,16 @@ function showStart() {
 }
 function showMap() {
   // Leaving a game counts as a lesson once she has had a fair go at the concept.
-  if (open && open.kind !== 'check' && S.loop.stage === 'learn' && (S.loop.answers || 0) >= 5) { learned(open); save(); }
+  if (open && open.kind !== 'check' && S.loop.stage === 'learn' && (S.loop.answers || 0) >= 5) { learned(open); award(playing); save(); }
+  playing = null;
 
   const stats = {}; for (const k of STRANDS) { const c = inStrand(k); stats[k] = { total: c.length, lit: c.filter((x) => stateOf(x.id) === 'lit').length }; }
-  const n = nextStep(); open = null;
-  render(mapSVG(stats, litShare(), innerHeight > innerWidth) + topbar('', false, '<button class="btn quiet" data-go="story">Story</button><button class="btn quiet" data-go="hoard">Hoard</button><button class="btn quiet" data-go="gate">Grown-ups</button>')
-    + `<div class="guide">${dragonSVG('toggle', { mood: n.mood })}<p>${esc(n.text)}</p>${n.part ? `<button class="btn" data-part="${esc(n.part.id)}" data-guided>${n.button}</button>` : ''}</div>`, 'map');
+  const n = nextStep(), B = bag(), g = n.part && goalFor(n.part, true); open = null;
+  render(mapSVG(stats, litShare(), innerHeight > innerWidth) + topbar('', false, '<button class="btn quiet" data-go="dragons">Dragons</button><button class="btn quiet" data-go="book">Stickers</button><button class="btn quiet" data-go="story">Story</button><button class="btn quiet" data-go="hoard">Hoard</button><button class="btn quiet" data-go="gate">Grown-ups</button>')
+    + `<div class="guide">${friendSVG(B.buddy, { mood: n.mood, wear: B.worn[B.buddy] })}<p>${esc(n.text)}</p>${g ? `<span class="playfor" title="${esc(prizeInfo(g.main[g.pick]).name)}">${prizeArt(g.main[g.pick])}</span>` : ''}${n.part ? `<button class="btn" data-part="${esc(n.part.id)}" data-guided>${n.button}</button>` : ''}</div>`, 'map');
   const share = litShare(), due = CHAPTERS.findIndex((c, i) => i >= S.chapters && share >= c.at - 1e-9);
   if (due >= 0 && (due === 0 || CONCEPTS.length)) talk(due, () => { S.chapters = due + 1; save(); if (screen === 'map') showMap(); });
+  else if (B.show.length) showPrizes(() => { if (screen === 'map') showMap(); });
 }
 function showIsle(k) {
   // Most useful first: games, then lessons for lanterns that need work and are ready for it, then new ones, then finished ones.
@@ -248,8 +256,9 @@ let task = null;
 function showPart(id, guided) {
   const p = PARTS.find((x) => x.id === id); if (!p) return; open = p; task = null; PAD.reset();
   if (guided) { const n = nextStep(); if (n.part === p) task = n.task || null; }
+  playing = goalFor(p, guided); const won = playing.main[playing.pick];
   if (task) (S.parts[p.id] ||= {}).task = task.id;
-  render(`<div class="top framed"><button class="btn quiet" data-go="map">Back to the map</button><h3>${esc(p.title)}</h3><span class="grow"></span><button class="btn quiet" data-pad>Scratchpad</button></div><iframe title="${esc(p.title)}" src="../parts/${encodeURIComponent(p.id)}/index.html"></iframe>`, 'part');
+  render(`<div class="top framed"><button class="btn quiet" data-go="map">Back to the map</button><h3>${esc(p.title)}</h3><span class="grow"></span><span class="playfor">Playing for ${prizeArt(won)}</span><button class="btn quiet" data-pad>Scratchpad</button></div><iframe title="${esc(p.title)}" src="../parts/${encodeURIComponent(p.id)}/index.html"></iframe>`, 'part');
   $('iframe').onload = (e) => e.target.contentWindow?.focus();
 }
 
@@ -278,11 +287,11 @@ addEventListener('message', (e) => {
   else if (m.type === 'finish') finished(open, m.result || {});
   else if (m.type === 'exit') showMap();
 });
-const GO = { map: showMap, story: showStory, hoard: showHoard, grown: () => showGrown(), gate: showGate };
+const GO = { map: showMap, dragons: () => showDragons(), book: () => showBook(), story: showStory, hoard: showHoard, grown: () => showGrown(), gate: showGate };
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-go],[data-part],[data-isle],[data-buy],[data-chapter],[data-reset],[data-pad],[data-copy],[data-restore],[data-repeat],[data-report]'); if (!b) return;
+  const b = e.target.closest('[data-go],[data-part],[data-isle],[data-buy],[data-chapter],[data-reset],[data-pad],[data-copy],[data-restore],[data-repeat],[data-report],[data-shift]'); if (!b) return;
   const d = b.dataset;
-  if (d.repeat) toggleRepeat(d.repeat); else if ('report' in d) sendReport(); else if ('pad' in d) PAD.show(); else if ('copy' in d) saveCopy(); else if ('restore' in d) { $('#copyfile').onchange = (ev) => ev.target.files[0] && restoreCopy(ev.target.files[0]); $('#copyfile').click(); } else if (d.go) GO[d.go](); else if (d.part) showPart(d.part, 'guided' in d); else if (d.isle) showIsle(d.isle); else if (d.chapter) talk(+d.chapter);
+  if (d.repeat) toggleRepeat(d.repeat); else if ('report' in d) sendReport(); else if (d.shift) { S.shift = +d.shift; relevel(); save(); showGrown(true); } else if ('pad' in d) PAD.show(); else if ('copy' in d) saveCopy(); else if ('restore' in d) { $('#copyfile').onchange = (ev) => ev.target.files[0] && restoreCopy(ev.target.files[0]); $('#copyfile').click(); } else if (d.go) GO[d.go](); else if (d.part) showGoal(d.part, 'guided' in d); else if (d.isle) showIsle(d.isle); else if (d.chapter) talk(+d.chapter);
   else if (d.buy) { const t = TREASURES.find((x) => x.id === d.buy); if (S.glims >= t.price && !S.owned.includes(t.id)) { S.glims -= t.price; S.owned.push(t.id); save(); showHoard(); } }
   else if ('reset' in d) { if (d.reset === 'sure') { S = fresh(); save(); showStart(); } else { d.reset = 'sure'; b.textContent = 'Really clear everything? Click again'; } }
 });
@@ -300,10 +309,6 @@ window.desktop?.onMenu((where) => { if (screen !== 'start') { $('#layer').innerH
   [PARTS, CONCEPTS] = await Promise.all([get('../parts.json', []), get('../concepts.json', [])]);
   S = Object.assign(fresh(), { v: 1 }, await STORE.load());
   CONCEPTS = CONCEPTS.filter((c) => askable(c.id) || teaches(c.id).length || rec(c.id)); // lanterns appear once there is something behind them
-  if (S.v < 2) { // 24 Dec 2026: the level starts lower, so drop a next step that would be above it. Nothing she has earned changes.
-    const L = S.loop, c = byId(L.concept);
-    if (S.name && !L.picked && (L.stage === 'check' || (c && c.year > workYear()))) Object.assign(L, { stage: 'check', task: null, tries: 0, cycles: 0 });
-    S.v = 2; if (S.name) save();
-  }
+  if (S.v < 2) { if (S.name) relevel(); S.v = 2; if (S.name) save(); } // 24 Dec 2026: the starting level went down
   S.name || S.chapters ? showMap() : showStart();
 })();

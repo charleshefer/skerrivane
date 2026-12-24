@@ -48,6 +48,34 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "One bar is cut into 10 equal parts. 3 are coloured. How many tenths is that?",
+   "ans": 3,
+   "hint": "Each part is one tenth.",
+   "sol": [
+    "3 parts are coloured, so it is 3 tenths, or 0.3."
+   ],
+   "fig": "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 10 parts with 3 coloured\"><rect x=\"4\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"27.6\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"53.2\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"76.8\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"102.4\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"126\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\"></text><rect x=\"151.60000000000002\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"175.2\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"200.8\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"224.4\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"250.0\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"273.6\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"299.2\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"322.8\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"348.4\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"372\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"397.59999999999997\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"421.2\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text><rect x=\"446.79999999999995\" y=\"6\" width=\"46.2\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"470.4\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\"></text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Which is more?",
+   "opts": [
+    "0.2",
+    "0.8"
+   ],
+   "ans": 1,
+   "hint": "8 tenths or 2 tenths?",
+   "sol": [
+    "8 tenths is more than 2 tenths."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "In 7.294, what is the 9 worth? Write it as a decimal.",
    "ans": 0.09,
    "hint": "Which place is the 9 in?",
@@ -323,6 +351,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Tenths to thousandths",
    "steps": [

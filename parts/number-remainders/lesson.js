@@ -47,6 +47,30 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "num",
+   "text": "12 ÷ 3 = ?",
+   "ans": 4,
+   "hint": "How many threes make 12?",
+   "sol": [
+    "4 × 3 = 12."
+   ],
+   "fig": "<svg viewBox=\"0 0 180 138\" style=\"max-width:180px\" role=\"img\" aria-label=\"3 rows of 4\"><g transform=\"translate(6 6) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(48 6) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(90 6) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(132 6) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(6 48) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(48 48) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(90 48) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(132 48) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(6 90) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(48 90) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(90 90) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g><g transform=\"translate(132 90) scale(0.9545454545454546)\"><path d=\"M4 20Q18 4 30 20Q18 36 4 20z\" fill=\"#1f8a8a\"/><path d=\"M28 20l10 -9v18z\" fill=\"#1f8a8a\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\" fill=\"#fff\"/></g></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "7 buns are shared between 2 dragons. Each gets 3. How many are left over?",
+   "ans": 1,
+   "hint": "How many did they take altogether?",
+   "sol": [
+    "2 × 3 = 6, and 7 − 6 = 1."
+   ],
+   "fig": "<svg viewBox=\"0 0 334 58\" style=\"max-width:334px\" role=\"img\" aria-label=\"7 buns\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(98 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(144 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(190 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(236 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(282 10) scale(1)\"><path d=\"M2 26C2 6 38 6 38 26z\" fill=\"#c9803a\"/><path d=\"M4 28h32v5q0 3 -4 3H8q-4 0 -4 -3z\" fill=\"#f0c98a\"/><path d=\"M12 17l4 3M22 14l4 3\" stroke=\"#f7e2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "div",
    "text": "2,354 ÷ 6 = ?",
    "div": [
@@ -265,6 +289,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Dividing big numbers",
    "steps": [

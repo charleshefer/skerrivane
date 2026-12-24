@@ -47,6 +47,29 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "You flip a coin. How many ways can it land?",
+   "ans": 2,
+   "hint": "Heads or…",
+   "sol": [
+    "Heads or tails: 2 ways."
+   ],
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "There are 2 red balls and 3 blue ones. How many balls are there?",
+   "ans": 5,
+   "hint": "Add them.",
+   "sol": [
+    "2 + 3 = 5."
+   ],
+   "fig": "<svg viewBox=\"0 0 226 58\" style=\"max-width:226px\" role=\"img\" aria-label=\"A bag with 2 red and 3 blue balls\"><rect x=\"2\" y=\"2\" width=\"222\" height=\"54\" rx=\"16\" fill=\"#e9dcc3\" stroke=\"#14283c\" stroke-width=\"2.5\"/><circle cx=\"29\" cy=\"29\" r=\"17\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"29\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">R</text><circle cx=\"71\" cy=\"29\" r=\"17\" fill=\"#d9633b\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"71\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">R</text><circle cx=\"113\" cy=\"29\" r=\"17\" fill=\"#3f7fc1\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"113\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">B</text><circle cx=\"155\" cy=\"29\" r=\"17\" fill=\"#3f7fc1\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"155\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">B</text><circle cx=\"197\" cy=\"29\" r=\"17\" fill=\"#3f7fc1\" stroke=\"#14283c\" stroke-width=\"1.5\"/><text x=\"197\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">B</text></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "Fennimore sells 4 kinds of bun and 3 kinds of drink. How many different pairs of one bun and one drink are there?",
    "ans": 12,
    "hint": "For each bun, how many drinks could go with it?",
@@ -470,6 +493,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Listing everything",
    "steps": [

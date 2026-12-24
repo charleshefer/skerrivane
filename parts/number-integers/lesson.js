@@ -47,6 +47,35 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "num",
+   "text": "You have $3 and find $5. How much do you have?",
+   "ans": 8,
+   "hint": "Add them.",
+   "sol": [
+    "3 + 5 = 8."
+   ],
+   "pre": "$",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Which number is below zero?",
+   "opts": [
+    "2",
+    "0",
+    "−2"
+   ],
+   "ans": 2,
+   "hint": "Look for the minus sign.",
+   "sol": [
+    "−2 is negative, so it is below zero."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "cmp",
    "hot": 1,
    "text": "−2 + 5 = ? Tap where you land.",
@@ -285,6 +314,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Adding",
    "steps": [

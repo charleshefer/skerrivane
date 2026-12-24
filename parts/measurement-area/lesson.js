@@ -46,6 +46,30 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "How many squares cover this rug?",
+   "ans": 6,
+   "hint": "Count them.",
+   "sol": [
+    "2 rows of 3 makes 6 squares."
+   ],
+   "fig": "<svg viewBox=\"0 0 250 126\" style=\"max-width:250px\" role=\"img\" aria-label=\"A rectangle made of 2 rows of 3 squares\"><rect x=\"30\" y=\"14\" width=\"120\" height=\"80\" fill=\"#1f8a8a\" fill-opacity=\"0.55\" stroke=\"#14283c\" stroke-width=\"3\" /><path d=\"M70.0 14V94\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M110.0 14V94\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M30 54.0H150\" stroke=\"#14283c\" stroke-width=\"1\"/><text x=\"90\" y=\"118\" font-size=\"18\" text-anchor=\"middle\" ></text><text x=\"160\" y=\"60\" font-size=\"18\" text-anchor=\"start\" ></text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "4 rows of 5 tiles. How many tiles is that?",
+   "ans": 20,
+   "hint": "Count in fives.",
+   "sol": [
+    "5, 10, 15, 20."
+   ],
+   "fig": "<svg viewBox=\"0 0 280 166\" style=\"max-width:280px\" role=\"img\" aria-label=\"A rectangle made of 4 rows of 5 squares\"><rect x=\"30\" y=\"14\" width=\"150\" height=\"120\" fill=\"#1f8a8a\" fill-opacity=\"0.55\" stroke=\"#14283c\" stroke-width=\"3\" /><path d=\"M60.0 14V134\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M90.0 14V134\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M120.0 14V134\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M150.0 14V134\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M30 44.0H180\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M30 74.0H180\" stroke=\"#14283c\" stroke-width=\"1\"/><path d=\"M30 104.0H180\" stroke=\"#14283c\" stroke-width=\"1\"/><text x=\"105\" y=\"158\" font-size=\"18\" text-anchor=\"middle\" ></text><text x=\"190\" y=\"80\" font-size=\"18\" text-anchor=\"start\" ></text></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "What is the area of this rug?",
    "ans": 35,
    "hint": "How many squares in each row? How many rows?",
@@ -269,6 +293,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Rectangles",
    "steps": [

@@ -47,6 +47,30 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "How many tiles are there?",
+   "ans": 4,
+   "hint": "Count them.",
+   "sol": [
+    "2 rows of 2 makes 4."
+   ],
+   "fig": "<svg viewBox=\"0 0 104 100\" style=\"max-width:104px\" role=\"img\" aria-label=\"A square made of 2 rows of 2 tiles\"><rect x=\"26\" y=\"4\" width=\"32\" height=\"32\" fill=\"#1f8a8a\"/><rect x=\"60\" y=\"4\" width=\"32\" height=\"32\" fill=\"#1f8a8a\"/><rect x=\"26\" y=\"38\" width=\"32\" height=\"32\" fill=\"#1f8a8a\"/><rect x=\"60\" y=\"38\" width=\"32\" height=\"32\" fill=\"#1f8a8a\"/><text x=\"60\" y=\"92\" font-size=\"17\" text-anchor=\"middle\" >2</text><text x=\"12\" y=\"42\" font-size=\"17\" text-anchor=\"middle\" >2</text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "3 × 3 = ?",
+   "ans": 9,
+   "hint": "3 rows of 3.",
+   "sol": [
+    "3, 6, 9."
+   ],
+   "fig": "<svg viewBox=\"0 0 126 122\" style=\"max-width:126px\" role=\"img\" aria-label=\"A square made of 3 rows of 3 tiles\"><rect x=\"26\" y=\"4\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"56\" y=\"4\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"86\" y=\"4\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"26\" y=\"34\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"56\" y=\"34\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"86\" y=\"34\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"26\" y=\"64\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"56\" y=\"64\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><rect x=\"86\" y=\"64\" width=\"28\" height=\"28\" fill=\"#1f8a8a\"/><text x=\"71\" y=\"114\" font-size=\"17\" text-anchor=\"middle\" >3</text><text x=\"12\" y=\"53\" font-size=\"17\" text-anchor=\"middle\" >3</text></svg>",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "7² = ?",
    "ans": 49,
    "hint": "7 rows of 7.",
@@ -260,6 +284,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Squares",
    "steps": [

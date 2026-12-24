@@ -46,6 +46,30 @@ window.LESSON = {
  "practice": [
   {
    "k": "num",
+   "text": "A $10 hat is $2 off. What does it cost now?",
+   "ans": 8,
+   "hint": "Take 2 away.",
+   "sol": [
+    "10 − 2 = 8, so it costs $8."
+   ],
+   "pre": "$",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "A $20 scarf is half price. What does it cost now?",
+   "ans": 10,
+   "hint": "What is half of 20?",
+   "sol": [
+    "Half of 20 is 10, so it costs $10."
+   ],
+   "pre": "$",
+   "id": "u2",
+   "concept": null
+  },
+  {
+   "k": "num",
    "text": "A $40 lamp is 25% off. What does it cost now?",
    "ans": 30,
    "hint": "25% is a quarter. How much comes off?",
@@ -268,6 +292,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Money off",
    "steps": [

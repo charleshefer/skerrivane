@@ -44,6 +44,34 @@ window.LESSON = {
  },
  "practice": [
   {
+   "k": "cmp",
+   "text": "Is 38 closer to 30 or to 40?",
+   "opts": [
+    "30",
+    "40"
+   ],
+   "ans": 1,
+   "hint": "How far is it to each one?",
+   "sol": [
+    "38 is only 2 away from 40."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "fig": "<svg viewBox=\"0 0 560 120\" style=\"max-width:560px\" role=\"img\" aria-label=\"A number line from 30 to 40 with 38 marked\"><path d=\"M12 80H548\" stroke=\"#14283c\" stroke-width=\"3\"/><path d=\"M34.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"34\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >30</text><path d=\"M83.2 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M132.4 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M181.6 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M230.8 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M280.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"280\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >35</text><path d=\"M329.2 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M378.4 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M427.6 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M476.8 74V86\" stroke=\"#14283c\" stroke-width=\"1.5\"/><path d=\"M526.0 70V90\" stroke=\"#14283c\" stroke-width=\"3\"/><text x=\"526\" y=\"112\" font-size=\"17\" text-anchor=\"middle\" >40</text><circle cx=\"427.6\" cy=\"80\" r=\"8\" fill=\"#d9633b\"/><text x=\"427.6\" y=\"56\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\">38</text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "Round 62 to the nearest ten.",
+   "ans": 60,
+   "hint": "Is it closer to 60 or to 70?",
+   "sol": [
+    "62 is 2 away from 60 and 8 away from 70."
+   ],
+   "id": "u2",
+   "concept": null
+  },
+  {
    "k": "num",
    "text": "Round 6,483 to the nearest hundred.",
    "ans": 6500,
@@ -285,6 +313,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Rounding",
    "steps": [

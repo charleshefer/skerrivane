@@ -1,4 +1,4 @@
-// Story words and questions. Fractions are written [n/d] or [w n/d]. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "The Honey Problem",
  "story": {
@@ -130,6 +130,30 @@ window.LESSON = {
   ]
  },
  "practice": [
+  {
+   "k": "num",
+   "text": "How many halves make 1 whole pie?",
+   "ans": 2,
+   "hint": "Cut a pie in half. How many pieces?",
+   "sol": [
+    "2 halves make 1 whole."
+   ],
+   "fig": "<svg viewBox=\"0 0 500 56\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in 2 halves\"><rect x=\"4\" y=\"6\" width=\"243.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"126\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">1/2</text><rect x=\"250.0\" y=\"6\" width=\"243.0\" height=\"42\" rx=\"6\" fill=\"#1f8a8a\"/><text x=\"372\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">1/2</text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "num",
+   "text": "How many halves make 2 whole pies?",
+   "ans": 4,
+   "hint": "There are 2 halves in each pie.",
+   "sol": [
+    "2 × 2 = 4 halves."
+   ],
+   "fig": "<svg viewBox=\"0 0 104 58\" style=\"max-width:104px\" role=\"img\" aria-label=\"2 pies\"><g transform=\"translate(6 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 10) scale(1)\"><path d=\"M2 20h36l-5 16H7z\" fill=\"#a8622a\"/><path d=\"M0 20C4 8 36 8 40 20z\" fill=\"#e0a04e\"/><path d=\"M14 15l3 3M24 15l-3 3\" stroke=\"#8a4a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",
+   "id": "u2",
+   "concept": null
+  },
   {
    "id": "p10",
    "k": "op",
@@ -345,6 +369,13 @@ window.LESSON = {
   }
  ],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "Past one whole",
    "steps": [

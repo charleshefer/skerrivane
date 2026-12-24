@@ -1,4 +1,4 @@
-// Story words and questions. Fractions are written [n/d] or [w n/d]. JSON after the equals sign.
+// Story words, questions and drawings. JSON after the equals sign.
 window.LESSON = {
  "title": "Same Bread, New Name",
  "story": {
@@ -138,6 +138,35 @@ window.LESSON = {
   ]
  },
  "practice": [
+  {
+   "k": "num",
+   "text": "How many quarters make one half?",
+   "ans": 2,
+   "hint": "Look at the two bars.",
+   "sol": [
+    "2 quarters are the same as 1 half."
+   ],
+   "fig": "<svg viewBox=\"0 0 500 104\" style=\"max-width:500px\" role=\"img\" aria-label=\"A bar in halves above a bar in quarters\"><rect x=\"4\" y=\"6\" width=\"243.0\" height=\"42\" rx=\"6\" fill=\"#d9633b\"/><text x=\"126\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">1/2</text><rect x=\"250.0\" y=\"6\" width=\"243.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"372\" y=\"34\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\">1/2</text><rect x=\"4\" y=\"54\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#1f8a8a\"/><text x=\"64.5\" y=\"82\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">1/4</text><rect x=\"127.0\" y=\"54\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#1f8a8a\"/><text x=\"187.5\" y=\"82\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#fff\">1/4</text><rect x=\"250.0\" y=\"54\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"310.5\" y=\"82\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\">1/4</text><rect x=\"373.0\" y=\"54\" width=\"120.0\" height=\"42\" rx=\"6\" fill=\"#b8cad2\"/><text x=\"433.5\" y=\"82\" font-size=\"20\" text-anchor=\"middle\" font-weight=\"700\" style=\"fill:#14283c\">1/4</text></svg>",
+   "id": "u1",
+   "concept": null
+  },
+  {
+   "k": "cmp",
+   "text": "Two dragons share a pie equally. How much does each get?",
+   "opts": [
+    "a quarter",
+    "half",
+    "all of it"
+   ],
+   "ans": 1,
+   "hint": "How many equal parts are there?",
+   "sol": [
+    "2 equal parts, so each gets one half."
+   ],
+   "no": "Not that one. Read the question again and test each choice.",
+   "id": "u2",
+   "concept": null
+  },
   {
    "id": "p1",
    "k": "miss",
@@ -305,6 +334,13 @@ window.LESSON = {
  ],
  "stretch": [],
  "chapters": [
+  {
+   "t": "Warm up",
+   "steps": [
+    "u1",
+    "u2"
+   ]
+  },
   {
    "t": "New names",
    "steps": [
