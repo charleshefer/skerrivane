@@ -1,0 +1,12 @@
+{
+  "id": "next-geometry-three-east-one-south",
+  "kind": "lesson",
+  "title": "Three East, One South",
+  "blurb": "Directions to the lighthouse. Fennimore folded the map wrong.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.y5.maps"
+  ],
+  "minutes": 8
+}

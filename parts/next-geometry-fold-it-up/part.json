@@ -1,0 +1,12 @@
+{
+  "id": "next-geometry-fold-it-up",
+  "kind": "lesson",
+  "title": "Lines, Boxes and Folding",
+  "blurb": "Cut along the edges, lay it flat, fold it back. Quillan has lost the lid.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.y5.shapes"
+  ],
+  "minutes": 8
+}

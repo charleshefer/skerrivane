@@ -1,0 +1,12 @@
+{
+  "id": "next-geometry-name-that-move",
+  "kind": "lesson",
+  "title": "Name That Move",
+  "blurb": "Quillan saw a tile move. Quillan would like it written down properly.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.y5.moves"
+  ],
+  "minutes": 8
+}

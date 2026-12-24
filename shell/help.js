@@ -20,7 +20,7 @@ window.HELP = {
   'measurement.y4.time': 'Keep a clock with hands in sight, and ask “how long until dinner?”',
   'geometry.y4.shapes': 'Fold paper shapes to find mirror lines. If both halves match exactly, the fold is one.',
   'geometry.y4.moves': 'Cut out a letter F. Slide it, turn it and flip it over, and ask what changed each time.',
-  'geometry.y4.maps': 'Play a treasure hunt on a grid with squares such as B3. Go across first, then up.',
+  'geometry.y4.maps': 'Play a treasure hunt on a grid with squares such as B3. Find the letter first, then the number, and see where they meet.',
   'statistics.y4.data': 'Count something together for a day, such as birds or cars, and let her draw the graph.',
   'statistics.y4.reading': 'Ask three things of any graph: which is most, which is least, and how many more.',
   'number.y5.rounding': 'Ask for the nearest thousand to 46,730. Name the two thousands it sits between first.',

@@ -1,0 +1,12 @@
+{
+  "id": "next-statistics-what-the-graph-says",
+  "kind": "lesson",
+  "title": "Asking the Graph Questions",
+  "blurb": "It will answer, if you ask politely and read the key.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.y5.reading"
+  ],
+  "minutes": 8
+}

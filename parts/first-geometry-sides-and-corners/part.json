@@ -1,0 +1,12 @@
+{
+  "id": "first-geometry-sides-and-corners",
+  "kind": "lesson",
+  "title": "Counting Sides and Corners",
+  "blurb": "Five sides, six sides, twelve. Quillan ran out of fingers. Quillan has eight.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.y4.shapes"
+  ],
+  "minutes": 8
+}

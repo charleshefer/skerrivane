@@ -1,0 +1,12 @@
+{
+  "id": "first-geometry-slide-flip-turn",
+  "kind": "lesson",
+  "title": "Slide, Flip, Turn",
+  "blurb": "Every tile moves in one of three ways. Four, if you drop it.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.y4.moves"
+  ],
+  "minutes": 8
+}

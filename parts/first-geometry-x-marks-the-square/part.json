@@ -1,0 +1,12 @@
+{
+  "id": "first-geometry-x-marks-the-square",
+  "kind": "lesson",
+  "title": "X Marks the Square",
+  "blurb": "The map has letters down the side and numbers along the top. Quillan is very proud.",
+  "strand": "geometry",
+  "host": "quillan",
+  "concepts": [
+    "geometry.y4.maps"
+  ],
+  "minutes": 8
+}

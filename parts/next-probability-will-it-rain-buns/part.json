@@ -1,0 +1,12 @@
+{
+  "id": "next-probability-will-it-rain-buns",
+  "kind": "lesson",
+  "title": "Will It Rain Buns?",
+  "blurb": "Dot says it might. Dot says that every day.",
+  "strand": "probability",
+  "host": "dot",
+  "concepts": [
+    "probability.y5.chance"
+  ],
+  "minutes": 8
+}

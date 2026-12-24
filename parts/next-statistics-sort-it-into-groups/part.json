@@ -1,0 +1,12 @@
+{
+  "id": "next-statistics-sort-it-into-groups",
+  "kind": "lesson",
+  "title": "Sorting It Into Groups",
+  "blurb": "Twenty tails, all different lengths. Ottoline would like four neat boxes.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.y5.data"
+  ],
+  "minutes": 8
+}

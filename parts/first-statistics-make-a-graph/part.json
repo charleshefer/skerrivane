@@ -1,0 +1,12 @@
+{
+  "id": "first-statistics-make-a-graph",
+  "kind": "lesson",
+  "title": "Count It, Then Draw It",
+  "blurb": "Ottoline has a question, a pencil and far too many buckets.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.y4.data"
+  ],
+  "minutes": 8
+}

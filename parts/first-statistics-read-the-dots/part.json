@@ -1,0 +1,12 @@
+{
+  "id": "first-statistics-read-the-dots",
+  "kind": "lesson",
+  "title": "What the Dots Are Saying",
+  "blurb": "Every dot is a dragon. Some of them own six hats.",
+  "strand": "statistics",
+  "host": "ottoline",
+  "concepts": [
+    "statistics.y4.reading"
+  ],
+  "minutes": 8
+}
