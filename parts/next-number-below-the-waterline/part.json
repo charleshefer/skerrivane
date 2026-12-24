@@ -1,0 +1,12 @@
+{
+  "id": "next-number-below-the-waterline",
+  "kind": "lesson",
+  "title": "Down Past the Waterline",
+  "blurb": "The harbour ladder keeps going under the water. So do numbers.",
+  "strand": "number",
+  "host": "quillan",
+  "concepts": [
+    "number.y5.negatives"
+  ],
+  "minutes": 8
+}

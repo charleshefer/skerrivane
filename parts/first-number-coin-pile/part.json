@@ -1,0 +1,12 @@
+{
+  "id": "first-number-coin-pile",
+  "kind": "lesson",
+  "title": "A Pile of Coins",
+  "blurb": "Six coins, one shop, and a hat you really do need.",
+  "strand": "number",
+  "host": "fennimore",
+  "concepts": [
+    "number.y4.money"
+  ],
+  "minutes": 8
+}

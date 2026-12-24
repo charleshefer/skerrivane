@@ -1,0 +1,12 @@
+{
+  "id": "first-number-fair-shares",
+  "kind": "lesson",
+  "title": "Fair Shares, No Biting",
+  "blurb": "Everyone gets the same. This is the whole of the law on Ovenmoor.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.divide"
+  ],
+  "minutes": 8
+}

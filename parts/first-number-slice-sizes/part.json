@@ -1,0 +1,12 @@
+{
+  "id": "first-number-slice-sizes",
+  "kind": "lesson",
+  "title": "Which Slice Is Bigger?",
+  "blurb": "Toggle chose the slice with the bigger number on it. Toggle is hungry now.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.fractions"
+  ],
+  "minutes": 8
+}

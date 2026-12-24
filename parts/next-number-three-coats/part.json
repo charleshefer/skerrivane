@@ -1,0 +1,12 @@
+{
+  "id": "next-number-three-coats",
+  "kind": "lesson",
+  "title": "One Amount, Three Coats",
+  "blurb": "A half, 0.5 and 50% walk into a shop. Only one dragon is there.",
+  "strand": "number",
+  "host": "marguerite",
+  "concepts": [
+    "number.y5.percentages"
+  ],
+  "minutes": 8
+}

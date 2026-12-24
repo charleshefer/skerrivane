@@ -1,0 +1,12 @@
+{
+  "id": "first-number-slice-counting",
+  "kind": "lesson",
+  "title": "Counting Slices",
+  "blurb": "If the slices are the same size, you can just count them.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.fractions-add"
+  ],
+  "minutes": 8
+}

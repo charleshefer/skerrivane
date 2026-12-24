@@ -1,0 +1,12 @@
+{
+  "id": "next-number-fennimores-till",
+  "kind": "lesson",
+  "title": "Minding Fennimore’s Till",
+  "blurb": "Fennimore has gone to lunch. The till is yours. Try not to lose any.",
+  "strand": "number",
+  "host": "fennimore",
+  "concepts": [
+    "number.y5.money"
+  ],
+  "minutes": 8
+}

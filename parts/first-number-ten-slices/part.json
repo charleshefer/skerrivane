@@ -1,0 +1,12 @@
+{
+  "id": "first-number-ten-slices",
+  "kind": "lesson",
+  "title": "Ten Slices and a Dot",
+  "blurb": "A small dot between two numbers. It does more work than Fennimore.",
+  "strand": "number",
+  "host": "dot",
+  "concepts": [
+    "number.y4.decimals"
+  ],
+  "minutes": 8
+}

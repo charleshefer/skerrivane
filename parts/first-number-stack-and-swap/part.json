@@ -1,0 +1,12 @@
+{
+  "id": "first-number-stack-and-swap",
+  "kind": "lesson",
+  "title": "Stack, Then Swap",
+  "blurb": "Two stacks of pies. One slightly nervous dragon.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.add-subtract"
+  ],
+  "minutes": 8
+}

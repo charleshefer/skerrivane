@@ -1,0 +1,12 @@
+{
+  "id": "next-number-hundredths",
+  "kind": "lesson",
+  "title": "A Hundred Tiny Crumbs",
+  "blurb": "Toggle broke a biscuit into a hundred pieces. On purpose, Toggle says.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y5.decimals"
+  ],
+  "minutes": 8
+}

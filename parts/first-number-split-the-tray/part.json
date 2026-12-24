@@ -1,0 +1,12 @@
+{
+  "id": "first-number-split-the-tray",
+  "kind": "lesson",
+  "title": "Split the Tray",
+  "blurb": "A tray of 23 is too wide for the door. Two trays will fit.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.multiply"
+  ],
+  "minutes": 8
+}

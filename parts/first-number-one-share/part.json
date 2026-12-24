@@ -1,0 +1,12 @@
+{
+  "id": "first-number-one-share",
+  "kind": "lesson",
+  "title": "Just One Share",
+  "blurb": "One third of the biscuits are missing. How many is that, exactly?",
+  "strand": "number",
+  "host": "fennimore",
+  "concepts": [
+    "number.y4.parts-of-amounts"
+  ],
+  "minutes": 8
+}

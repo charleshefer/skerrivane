@@ -1,0 +1,12 @@
+{
+  "id": "next-number-nearest-lamp",
+  "kind": "lesson",
+  "title": "Swim to the Nearest Lamp",
+  "blurb": "Quillan is lost in the fog and would like the closest lamp, please.",
+  "strand": "number",
+  "host": "quillan",
+  "concepts": [
+    "number.y5.rounding"
+  ],
+  "minutes": 8
+}

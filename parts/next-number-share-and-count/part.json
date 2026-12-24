@@ -1,0 +1,12 @@
+{
+  "id": "next-number-share-and-count",
+  "kind": "lesson",
+  "title": "Three Quarters of a Shipload",
+  "blurb": "Fennimore said Dot could have two thirds. Dot would like that in writing.",
+  "strand": "number",
+  "host": "fennimore",
+  "concepts": [
+    "number.y5.parts-of-amounts"
+  ],
+  "minutes": 8
+}

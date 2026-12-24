@@ -1,0 +1,12 @@
+{
+  "id": "next-number-fraction-families",
+  "kind": "lesson",
+  "title": "The Fraction Family Photo",
+  "blurb": "One half, two quarters and four eighths all turned up in the same hat.",
+  "strand": "number",
+  "host": "dot",
+  "concepts": [
+    "number.y5.fractions"
+  ],
+  "minutes": 8
+}

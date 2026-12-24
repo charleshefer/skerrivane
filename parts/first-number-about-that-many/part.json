@@ -1,0 +1,12 @@
+{
+  "id": "first-number-about-that-many",
+  "kind": "lesson",
+  "title": "About That Many",
+  "blurb": "“About forty” is a perfectly good answer when there is fog.",
+  "strand": "number",
+  "host": "dot",
+  "concepts": [
+    "number.y4.rounding"
+  ],
+  "minutes": 8
+}

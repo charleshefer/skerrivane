@@ -1,0 +1,12 @@
+{
+  "id": "first-number-pie-rows",
+  "kind": "lesson",
+  "title": "Pies in Rows",
+  "blurb": "Lay them out in rows and they practically count themselves.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.times-tables"
+  ],
+  "minutes": 8
+}

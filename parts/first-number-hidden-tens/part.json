@@ -1,0 +1,12 @@
+{
+  "id": "first-number-hidden-tens",
+  "kind": "lesson",
+  "title": "Where the Digit Sits",
+  "blurb": "A 3 is only a 3 until it finds a good seat.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.place-value"
+  ],
+  "minutes": 8
+}
