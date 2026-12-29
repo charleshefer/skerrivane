@@ -1,0 +1,10 @@
+{ "id": "story-1",
+  "kind": "story",
+  "series": "story",
+  "chapter": 1,
+  "title": "One Light Too Many",
+  "blurb": "Six islands, six lights, every night for ever. Tonight there are seven.",
+  "strand": null,
+  "host": "toggle",
+  "concepts": ["algebra.y4.patterns", "number.y4.add-subtract", "measurement.y4.time"],
+  "minutes": 5 }

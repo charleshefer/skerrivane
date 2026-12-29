@@ -125,8 +125,8 @@
     const edge = round ? c(50, 50, 49, rim) : `<g fill="${rim}" stroke="${rim}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">${a.replace(/ (fill|stroke|stroke-width|opacity)="[^"]*"/g, (m, k) => k === 'fill' && m.includes('none') ? m : '')}</g>`;
     const g = edge + a; return inner ? g : `<svg class="sticker" viewBox="-8 -8 116 116" role="img" aria-label="${s.name}">${g}</svg>`;
   };
-  window.friend = (id) => id === 'mizzle' ? MIZZLE : FRIENDS.find((f) => f.id === id) || FRIENDS[0];
-  window.friendSVG = (id, opt = {}) => { const f = friend(id), w = {}; for (const [slot, item] of Object.entries(opt.wear || {})) { const x = wearable(item); if (x) w[slot] = x.svg; } return dragonSVG(f.who || 'toggle', { ...opt, look: f.look, wear: w }); };
+  window.friend = (id) => id === 'mine' && myself() ? { id, name: myself().name, t: 4, bio: 'Yours. Nobody else has one like it.' } : id === 'mizzle' ? MIZZLE : FRIENDS.find((f) => f.id === id) || FRIENDS[0];
+  window.friendSVG = (id, opt = {}) => { const f = friend(id), w = {};  for (const [slot, item] of Object.entries(opt.wear || {})) { const x = wearable(item); if (x) w[slot] = x.svg; } return id === 'mine' ? myDragonSVG(myself(), { ...opt, wear: w }) : dragonSVG(f.who || 'toggle', { ...opt, look: f.look, wear: w }); };
   const BOX = { head: '118 -50 156 124', face: '140 50 112 76', neck: '130 142 96 92', hand: '196 54 94 178' };
   const TIGHT = { 'party-hat': '146 -26 98 92', 'bobble-hat': '140 -4 108 74', 'acorn-cap': '140 0 108 62', 'daisy-crown': '140 26 110 46', 'chef-hat': '142 -8 104 72', 'pirate-hat': '130 0 130 64', 'star-crown': '132 -26 126 90', balloon: '206 88 80 122', 'ice-cream': '202 140 68 92', magnifier: '206 144 72 76', sparkler: '206 134 70 84', spyglass: '196 160 82 72', 'storm-kite': '204 54 92 158', 'golden-whisk': '204 118 86 104' };
   window.wearSVG = (id) => { const x = wearable(id); return x ? `<svg class="wearable" viewBox="${TIGHT[id.split('~')[0]] || BOX[x.slot]}" role="img" aria-label="${x.name}">${x.svg}</svg>` : ''; };

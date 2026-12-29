@@ -12,7 +12,7 @@ const ABOUT = {
   statistics: 'Island of the Mossbacks, who count every bean and draw graphs of them.',
   probability: 'Island of the Lanternlings, who will bet you that they won’t bet you.'
 };
-const LIT = .8, SECURE = .6, KIND = { check: 'Inspection', lesson: 'Lesson', game: 'Game' };
+const LIT = .8, SECURE = .6, KIND = { check: 'Inspection', lesson: 'Lesson', game: 'Game', story: 'Story' };
 
 /* ---------- saved game ---------- */
 const fresh = () => ({ v: 2, name: '', glims: 0, owned: [], chapters: 0, concepts: {}, parts: {}, days: [], daily: {}, log: [], queue: [], loop: { stage: 'check', n: 0 } });
@@ -28,7 +28,7 @@ const rec = (id) => S.concepts[id];
 const stateOf = (id) => { const r = rec(id); return !r ? 'unseen' : r.m >= LIT ? 'lit' : 'flicker'; };
 const inStrand = (k) => CONCEPTS.filter((c) => c.strand === k);
 const litShare = () => CONCEPTS.length ? CONCEPTS.filter((c) => stateOf(c.id) === 'lit').length / CONCEPTS.length : 0;
-const partsFor = (k) => PARTS.filter((p) => p.kind !== 'check' && (p.strand === k || (p.concepts || []).some((id) => CONCEPTS.find((c) => c.id === id)?.strand === k)));
+const partsFor = (k) => PARTS.filter((p) => !['check', 'story'].includes(p.kind) && (p.strand === k || (p.concepts || []).some((id) => CONCEPTS.find((c) => c.id === id)?.strand === k)));
 
 function touch(id) {
   if (!CONCEPTS.some((c) => c.id === id)) { console.warn('unknown concept', id); return null; }
@@ -36,7 +36,7 @@ function touch(id) {
 }
 function answered({ concept, correct, hint, question, given, expected, slip }) {
   const r = touch(concept); if (!r) return;
-  r.n++; if (correct) { r.ok++; S.glims += hint ? 1 : 2; } r.last = Date.now();
+  r.n++; if (correct) { r.ok++; S.glims += hint ? 1 : 2; mineAnswer(concept); } r.last = Date.now();
   const t = (v, n) => v == null ? undefined : String(v).slice(0, n);
   S.log.push({ t: r.last, c: concept, p: open?.id, ok: correct ? 1 : 0, h: hint ? 1 : undefined, q: t(question, 400), g: t(given, 80), e: t(expected, 80), s: correct ? undefined : t(slip, 90) });
   if (S.log.length > 1500) S.log.splice(0, S.log.length - 1500);
@@ -59,8 +59,9 @@ function finished(part, result) {
   const p = S.parts[part.id] ||= {};
   p.done = (p.done || 0) + 1; p.last = Date.now(); p.summary = String(result.summary || '').slice(0, 300);
   if (part.kind === 'check') checked(result.results || {});
-  else if (S.loop.stage === 'learn' && (part.concepts || []).includes(S.loop.concept)) learned(part);
+  else if (S.loop.stage === 'learn' && part.kind !== 'story' && (part.concepts || []).includes(S.loop.concept)) learned(part);
   const d = today(); if (!d.did.includes(part.title)) d.did.push(part.title);
+  S.fun = ['game', 'story'].includes(part.kind) ? 0 : (S.fun || 0) + 1; mineFinish();
   S.glims += 10; award(playing); playing = null; mark(); save();
 }
 
@@ -85,10 +86,10 @@ function partCard(p) {
 const byId = (id) => CONCEPTS.find((c) => c.id === id);
 const known = (id) => (rec(id)?.m ?? -1) >= SECURE;
 const weak = (id) => !!rec(id)?.seen && rec(id).m < SECURE;
-const teaches = (id) => PARTS.filter((p) => p.kind !== 'check' && (p.concepts || []).includes(id));
+const teaches = (id) => PARTS.filter((p) => !['check', 'story'].includes(p.kind) && (p.concepts || []).includes(id));
 // A check part may list the concepts it has questions for; without a list it covers them all.
 const askable = (id) => { const q = PARTS.find((p) => p.kind === 'check')?.concepts; return !q?.length || q.includes(id); };
-const PASS = 2 / 3 - .01, CYCLES = 2;
+const PASS = 2 / 3 - .01, CYCLES = 3;
 
 /* The working level is a school year, never shown to her. It starts at 5, moves up once most of a year is
    known, and drops back if the current one is mostly missed. S.shift is a grown-up's nudge. */
@@ -107,8 +108,8 @@ function relevel() {
   const L = S.loop, c = byId(L.concept);
   if (!L.picked && (L.stage === 'check' || L.stage === 'free' || (c && c.year > workYear()))) Object.assign(L, { stage: 'check', task: null, tries: 0, cycles: 0 });
 }
-// Six questions: two gentle ones first, new ground in the middle, one small reach, and a gentle one to end on.
-function checkList(size = 6) {
+// Five questions: two gentle ones first, new ground in the middle, one small reach, and a gentle one to end on.
+function checkList(size = 5) {
   const W = workYear(), pick = [], has = (c) => pick.some((p) => p.c === c), add = (c, level) => { if (c && !has(c)) pick.push({ c, level }); };
   const fresh = (y) => { // one strand after another, for variety
     const rows = STRANDS.map((k) => CONCEPTS.filter((c) => c.year === y && c.strand === k && !rec(c.id)?.seen && askable(c.id) && !shown(c) && !(c.needs || []).some(weak))), out = [];
@@ -195,6 +196,21 @@ function freePick(name) {
   return g ? { part: g, mood: 'happy', button: g.kind === 'game' ? 'Play' : 'Go there', text: `Good work${name}. Fancy a trip to ${g.title}?` } : { mood: 'calm', text: 'Tap any island to look at its lanterns.' };
 }
 
+/* ---------- games and story, offered in between ---------- */
+const chapters = () => PARTS.filter((p) => p.kind === 'story').sort((a, b) => a.chapter - b.chapter);
+const openChapters = () => chapters().filter((p, i, all) => !i || S.parts[all[i - 1].id]?.done);
+function funPart(not) {
+  const story = openChapters().find((p) => !S.parts[p.id]?.done), done = (p) => S.parts[p.id]?.last || 0;
+  const game = PARTS.filter((p) => p.kind === 'game' && p !== not).sort((a, b) => done(a) - done(b))[0];
+  return story && story !== not && (!game || done(game) >= Math.max(0, ...chapters().map(done))) ? story : game;
+}
+// Up to four concepts from a part that suit her now: ones nearly lit or new at her level first, then ones she is sure of, easiest first.
+function playTask(p) {
+  const L = S.loop; if (L.stage === 'learn' && p.kind !== 'story' && (p.concepts || []).includes(L.concept)) return { id: 'l' + L.n, mode: 'learn', concepts: [L.concept], questions: 0 };
+  const W = workYear(), cs = (p.concepts || []).map(byId).filter(Boolean), rank = (c) => (c.year > W ? 10 * (c.year - W) : 0) + (weak(c.id) ? 3 : stateOf(c.id) === 'lit' ? 2 : known(c.id) ? 0 : 1);
+  return { id: 'p' + Date.now(), mode: 'play', concepts: cs.sort((a, b) => rank(a) - rank(b) || b.year - a.year).slice(0, 4).sort((a, b) => a.year - b.year).map((c) => c.id), questions: 0 };
+}
+
 /* ---------- screens ---------- */
 function showStart() {
   render(`<div class="start"><div><h1>Skerrivane</h1><p>Six islands, one enormous lamp, and a fog that makes sums go wrong. The dragons could do with some help.</p>
@@ -204,16 +220,19 @@ function showStart() {
 }
 function showMap() {
   // Leaving a game counts as a lesson once she has had a fair go at the concept.
-  if (open && open.kind !== 'check' && S.loop.stage === 'learn' && (S.loop.answers || 0) >= 5) { learned(open); award(playing); save(); }
+  if (open && !['check', 'story'].includes(open.kind) && S.loop.stage === 'learn' && (S.loop.answers || 0) >= 5) { learned(open); S.fun = 0; mineFinish(); award(playing); save(); }
   playing = null;
 
   const stats = {}; for (const k of STRANDS) { const c = inStrand(k); stats[k] = { total: c.length, lit: c.filter((x) => stateOf(x.id) === 'lit').length }; }
-  const n = nextStep(), B = bag(), g = n.part && goalFor(n.part, true); open = null;
-  render(mapSVG(stats, litShare(), innerHeight > innerWidth) + topbar('', false, '<button class="btn quiet" data-go="dragons">Dragons</button><button class="btn quiet" data-go="book">Stickers</button><button class="btn quiet" data-go="story">Story</button><button class="btn quiet" data-go="hoard">Hoard</button><button class="btn quiet" data-go="gate">Grown-ups</button>')
-    + `<div class="guide">${friendSVG(B.buddy, { mood: n.mood, wear: B.worn[B.buddy] })}<p>${esc(n.text)}</p>${g ? `<span class="playfor" title="${esc(prizeInfo(g.main[g.pick]).name)}">${prizeArt(g.main[g.pick])}</span>` : ''}${n.part ? `<button class="btn" data-part="${esc(n.part.id)}" data-guided>${n.button}</button>` : ''}</div>`, 'map');
+  const step = nextStep(), B = bag(), fun = funPart(step.part), busy = step.button === 'Carry on', play = fun && fun !== step.part && { part: fun, fun: true, mood: 'happy', button: fun.kind === 'story' ? 'Read on' : 'Play', text: fun.kind === 'story' ? `The story goes on: “${fun.title}”.` : `Fancy a go at ${fun.title}?` };
+  const lead = play && !busy && (S.fun ?? 1) >= 1, n = lead ? play : step, or = lead ? step : play, g = n.part && goalFor(n.part, !n.fun); open = null;
+  render(mapSVG(stats, litShare(), innerHeight > innerWidth) + topbar('', false, `${S.mine ? `<button class="btn lair" data-go="den">${esc(S.mine.name)}${snackCount() && S.mine.stage !== 'egg' ? ` <span class="badge">${snackCount()}</span>` : ''}</button>` : ''}<button class="btn quiet" data-go="dragons">Dragons</button><button class="btn quiet" data-go="book">Stickers</button><button class="btn quiet" data-go="story">Story</button><button class="btn quiet" data-go="hoard">Hoard</button><button class="btn quiet" data-go="gate">Grown-ups</button>`)
+    + `<div class="guide">${friendSVG(B.buddy, { mood: n.mood, wear: B.worn[B.buddy] })}<p>${esc(n.text)}</p>${g ? `<span class="playfor" title="${esc(prizeInfo(g.main[g.pick]).name)}">${prizeArt(g.main[g.pick])}</span>` : ''}${n.part ? `<button class="btn" data-part="${esc(n.part.id)}" ${n.fun ? '' : 'data-guided'}>${n.button}</button>` : ''}${or?.part ? `<button class="btn quiet or" data-part="${esc(or.part.id)}" ${or.fun ? '' : 'data-guided'}>${or.fun ? (or.part.kind === 'story' ? 'Story' : esc(or.part.title)) : or.part.kind === 'check' ? (S.loop.stage === 'recheck' ? 'Light a lantern' : 'Lantern check') : esc(or.part.title)}</button>` : ''}</div>`, 'map');
   const share = litShare(), due = CHAPTERS.findIndex((c, i) => i >= S.chapters && share >= c.at - 1e-9);
   if (due >= 0 && (due === 0 || CONCEPTS.length)) talk(due, () => { S.chapters = due + 1; save(); if (screen === 'map') showMap(); });
   else if (B.show.length) showPrizes(() => { if (screen === 'map') showMap(); });
+  else if (!S.mine) findEgg(() => { denSay = ''; showDen(); });
+  else if (S.mine.stage === 'egg' && S.mine.warm >= WARM) hatch(() => { denTab = 'snacks'; denSay = ''; showDen(); });
 }
 function showIsle(k) {
   // Most useful first: games, then lessons for lanterns that need work and are ready for it, then new ones, then finished ones.
@@ -224,7 +243,8 @@ function showIsle(k) {
     <div><h2>Things to do here</h2>${ps.slice(0, 4).map(partCard).join('')}${ps.length > 4 ? `<details class="more"><summary>Show ${ps.length - 4} more</summary>${ps.slice(4).map(partCard).join('')}</details>` : ''}${ps.length ? '' : '<p>The boats cannot land here yet. New lessons for this island are on their way.</p>'}</div></div></div></div>`, 'isle');
 }
 function showStory() {
-  render(topbar('The story so far') + `<div class="scroll"><div class="wrap">${CHAPTERS.map((c, i) => i < S.chapters ? `<button class="part" data-chapter="${i}">${dragonSVG(c.lines[0][0], { mood: c.lines[0][1] })}<div><h3>${i + 1}. ${c.title}</h3><span>Read it again</span></div></button>` : '').join('')}${S.chapters < CHAPTERS.length ? '<p>More of the story appears as the lanterns are lit.</p>' : ''}</div></div>`, 'story');
+  const all = chapters(), can = openChapters();
+  render(topbar('Story') + `<div class="scroll"><div class="wrap">${all.length ? `<h2>Your story</h2>${can.map(partCard).join('')}${can.length < all.length ? '<p>The next chapter opens when you finish this one.</p>' : ''}<h2>The islands so far</h2>` : ''}${CHAPTERS.map((c, i) => i < S.chapters ? `<button class="part" data-chapter="${i}">${dragonSVG(c.lines[0][0], { mood: c.lines[0][1] })}<div><h3>${i + 1}. ${c.title}</h3><span>Read it again</span></div></button>` : '').join('')}${S.chapters < CHAPTERS.length ? '<p>More of the story appears as the lanterns are lit.</p>' : ''}</div></div>`, 'story');
 }
 function showHoard() {
   render(topbar('Your hoard') + `<div class="scroll"><div class="wrap"><p>Every proper Lamplighter keeps a hoard. Right answers earn glims, and finishing something earns a few more.</p><div class="shelf">${TREASURES.map((t) => {
@@ -257,6 +277,7 @@ function showPart(id, guided) {
   const p = PARTS.find((x) => x.id === id); if (!p) return; open = p; task = null; PAD.reset();
   if (guided) { const n = nextStep(); if (n.part === p) task = n.task || null; }
   playing = goalFor(p, guided); const won = playing.main[playing.pick];
+  if (!task && ['game', 'story'].includes(p.kind)) task = playTask(p);
   if (task) (S.parts[p.id] ||= {}).task = task.id;
   render(`<div class="top framed"><button class="btn quiet" data-go="map">Back to the map</button><h3>${esc(p.title)}</h3><span class="grow"></span><span class="playfor">Playing for ${prizeArt(won)}</span><button class="btn quiet" data-pad>Scratchpad</button></div><iframe title="${esc(p.title)}" src="../parts/${encodeURIComponent(p.id)}/index.html"></iframe>`, 'part');
   $('iframe').onload = (e) => e.target.contentWindow?.focus();
@@ -264,7 +285,7 @@ function showPart(id, guided) {
 
 /* ---------- story player ---------- */
 function talk(i, done) {
-  const ch = CHAPTERS[i]; let n = 0; const layer = $('#layer');
+  const ch = CHAPTERS[i] || i; let n = 0; const layer = $('#layer');
   const draw = () => {
     const [who, mood, text] = ch.lines[n];
     layer.innerHTML = `<div class="talk" role="dialog" aria-label="${esc(ch.title)}"><div class="chapter">${esc(ch.title)}</div><div class="stage">${dragonSVG(who, { mood })}</div><div class="box"><div class="in"><h2>${WHO[who]}</h2><p class="line">${esc(text.replace('{name}', S.name || 'Lamplighter'))}</p><div class="row"><button class="btn quiet" data-skip>Skip</button><button class="btn" data-next>${n < ch.lines.length - 1 ? 'Next' : 'Off we go'}</button></div></div></div></div>`;
@@ -280,14 +301,15 @@ addEventListener('message', (e) => {
   const m = e.data, f = $('iframe');
   if (!f || e.source !== f.contentWindow || !m || m.sk !== 1 || !open) return;
   const reply = (value) => e.source.postMessage({ sk: 1, id: m.id, value }, '*');
-  if (m.type === 'hello') reply({ player: { name: S.name }, task, mastery: Object.fromEntries(Object.entries(S.concepts).map(([k, v]) => [k, v.m])) });
+  if (m.type === 'hello') reply({ player: { name: S.name }, task, dragon: dragonForParts() || null, story: S.story || {}, mastery: Object.fromEntries(Object.entries(S.concepts).map(([k, v]) => [k, v.m])) });
   else if (m.type === 'load') reply(S.parts[open.id]?.state ?? null);
   else if (m.type === 'save') { (S.parts[open.id] ||= {}).state = m.state; save(); }
+  else if (m.type === 'story' && m.story && JSON.stringify(m.story).length < 2e4) { Object.assign(S.story ||= {}, m.story); save(); }
   else if (m.type === 'answer') answered(m);
   else if (m.type === 'finish') finished(open, m.result || {});
   else if (m.type === 'exit') showMap();
 });
-const GO = { map: showMap, dragons: () => showDragons(), book: () => showBook(), story: showStory, hoard: showHoard, grown: () => showGrown(), gate: showGate };
+const GO = { map: showMap, den: () => showDen(), dragons: () => showDragons(), book: () => showBook(), story: showStory, hoard: showHoard, grown: () => showGrown(), gate: showGate };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-go],[data-part],[data-isle],[data-buy],[data-chapter],[data-reset],[data-pad],[data-copy],[data-restore],[data-repeat],[data-report],[data-shift]'); if (!b) return;
   const d = b.dataset;

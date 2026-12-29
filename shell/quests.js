@@ -47,7 +47,7 @@ const nextFriend = () => { const b = bag(), i = TRAIL.findIndex((n, j) => j && !
    main: two prizes of the same rarity to choose between. first: a prize just for finishing. Rarity follows how hard the
    topic is for her now: below her level, at it, or above it, with one more for the hardest topics. Lighting a lantern beats a lesson. */
 function goalFor(part, guided) {
-  const b = bag(), L = S.loop, n = guided ? nextStep() : null, onTrack = L.stage === 'learn' && part.kind !== 'check' && (part.concepts || []).includes(L.concept);
+  const b = bag(), L = S.loop, n = guided ? nextStep() : null, onTrack = L.stage === 'learn' && !['check', 'story'].includes(part.kind) && (part.concepts || []).includes(L.concept);
   const type = guided && n.part === part && n.task ? n.task.mode : onTrack ? 'learn' : 'free';
   if (type === 'free') {
     const key = 'f' + part.id; if (b.free?.key === key) return b.free;
@@ -72,13 +72,15 @@ function setBrave(g, on) {
   g.main = g.spare[on ? 1 : 0]; S.loop.task.levels = on ? ['core', 'core', 'stretch'] : ['easy', 'core', 'core']; save();
 }
 // Called once when the step ends. The prizes are saved before they are shown.
+// Everything counts towards the next friend, except doing the same lesson again.
+const counts = (g) => g.type !== 'free' || g.main[0].k !== 'glims' || ['game', 'story'].includes(PARTS.find((p) => p.id === g.part)?.kind);
 function award(g) {
   const b = bag(); if (!g || g.paid) return; g.paid = true;
   const won = g.type !== 'recheck' || stateOf(g.concept) === 'lit';
   if (g.first) give(g.first);
   if (won) give(g.main[g.pick] || g.main[0]); else { b.kept[g.concept] = { main: g.main, pick: g.pick }; b.show.push({ k: 'kept', p: g.main[g.pick] }); }
   if (b.goal === g) b.goal = null; if (b.free === g) b.free = null;
-  if (g.type !== 'free' || g.main[0].k !== 'glims') b.quests++;
+  if (counts(g)) b.quests++;
   for (let i = 1; i < TRAIL.length; i++) if (TRAIL[i] <= b.quests && !b.friends.includes(FRIENDS[i].id)) give({ k: 'friend', id: FRIENDS[i].id });
   while (litCount() >= b.big + BIG) { const p = bigPrize(); b.big += BIG; b.bigPrize = null; give(p); }
   if (S.chapters >= 5 && !b.friends.includes('mizzle')) give({ k: 'friend', id: 'mizzle' });
@@ -92,19 +94,20 @@ function aim(part, g) {
   if (g.type === 'check') return [`Answer ${plural(L.task.questions, 'question')}`, 'Right or wrong, you get the prize for finishing.'];
   if (g.type === 'recheck') return [`Light “${label}”`, g.again ? 'Three new questions. Get two right and it lights. Your prize is still here.' : 'Three questions. Get two right and it lights.'];
   if (g.type === 'learn') return part.kind === 'game' ? [`Play ${part.title}`, `Finish a game, or answer five questions about “${label}”.`] : [`Finish ${part.title}`, `It is all about “${label}”.`];
+  if (part.kind === 'story') return [part.title, 'Get to the end of the chapter and the prize is yours.'];
   return [part.kind === 'game' ? `Play ${part.title}` : `Finish ${part.title}`, 'Get to the end and the prize is yours.'];
 }
 function showGoal(id, guided) {
   const part = PARTS.find((p) => p.id === id); if (!part) return;
   const g = goalFor(part, guided), layer = $('#layer'), b = bag(), [title, sub] = aim(part, g), nf = nextFriend(), big = bigPrize(), toBig = b.big + BIG - litCount();
-  const counts = g.type !== 'free' || g.main[0].k !== 'glims';
   const opt = (p, i) => { const x = prizeInfo(p); return `<button class="prize" data-pick="${i}" aria-pressed="${i === g.pick}">${prizeArt(p)}<b>${esc(x.name)}</b>${p.k === 'glims' ? '' : rareTag(x.t)}</button>`; };
   const draw = () => {
     layer.innerHTML = `<div class="goal" role="dialog" aria-label="Your goal"><div class="sheet"><div class="aim">${friendSVG(b.buddy, { mood: 'happy', wear: b.worn[b.buddy] })}<div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></div>
       ${canBrave(g) || g.brave ? `<div class="brave" role="group" aria-label="How hard"><button data-brave="0" aria-pressed="${!g.brave}">Usual questions</button><button data-brave="1" aria-pressed="${!!g.brave}">Trickier questions, rarer prize</button></div>` : ''}
       <h2>${g.type === 'recheck' ? 'When it lights, you get' : 'You get'}${g.main.length > 1 ? ' one of these. Pick!' : ''}</h2><div class="prizes">${g.main.map(opt).join('')}</div>
       ${g.first ? `<p class="also">${prizeArt(g.first)}<span>${esc(prizeInfo(g.first).name)}, just for finishing.</span></p>` : ''}
-      <div class="ahead">${nf && counts ? `<p>${friendSVG(nf.id, { mood: 'calm' })}<span>${nf.left === 1 ? `<b>${esc(friend(nf.id).name)}</b> moves in after this one` : `${nf.left} goals until <b>${esc(friend(nf.id).name)}</b> moves in`}</span></p>` : ''}${big.k !== 'glims' ? `<p>${prizeArt(big)}<span>${plural(toBig, 'more lantern')} to light for <b>${esc(prizeInfo(big).name)}</b> ${rareTag(4)}</span></p>` : ''}</div>
+      ${S.mine ? `<p class="also">${S.mine.stage === 'egg' ? eggSVG(S.mine.look) : mineSVG({ mood: 'happy' })}<span>${esc(S.mine.stage === 'egg' ? `Every right answer warms ${S.mine.name}’s egg.` : `Every right answer is a snack for ${S.mine.name}, and finishing is a flying lesson.${nextTrick() ? ` ${nextTrick()[0] - S.mine.lessons === 1 ? 'This one teaches' : `${nextTrick()[0] - S.mine.lessons} more teach`} ${nextTrick()[1]}.` : ''}`)}</span></p>` : ''}
+      <div class="ahead">${nf && counts(g) ? `<p>${friendSVG(nf.id, { mood: 'calm' })}<span>${nf.left === 1 ? `<b>${esc(friend(nf.id).name)}</b> moves in after this one` : `${nf.left} goals until <b>${esc(friend(nf.id).name)}</b> moves in`}</span></p>` : ''}${big.k !== 'glims' ? `<p>${prizeArt(big)}<span>${plural(toBig, 'more lantern')} to light for <b>${esc(prizeInfo(big).name)}</b> ${rareTag(4)}</span></p>` : ''}</div>
       <div class="row"><button class="btn quiet" data-no>Not now</button><button class="btn" data-start>Let’s go</button></div></div></div>`;
     layer.querySelectorAll('[data-pick]').forEach((x) => x.onclick = () => { g.pick = +x.dataset.pick; save(); draw(); });
     layer.querySelectorAll('[data-brave]').forEach((x) => x.onclick = () => { setBrave(g, x.dataset.brave === '1'); draw(); });

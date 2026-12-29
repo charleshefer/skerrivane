@@ -2,11 +2,11 @@
 let slot = 'head', page = 0, chosen = null;
 const SLOTS = { head: 'Hats', face: 'Faces', neck: 'Necks', hand: 'To hold' };
 function showDragons() {
-  const b = bag(), f = friend(b.buddy), worn = b.worn[b.buddy] ||= {}, list = [...FRIENDS, ...(b.friends.includes('mizzle') ? [MIZZLE] : [])];
+  const b = bag(), f = friend(b.buddy), worn = b.worn[b.buddy] ||= {}, list = [...(S.mine && S.mine.stage !== 'egg' ? [friend('mine')] : []), ...FRIENDS, ...(b.friends.includes('mizzle') ? [MIZZLE] : [])];
   const mine = b.wear.map(wearable).filter((x) => x && x.slot === slot), toGet = WEAR.filter((x) => x.slot === slot && !b.wear.includes(x.id));
   const at = $('.friends')?.scrollLeft || 0;
   render(topbar('Your dragons') + `<div class="scroll"><div class="wrap dress">
-    <div class="friends">${list.map((x, i) => { const own = b.friends.includes(x.id), left = TRAIL[i] - b.quests; return own ? `<button data-friend="${x.id}" aria-pressed="${x.id === b.buddy}">${friendSVG(x.id, { mood: 'happy', wear: b.worn[x.id] })}<b>${esc(x.name)}</b></button>` : `<div class="no">${friendSVG(x.id, { mood: 'calm' })}<b>${plural(Math.max(1, left), 'more goal')}</b></div>`; }).join('')}</div>
+    <div class="friends">${list.map((x) => { const own = x.id === 'mine' || b.friends.includes(x.id), left = TRAIL[FRIENDS.indexOf(x)] - b.quests; return own ? `<button data-friend="${x.id}" aria-pressed="${x.id === b.buddy}">${friendSVG(x.id, { mood: 'happy', wear: b.worn[x.id] })}<b>${esc(x.name)}</b></button>` : `<div class="no">${friendSVG(x.id, { mood: 'calm' })}<b>${plural(Math.max(1, left), 'more goal')}</b></div>`; }).join('')}</div>
     <div class="model">${friendSVG(b.buddy, { mood: 'happy', wear: { head: null, ...worn } })}<h1>${esc(f.name)}</h1><p>${esc(f.bio)}</p></div>
     <div class="rail"><div class="tabs" role="group" aria-label="What to change">${Object.entries(SLOTS).map(([k, n]) => `<button data-slot="${k}" aria-pressed="${k === slot}">${n}</button>`).join('')}</div>
     <div class="closet">${mine.map((x) => `<button data-wear="${x.id}" aria-pressed="${worn[slot] === x.id}">${wearSVG(x.id)}<b>${esc(x.name)}</b>${rareTag(x.t)}</button>`).join('')}${toGet.map((x) => `<div class="no">${wearSVG(x.id)}<b>Still to win</b>${rareTag(x.t)}</div>`).join('')}</div></div>
