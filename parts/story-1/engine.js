@@ -3,7 +3,7 @@
 const STORY = (() => {
   const $ = (q, r = document) => r.querySelector(q), scene = $('#scene'), panel = $('#panel');
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const NAME = { toggle: ['Toggle', '#f0906a'], ottoline: ['Ottoline', '#a5cc7c'], sprocket: ['Sprocket', '#5cc9c4'], quillan: ['Quillan', '#8fc0f0'], wick: ['Wick', '#9ff0d8'], hill: ['The hill', '#c9d8a0'] };
+  const NAME = { toggle: ['Toggle', '#f0906a'], ottoline: ['Ottoline', '#a5cc7c'], sprocket: ['Sprocket', '#5cc9c4'], quillan: ['Quillan', '#8fc0f0'], wick: ['Wick', '#9ff0d8'], hill: ['The hill', '#c9d8a0'], umberlow: ['Umberlow', '#c9d8a0'] };
   let app, chapter, log = [], at = 0, first = true, run = 0, drawn = null, fresh = false; // fresh: the last step was done just now, not replayed
 
   function draw(name, st) { drawn = [name, st]; scene.innerHTML = ART.scene(name, { dragon: app.dragon, ...st }, scene.clientWidth / scene.clientHeight); }
@@ -56,7 +56,7 @@ const STORY = (() => {
     const mine = ++run; at = 0;
     const s = maker(mine);
     if (!log.length) await new Promise((res) => {
-      draw(chapter.cover[0], chapter.cover[1]);
+      draw(...(typeof chapter.cover === 'function' ? chapter.cover(app.story) : chapter.cover));
       show(`<div class="card"><small>Chapter ${chapter.n}</small><h1>${esc(chapter.title)}</h1><button class="btn">${first ? 'Begin' : 'Read it again'}</button></div>`);
       $('.btn', panel).onclick = res;
     });
@@ -90,13 +90,22 @@ const STORY = (() => {
     });
   }
 
+  // Blink a lamp n times, then send. art(n) is what to redraw.
+  function flash({ show, lines, panel, redraw }, { text, ask, pull = 'Pull the shutter', max = 18, art }) {
+    return new Promise((res) => {
+      let n = 0;
+      show(lines(text) + `<p class="ask">${esc(ask)}</p><div class="row"><button class="btn quiet pull">${pull}</button><output>0 blinks</output><button class="btn quiet zero">Start again</button><button class="btn end" disabled>Send it</button></div>`);
+      const put = () => { $('output', panel).textContent = `${n} blink${n === 1 ? '' : 's'}`; $('.end', panel).disabled = !n; redraw(art(n)); };
+      $('.pull', panel).onclick = () => { if (n < max) n++; put(); }; $('.zero', panel).onclick = () => { n = 0; put(); }; $('.end', panel).onclick = () => res(n);
+    });
+  }
   new ResizeObserver(() => { const v = scene.firstElementChild; if (v && drawn) { const t = document.createElement('div'); t.innerHTML = ART.scene(drawn[0], { dragon: app.dragon, ...drawn[1] }, scene.clientWidth / scene.clientHeight); v.setAttribute('viewBox', t.firstElementChild.getAttribute('viewBox')); } }).observe(scene);
   addEventListener('keydown', (e) => {
     if (/^\d$/.test(e.key)) $(`[data-n="${e.key}"]`, panel)?.click(); else if (e.key === 'Backspace') $('[data-n="C"]', panel)?.click();
     const t = e.target.closest?.('[data-tap]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
   return {
-    stepper, numpad, esc,
+    stepper, numpad, flash, esc,
     async start(ch) {
       chapter = ch; app = await Skerrivane.ready();
       app.story ||= {}; app.saveStory ||= () => {};

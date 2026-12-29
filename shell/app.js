@@ -41,7 +41,7 @@ function answered({ concept, correct, hint, question, given, expected, slip }) {
   S.log.push({ t: r.last, c: concept, p: open?.id, ok: correct ? 1 : 0, h: hint ? 1 : undefined, q: t(question, 400), g: t(given, 80), e: t(expected, 80), s: correct ? undefined : t(slip, 90) });
   if (S.log.length > 1500) S.log.splice(0, S.log.length - 1500);
   const d = today(); d.q++; if (correct) d.ok++; d.ms += Math.min(r.last - (d.at || r.last - 3e4), 18e4); d.at = r.last;
-  if (open?.kind === 'check') { mark(); return save(); } // a check sets understanding once, when it finishes
+  if (open?.kind === 'check' || task?.mode === 'recheck') { mark(); return save(); } // a check sets understanding once, when it finishes
   const score = correct ? (hint ? .6 : 1) : 0, before = stateOf(concept);
   // Practice moves the estimate, but only a recheck can light a lantern.
   r.m = r.seen ? r.m + (score - r.m) * .25 : score * .5; r.seen = 1;
@@ -58,7 +58,7 @@ let playing = null; // the goal she is playing for
 function finished(part, result) {
   const p = S.parts[part.id] ||= {};
   p.done = (p.done || 0) + 1; p.last = Date.now(); p.summary = String(result.summary || '').slice(0, 300);
-  if (part.kind === 'check') checked(result.results || {});
+  if (part.kind === 'check' || (task?.mode === 'recheck' && task.id === S.loop.task?.id)) checked(result.results || {});
   else if (S.loop.stage === 'learn' && part.kind !== 'story' && (part.concepts || []).includes(S.loop.concept)) learned(part);
   const d = today(); if (!d.did.includes(part.title)) d.did.push(part.title);
   S.fun = ['game', 'story'].includes(part.kind) ? 0 : (S.fun || 0) + 1; mineFinish();
@@ -184,6 +184,9 @@ function nextStep() {
     const going = S.parts[check.id]?.task === L.task.id;
     return { part: check, task: L.task, mood: 'happy', button: going ? 'Carry on' : 'Start', text: going ? `We are part way round the lanterns${name}. Carry on where we stopped?` : S.parts[check.id]?.done ? `Time for a new round${name}. ${L.task.questions} quick lanterns to look at.` : `First job${name}: a quick lantern inspection. Just ${L.task.questions} questions, and guessing is allowed.` };
   }
+  // A game that can do rechecks lights the lantern instead of a quiz, unless she has just learned it in that same game.
+  const game = L.stage === 'recheck' && !busy && PARTS.find((p) => p.kind === 'game' && p.rechecks && p.id !== L.last && (p.concepts || []).includes(L.concept));
+  if (game) return { part: game, task: L.task, mood: 'happy', button: 'Play', text: `Play ${game.title} and we can light “${byId(L.concept).label}”.` };
   if (L.stage === 'recheck' && check) return { part: check, task: L.task, mood: 'happy', button: 'Light it', text: `I think we can light “${byId(L.concept).label}” now. Three questions to find out.` };
   if (L.stage === 'learn') {
     const ps = teaches(L.concept).sort((a, b) => (a.id === L.last) - (b.id === L.last) || (a.kind === L.kind) - (b.kind === L.kind) || (S.parts[a.id]?.done || 0) - (S.parts[b.id]?.done || 0));
@@ -208,7 +211,7 @@ function funPart(not) {
 function playTask(p) {
   const L = S.loop; if (L.stage === 'learn' && p.kind !== 'story' && (p.concepts || []).includes(L.concept)) return { id: 'l' + L.n, mode: 'learn', concepts: [L.concept], questions: 0 };
   const W = workYear(), cs = (p.concepts || []).map(byId).filter(Boolean), rank = (c) => (c.year > W ? 10 * (c.year - W) : 0) + (weak(c.id) ? 3 : stateOf(c.id) === 'lit' ? 2 : known(c.id) ? 0 : 1);
-  return { id: 'p' + Date.now(), mode: 'play', concepts: cs.sort((a, b) => rank(a) - rank(b) || b.year - a.year).slice(0, 4).sort((a, b) => a.year - b.year).map((c) => c.id), questions: 0 };
+  return { id: `p.${p.id}.${S.parts[p.id]?.done || 0}`, mode: 'play', concepts: cs.sort((a, b) => rank(a) - rank(b) || b.year - a.year).slice(0, 4).sort((a, b) => a.year - b.year).map((c) => c.id), questions: 0 };
 }
 
 /* ---------- screens ---------- */

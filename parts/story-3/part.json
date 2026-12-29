@@ -1,0 +1,10 @@
+{ "id": "story-3",
+  "kind": "story",
+  "series": "story",
+  "chapter": 3,
+  "title": "How to Talk to a Hill",
+  "blurb": "Speak up, be polite, and be home before the sun comes up.",
+  "strand": null,
+  "host": "toggle",
+  "concepts": ["number.y4.times-tables", "number.y4.parts-of-amounts", "measurement.y4.time", "algebra.y4.patterns"],
+  "minutes": 5 }

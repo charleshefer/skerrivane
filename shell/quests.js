@@ -65,7 +65,7 @@ function goalFor(part, guided) {
   b.goal = g; save(); return g;
 }
 // The harder version: only for a recheck that has not begun, once a few lanterns are lit.
-const canBrave = (g) => g.type === 'recheck' && !g.again && g.t < 3 && litCount() >= 3 && S.parts['maths-check']?.task !== S.loop.task?.id;
+const canBrave = (g) => g.type === 'recheck' && !g.again && g.t < 3 && litCount() >= 3 && S.parts[g.part]?.task !== S.loop.task?.id;
 function setBrave(g, on) {
   if (!!g.brave === on) return; const t = g.t + (on ? 1 : 0); g.brave = on; g.spare ||= {}; g.spare[on ? 0 : 1] = g.main;
   if (!g.spare[on ? 1 : 0]) { const a = pickPrize(t, 'wear', g.main); g.spare[on ? 1 : 0] = [a, pickPrize(t, 'sticker', [a, ...g.main])]; }
@@ -92,6 +92,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function aim(part, g) {
   const L = S.loop, label = g.concept ? byId(g.concept).label : '';
   if (g.type === 'check') return [`Answer ${plural(L.task.questions, 'question')}`, 'Right or wrong, you get the prize for finishing.'];
+  if (g.type === 'recheck' && part.kind === 'game') return [`Light “${label}”`, `Play ${part.title}. Three goes, and two good ones light it.${g.again ? ' Your prize is still here.' : ''}`];
   if (g.type === 'recheck') return [`Light “${label}”`, g.again ? 'Three new questions. Get two right and it lights. Your prize is still here.' : 'Three questions. Get two right and it lights.'];
   if (g.type === 'learn') return part.kind === 'game' ? [`Play ${part.title}`, `Finish a game, or answer five questions about “${label}”.`] : [`Finish ${part.title}`, `It is all about “${label}”.`];
   if (part.kind === 'story') return [part.title, 'Get to the end of the chapter and the prize is yours.'];

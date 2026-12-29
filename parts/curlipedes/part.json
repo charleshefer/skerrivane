@@ -1,0 +1,22 @@
+{
+  "id": "curlipedes",
+  "kind": "game",
+  "rechecks": true,
+  "title": "The Curlipede Caves",
+  "blurb": "Under Ovenmoor, the bridges are asleep. Wake the right ones and walk across them, politely.",
+  "strand": "number",
+  "host": "toggle",
+  "concepts": [
+    "number.y4.fractions",
+    "number.y4.fractions-add",
+    "number.y4.decimals",
+    "number.y5.fractions",
+    "number.y5.decimals",
+    "number.y5.percentages",
+    "number.fractions.equivalent",
+    "number.fractions.add-subtract",
+    "number.fractions-decimals-percentages",
+    "number.fractions.add-any"
+  ],
+  "minutes": 5
+}
